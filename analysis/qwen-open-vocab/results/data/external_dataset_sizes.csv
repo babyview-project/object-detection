@@ -1,0 +1,6 @@
+dataset,images,categories,source
+THINGS,26107,1854,"related_data/things/embeddings/things_images_dinov3.npz (images, concepts)"
+LVIS v1 (train + val),119979,1203,"/data2/j7yang/lvis/annotations/lvis_v1_{train,val}.json"
+ImageNet-1k (train + val),1331167,1000,comparison-datasets/outputs/mapping/imagenet_class_embeddings_dinov3.npz (counts)
+VEDB volume 1612 (all sessions),,717,qwen3.8-27b_setupB_t1_pixbv/shards (sessions)
+VEDB volume 1612 (adult sessions),,709,analysis/vedb-1612/vedb_adult_sessions.txt

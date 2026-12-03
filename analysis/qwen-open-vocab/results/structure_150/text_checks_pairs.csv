@@ -1,0 +1,11 @@
+what,n,n_total,share
+"darkest 5% pairs, all",559,559,1.0
+between-domain pairs (offdomain_dark_pairs.csv),232,559,0.4150268336314848
+same-domain pairs (THINGS-27; every main-set category has a domain or its own other:),327,559,0.5849731663685152
+same-domain pairs with SAM 3 masks,322,327,0.9847094801223242
+same-domain pairs >= 15 points lighter after masking,0,322,0.0
+SAM 3 sample RDM (130 categories): same-domain pairs in its own darkest 5%,295,420,0.7023809523809523
+SAM 3 sample RDM: those >= 15 points lighter after masking,0,295,0.0
+between-domain pairs >= 15 points lighter after masking (label background),20,232,0.08620689655172414
+between-domain pairs in VEDB's most similar 10%,159,232,0.6853448275862069
+between-domain pairs in THINGS's most similar 10%,113,232,0.4870689655172414

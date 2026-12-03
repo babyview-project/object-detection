@@ -1,0 +1,11 @@
+category,domain_before,domain_after
+board,none,tool
+cloth,none,tool
+hammer,weapon,tool
+keyboard,musical instrument,electronic device
+knife,weapon,tool
+pan,container,tool
+paper towel,none,tool
+shopping cart,container,vehicle
+tent,container,tool
+umbrella,clothing,tool

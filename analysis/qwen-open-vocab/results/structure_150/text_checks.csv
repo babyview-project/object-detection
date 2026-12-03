@@ -1,0 +1,36 @@
+name,value,n,note
+breadth.n_cats_depicted30,592.0,828,open-list categories with >= 30 depicted exemplars (fig4_breadth.py)
+breadth.n_main_depicted30,132.0,150,main-set categories with >= 30 depicted exemplars
+breadth.n_main_lt30_depicted,18.0,150,main-set categories with < 30 depicted exemplars (Fig. 5A gray)
+fig5b.max_abs_change_132,0.01714353927122647,132,largest |rho(132) - rho(150)| over 21 dataset pairs: lvis-imagenet 0.331 -> 0.313; rho(150) reproduces fig4_agreement.csv to 5.6e-17
+rho136.bv_vedb_all_formats,0.7097588882861989,136,"bv vs vedb, DINOv3, crossdataset_renamed_things27"
+rho136.bv_real_vedb_real,0.702603757142173,136,"bv_real vs vedb_real, DINOv3, crossdataset_renamed_things27"
+rho136.bv_all_bv_real,0.9545138378709076,136,"bv vs bv_real, DINOv3, crossdataset_renamed_things27"
+depicted_age.slope_per_year,0.0124295598544962,28,"development_within_child-style mixed model, dep_share (scene_statistics_within_child.csv)"
+depicted_age.p_mixed,0.296447396276004,28,"development_within_child-style mixed model, dep_share (scene_statistics_within_child.csv)"
+depicted_age.p_fe,0.0396412729973188,28,"child fixed-effects OLS slope, clustered SE (check)"
+depicted_age.q_fe,0.0543658872574924,28,BH q of the fixed-effects slope
+pairs.same_domain_n,327.0,559,same-domain pairs (THINGS-27; every main-set category has a domain or its own other:)
+pairs.same_domain_n_sam,322.0,327,same-domain pairs with SAM 3 masks
+pairs.same_domain_lighter,0.0,322,same-domain pairs >= 15 points lighter after masking
+pairs.sam_rdm_same_domain_n,295.0,420,SAM 3 sample RDM (130 categories): same-domain pairs in its own darkest 5%
+pairs.sam_rdm_same_domain_lighter,0.0,295,SAM 3 sample RDM: those >= 15 points lighter after masking
+pairs.in_vedb10_share,0.6853448275862069,232,between-domain pairs in VEDB's most similar 10%
+pairs.in_things10_share,0.4870689655172414,232,between-domain pairs in THINGS's most similar 10%
+fill.median_bv,0.5812022930583225,21900,"median SAM 3 mask fill of the box, background_shift.py boxes (DINOv3)"
+fill.median_vedb,0.5703668564199873,18365,"median SAM 3 mask fill of the box, background_shift.py boxes (DINOv3)"
+fill.median_lvis,0.5722703873642163,18186,"median SAM 3 mask fill of the box, background_shift.py boxes (DINOv3)"
+fill.r_bv_vedb,0.8838149952609583,146,Pearson r of category mean fill (background_fill_confound)
+fill.r_bv_lvis,0.8553039423911142,146,Pearson r of category mean fill (background_fill_confound)
+fill.partial_drop_min,0.015300000000000091,9,"raw - fill_partialled Delta/SD, DINOv3, 3 datasets x 3 versions"
+fill.partial_drop_max,0.03179999999999983,9,"raw - fill_partialled Delta/SD, DINOv3, 3 datasets x 3 versions"
+shift.low_fill,0.7987965035464231,657,"mean shift_bg, fill <= .10, BV+VEDB+LVIS boxes pooled (DINOv3)"
+shift.high_fill,0.19113523020074927,694,"mean shift_bg, fill > .90, pooled (DINOv3)"
+mds.stress.bv_all,0.2650363507852503,150,"Kruskal stress-1, non-metric 2-D MDS (smacof2 default)"
+mds.stress.bv_real,0.2782300679225202,150,"Kruskal stress-1, non-metric 2-D MDS (smacof2 default)"
+mds.stress.vedb,0.3013098788131063,150,"Kruskal stress-1, non-metric 2-D MDS (smacof2 default)"
+mds.stress.lvis,0.2572449855289149,150,"Kruskal stress-1, non-metric 2-D MDS (smacof2 default)"
+mds.stress.things,0.3667192629145982,150,"Kruskal stress-1, non-metric 2-D MDS (smacof2 default)"
+mds.stress.imagenet,0.3673405337813208,150,"Kruskal stress-1, non-metric 2-D MDS (smacof2 default)"
+mds.stress_min,0.2572449855289149,6,lowest over the six maps
+mds.stress_max,0.3673405337813208,6,highest over the six maps

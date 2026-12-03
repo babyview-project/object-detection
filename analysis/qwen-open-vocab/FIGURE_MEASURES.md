@@ -19,14 +19,14 @@ cited in text should come from `results/numbers/numbers_key.csv`.
 | Δ (raw domain clustering) | Mean distance of between-domain pairs − mean distance of within-domain pairs | `cluster()` |
 | Δ/SD | Δ divided by the SD of all pairwise distances in that RDM, so datasets with different distance spreads are comparable. This is the main clustering measure | `cluster()` |
 | Per-domain Δ/SD | For one domain: (mean distance from its categories to all categories outside it − mean distance among its own categories) / SD of all pairwise distances | `domain_deltas()` |
-| AUC | Probability that a randomly chosen between-domain pair is farther apart than a randomly chosen within-domain pair (0.5 = no clustering). Kept in the control tables and `numbers_key.csv`; no figure draws it | `measures()` in `controls_analysis.py` |
+| AUC | Probability that a randomly chosen between-domain pair is farther apart than a randomly chosen within-domain pair (0.5 = no clustering). Kept in the control tables and `numbers_other.csv`; no figure draws it | `measures()` in `controls_analysis.py` |
 | Frame prevalence | Frames containing ≥ 1 box of the category / all frames, pooled over children (or sessions) | `prevalence()` |
 | Age bins | <12 mo (23 children), 12–18 mo (29), 18–24 mo (23), 24+ mo (15); a child can be in several bins | `bv_vedb_analysis.ipynb` |
 
 ## 2. Error bars: ±1 SE everywhere (since 2026-11-15)
 
 Every error bar in the main-text figures and the response-letter figures is **±1 standard error**. No figure shows bare
-bars: each shows either every unit (child, session, category) as a dot, or ±1 SE, usually both. 95% CIs and p-values stay in the result tables, in `numbers_key.csv` (`ci_low`, `ci_high`) and in in-figure
+bars: each shows either every unit (child, session, category) as a dot, or ±1 SE, usually both. 95% CIs and p-values stay in the result tables, in `numbers_other.csv` (`ci_low`, `ci_high`) and in in-figure
 test text (Fig. 6A bracket, R1d text). Comparisons between datasets are tested on the difference with the same bootstrap
 draws, so whether two bars overlap does not decide significance; the stars and difference CIs do.
 
@@ -47,7 +47,7 @@ subject-split (R1b) and room / activity (R1c) controls were dropped on 2026-11-1
   on the far side of 0, floored at 2 / draws. Every drawn test uses 10,000 draws, so p can resolve below .001 (floor .0002).
   Fig. 8B is a mixed-model test (model p).
 - **Correction.** Benjamini–Hochberg within each figure's family of tests, the family named in the figure. Stars and
-  printed q use the BH q; uncorrected p stays in the tables (`p`, `q` columns of `numbers_key.csv`). A single test (Fig. 6A)
+  printed q use the BH q; uncorrected p stays in the tables (`p`, `q` columns of `numbers_other.csv`). A single test (Fig. 6A)
   needs no correction.
 - **Stars.** `*` q < .05, `**` q < .01, `***` q < .001, the same in every figure.
 - **What is compared.** A bracket joins the two things compared (6A, R1e, R1j text). In many-bar panels (6C, E3, R1a, R1f) a
@@ -122,7 +122,7 @@ and THINGS-27). Every figure save also runs `fig_style.text_overlaps`, which pri
   is now **S most-depicted categories** (`q14_depicted_categories`; each bar is one category).
 - **3C** (`q05_formats`): left, per child / session, % of its objects that are depicted, toy, picture, screen; right, %
   depicted per domain (intrinsic depictions left out). Dots = units with ≥ 20 objects; line = mean ± 1 SE. Pooled shares
-  (every box once) are in `format_prevalence.csv` and `format_depicted_by_domain.csv`; unit means in `numbers_key.csv`
+  (every box once) are in `format_prevalence.csv` and `format_depicted_by_domain.csv`; unit means in `numbers_other.csv`
   (`formats.unit_mean.*`).
 - **3D, 3E**: montages.
 
@@ -135,7 +135,10 @@ and THINGS-27). Every figure save also runs `fig_style.text_overlaps`, which pri
 ### Fig. 5 (RDMs)
 - **5A** (`fig5a_rdms`): RDMs of the five datasets on the 182 core categories. Order: domain, then average-linkage
   clustering within domain on BabyView's RDM. Colour = percentile of the distance within that RDM. Titles: Spearman ρ
-  between that RDM's upper triangle and BabyView's. **No intervals.**
+  between that RDM's upper triangle and BabyView's. **No intervals.** THINGS-27: the 26 core categories outside the 10
+  domains (groups with < 5 core categories, or no THINGS label) are drawn as one "other" block at the end, so all 182 are
+  shown (since 2026-11-16; before, they were silently left out); in the analyses each stays its own one-member domain.
+  The same order is used in 7A.
 - **5B** (`fig4a_rdm_agreement.png` → `fig5b_rdm_agreement`): Spearman ρ between every pair of RDMs (seven tables
   including real-only BabyView and VEDB; 164 categories when a real-only table is involved, 182 otherwise). Type A SEs and 95% CIs
   (300 draws) are in `pairwise_rdm_correlations.csv`, **not drawn**.
@@ -208,4 +211,4 @@ and THINGS-27). Every figure save also runs `fig_style.text_overlaps`, which pri
 
 1. Some intervals exist in the tables but are not drawn (5B RDM ρ matrix, 8B slopes).
 2. Figure values for formats and truncation are unweighted means over children / sessions; the pooled shares (every
-   box once) differ and are what earlier text quoted. Both are in `numbers_key.csv`.
+   box once) differ and are what earlier text quoted. Both are in `numbers_other.csv`.

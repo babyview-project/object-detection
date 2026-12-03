@@ -1,0 +1,31 @@
+name,value,n,source,note
+bv_children,35.0,1026746.0,analysis/qwen-open-vocab/out/private/bv_vedb_renamed/frames.csv.gz,BabyView children with analyzed frames
+bv_age_min,5.716632443531828,1026746.0,analysis/qwen-open-vocab/out/private/bv_vedb_renamed/frames.csv.gz,youngest age at recording over analyzed frames (months)
+bv_age_max,36.59958932238193,1026746.0,analysis/qwen-open-vocab/out/private/bv_vedb_renamed/frames.csv.gz,oldest age at recording over analyzed frames (months)
+bv_age_min_floor,5.0,1026746.0,analysis/qwen-open-vocab/out/private/bv_vedb_renamed/frames.csv.gz,completed months (printed convention)
+bv_age_max_floor,36.0,1026746.0,analysis/qwen-open-vocab/out/private/bv_vedb_renamed/frames.csv.gz,completed months (printed convention)
+things_images,26107.0,,analysis/qwen-open-vocab/results/data/external_dataset_sizes.csv,
+things_concepts,1854.0,,analysis/qwen-open-vocab/results/data/external_dataset_sizes.csv,
+lvis_images,119979.0,,analysis/qwen-open-vocab/results/data/external_dataset_sizes.csv,
+lvis_categories,1203.0,,analysis/qwen-open-vocab/results/data/external_dataset_sizes.csv,
+imagenet_images,1331167.0,,analysis/qwen-open-vocab/results/data/external_dataset_sizes.csv,
+imagenet_classes,1000.0,,analysis/qwen-open-vocab/results/data/external_dataset_sizes.csv,
+vedb_sessions_all,717.0,,analysis/qwen-open-vocab/results/data/external_dataset_sizes.csv,"Qwen store shards, one per session"
+vedb_sessions_adult,709.0,,analysis/qwen-open-vocab/results/data/external_dataset_sizes.csv,
+outdoor_removed,2.0,152.0,annotation/crowd_core182/out/private/crowd/categories.csv,"crowd-kept categories not in the main set, all CDI 'outside': building, stick"
+things_toy_concepts,34.0,1854.0,related_data/things/category27_manual.tsv,THINGS concepts labeled toy
+things_toys_mapped,6.0,34.0,analysis/qwen-open-vocab/results/data/things_toy_concepts_main.csv,toy concepts mapped (mapping/map_things.csv) to main-set categories
+things_toys_cats,4.0,34.0,analysis/qwen-open-vocab/results/data/things_toy_concepts_main.csv,"ball, balloon, pole, teddy bear"
+ra_agree_cdi,170.0,182.0,"annotation/domain_review/domain_review_{Mira,Emma}.xlsx",categories where the two RAs chose the same cdi domain
+ra_agree_things27,170.0,182.0,"annotation/domain_review/domain_review_{Mira,Emma}.xlsx",categories where the two RAs chose the same things27 domain
+domain_changed_things27_main,10.0,150.0,analysis/qwen-open-vocab/results/data/domain_changes_things27_main.csv,main-set categories whose domain_things27 changed (git eb7242a vs current)
+crowd_groups,8.0,,annotation/crowd_core182/out/private/crowd/ratings.csv,groups = crop set (bucket) x category part
+crowd_raters_complete,32.0,,annotation/crowd_core182/out/private/crowd/ratings.csv,raters with a completed session
+depth_frames_bv,1026746.0,63.0,analysis/qwen-open-vocab/out/private/depth/dp2_all_v1024/frames_shard*.csv.gz,frames in the Depth Pro 2 full run (>= 1 non-body-part object)
+depth_frames_vedb,207947.0,63.0,analysis/qwen-open-vocab/out/private/depth/dp2_all_v1024/frames_shard*.csv.gz,frames in the Depth Pro 2 full run (>= 1 non-body-part object)
+pilot_clean_objects_ratio_t1_t0,0.9737912336195208,500.0,annotation/qwen_pilot/results/temperature_compare.csv,"objects per non-looping frame, temperature 1 / temperature 0 (cost = 1 - ratio)"
+format_share_maxabs_pp,1.9871254377999747,123344.0,analysis/qwen-open-vocab/results/data/format_share_heldout_bv.csv,max |probe - Qwen| held-out format share (pp)
+bodypart_share_bv,0.042707396272483225,14039910.0,analysis/qwen-open-vocab/results/data/bodypart_boxes.csv,"599,608 body-part boxes"
+bodypart_share_vedb,0.04350393854770453,3323814.0,analysis/qwen-open-vocab/results/data/bodypart_boxes.csv,"144,599 body-part boxes"
+toy_share_main_of_all,0.2006413606347095,1473430.0,analysis/qwen-open-vocab/results/data/toy_format_boxes.csv,main-set toy-format BV boxes / all toy-format BV boxes
+toy_share_main_of_tier1,0.30009643495208704,985120.0,analysis/qwen-open-vocab/results/data/toy_format_boxes.csv,main-set toy-format BV boxes / Tier 1 toy-format BV boxes

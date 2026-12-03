@@ -37,17 +37,23 @@ both domain schemes, is `analysis/vedb-1612/rerun_adults_only.sh`.
 
 ## Figure measures and error bars
 
-`FIGURE_MEASURES.md` describes every figure panel: what each data point is, how it was computed, and what its error bar
-is. All error bars are ±1 SE (95% CIs stay in the tables and in `numbers_key.csv`); no bare bars; one significance rule
+`FIGURE_GUIDE.md` gives, per figure, the question it answers, the code and table that make it, and its main numbers (with `numbers_other.csv` keys). `FIGURE_MEASURES.md` describes every figure panel: what each data point is, how it was computed, and what its error bar
+is. All error bars are ±1 SE (95% CIs stay in the tables and in `numbers_other.csv`); no bare bars; one significance rule
 (10,000-draw bootstrap tests, BH within each figure); dataset colours (`fig_style.DS_COLOR`) never close to domain colours.
 The validation scorecard's SEs come from `annotation/gold_set/validation_uncertainty.py`.
 
 ## Numbers table
 
 `build_numbers_table.py` collects the reported numbers from the result tables into `results/numbers/`:
-`numbers_key.csv` (curated numbers with stable keys such as `clustering.diff.dsd.bv_minus_things`, one row per domain
-scheme where it matters, with CI, p, n, source file and row) and `numbers_all.csv.gz` (every numeric cell of every
-aggregate result table). Text should cite keys from `numbers_key.csv`; rerun the script after any analysis rerun.
+- `numbers_key.csv`: every number the manuscript text prints, one row each (id, .tex file, anchor snippet, number as
+  printed, source table, row query, column), recomputed from its source and checked (`matches`; `error` = "no saved
+  table" for numbers that only exist in logs or outside data). Built by `text_numbers.py` from the spec files in
+  `results/numbers/text_numbers_spec/` (part1, part2, part3, methods). When the text changes, update the spec row;
+  `python text_numbers.py` lists every number that no longer matches.
+- `numbers_other.csv`: curated numbers with stable keys (e.g. `clustering.diff.dsd.bv_minus_things`, one row per
+  domain scheme where it matters, with CI, p, n, source file and row) that the text does not print.
+- `numbers_all.csv.gz`: every numeric cell of every aggregate result table.
+Rerun the script after any analysis rerun.
 
 ```bash
 QOV_LABELS=renamed /data/j7yang/anaconda3/bin/python build_numbers_table.py

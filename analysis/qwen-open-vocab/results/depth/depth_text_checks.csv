@@ -1,0 +1,27 @@
+quantity,dataset,measure,value,n,n_units,how
+rho_scene_depth_clutter,bv,edge_density,0.24990443373443286,7000,,"frame-level Spearman, scene depth (frame median, fixed focal) vs clutter measure; clutter sample"
+rho_scene_depth_clutter,bv,n_segments,0.3434384612685239,7000,,"frame-level Spearman, scene depth (frame median, fixed focal) vs clutter measure; clutter sample"
+rho_scene_depth_clutter,bv,fc,0.24987442954843142,7000,,"frame-level Spearman, scene depth (frame median, fixed focal) vs clutter measure; clutter sample"
+rho_scene_depth_clutter,bv,fc_contrast,0.3082559434168689,7000,,"frame-level Spearman, scene depth (frame median, fixed focal) vs clutter measure; clutter sample"
+rho_scene_depth_clutter,vedb,edge_density,0.37663966057725384,7087,,"frame-level Spearman, scene depth (frame median, fixed focal) vs clutter measure; clutter sample"
+rho_scene_depth_clutter,vedb,n_segments,0.1263542556004833,7087,,"frame-level Spearman, scene depth (frame median, fixed focal) vs clutter measure; clutter sample"
+rho_scene_depth_clutter,vedb,fc,-0.10059467225586978,7087,,"frame-level Spearman, scene depth (frame median, fixed focal) vs clutter measure; clutter sample"
+rho_scene_depth_clutter,vedb,fc_contrast,-0.16312968299238984,7087,,"frame-level Spearman, scene depth (frame median, fixed focal) vs clutter measure; clutter sample"
+rho_dp1_dp2_box,bv,,0.9317733012275364,88467,7000.0,"box-level Spearman, Depth Pro vs Depth Pro 2 raw central-half depth; clutter sample (n_units = frames)"
+rho_dp1_dp2_box,vedb,,0.7233887555243474,105400,7087.0,"box-level Spearman, Depth Pro vs Depth Pro 2 raw central-half depth; clutter sample (n_units = frames)"
+rho_vedb_1024_vs_full,vedb,box depth,0.9965212758901152,9104,600.0,"box-level Spearman of raw central-half depth, 1024 px vs full resolution (n_units = frames)"
+rho_vedb_1024_vs_full,vedb,frame median depth,0.9970251016905999,600,600.0,"frame-level Spearman of raw frame median depth, 1024 px vs full resolution"
+frames_dp2_all,all,,1234693.0,1234693,,Depth Pro 2 full run (dp2_all_v1024 frame tables)
+frames_dp2_all,bv,,1026746.0,1026746,,Depth Pro 2 full run (dp2_all_v1024 frame tables)
+focal_model_median,bv,,608.4601745605469,1026746,,"median over frames of the model's focal estimate (px, stored-frame grid); full run"
+focal_model_p25,bv,,563.9292602539062,1026746,,"25th percentile, as above"
+focal_model_p75,bv,,659.0690307617188,1026746,,"75th percentile, as above"
+frames_dp2_all,vedb,,207947.0,207947,,Depth Pro 2 full run (dp2_all_v1024 frame tables)
+focal_model_median,vedb,,540.4306640625,207947,,"median over frames of the model's focal estimate (px, stored-frame grid); full run"
+focal_model_p25,vedb,,475.6560974121094,207947,,"25th percentile, as above"
+focal_model_p75,vedb,,787.7062377929688,207947,,"75th percentile, as above"
+age_bin_depth,bv,<12,1.1152904600107354,22,22.0,"BabyView frame-median object distance (m, 430 px); child-month median; child median in bin; mean over children"
+age_bin_depth,bv,12-18,1.209025035580608,28,28.0,"BabyView frame-median object distance (m, 430 px); child-month median; child median in bin; mean over children"
+age_bin_depth,bv,18-24,1.2097142565518266,22,22.0,"BabyView frame-median object distance (m, 430 px); child-month median; child median in bin; mean over children"
+age_bin_depth,bv,24+,1.2978878298535104,14,14.0,"BabyView frame-median object distance (m, 430 px); child-month median; child median in bin; mean over children"
+same_category_n_cats,both,,135.0,135,,"real main-set objects, indoor frames, VEDB lens known; categories with >= 20 boxes in each dataset"

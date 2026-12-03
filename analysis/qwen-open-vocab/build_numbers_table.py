@@ -2,9 +2,11 @@
 """One table of the numbers the manuscript and response letter report, read from the result tables (never typed in).
 
 Outputs (results/numbers/):
-  numbers_key.csv   curated numbers with stable keys (cite the key in the text): key, section, description, variant,
-                    value, se (bootstrap or across-unit SE, where the figures show it), ci_low, ci_high (95%), p, q, n, unit,
-                    source (file), selector (row filter / column)
+  numbers_key.csv   the numbers the manuscript text prints, one row each, traced to its source table and checked
+                    (built by text_numbers.py from results/numbers/text_numbers_spec/*.csv): id, file, anchor, text,
+                    description, source, query, column, agg, transform, value, matches, anchor_found, error
+  numbers_other.csv curated numbers with stable keys that the text does not (or not yet) print: key, section,
+                    description, variant, value, se, ci_low, ci_high (95%), p, q, n, unit, source (file), selector
   numbers_all.csv.gz every numeric cell of every aggregate result table: source, row (its text columns joined), column,
                     value. For numbers that are not in numbers_key.csv.
 Domain-dependent numbers appear once per domain scheme (variant = cdi / things27); the rest have variant = all.
@@ -467,8 +469,15 @@ def main():
     dup = k[k.duplicated(["key", "variant"], keep=False)]
     if len(dup):
         print("duplicate keys:", dup[["key", "variant"]].drop_duplicates().head(20).to_string(), file=sys.stderr)
-    k.to_csv(OUT / "numbers_key.csv", index=False)
-    print(f"numbers_key.csv: {len(k)} numbers, {k.key.nunique()} keys; by section: {k.section.value_counts().to_dict()}")
+    k.to_csv(OUT / "numbers_other.csv", index=False)
+    print(f"numbers_other.csv: {len(k)} numbers, {k.key.nunique()} keys; by section: {k.section.value_counts().to_dict()}")
+    import text_numbers as TN                      # the numbers the manuscript prints, one row each, checked
+    if any(TN.SPEC.glob("*.csv")):
+        e = TN.evaluate(TN.load_spec())
+        e.to_csv(OUT / "numbers_key.csv", index=False)
+        bad = e[~e.matches | ~e.anchor_found]
+        print(f"numbers_key.csv: {len(e)} numbers in the text; {int(e.matches.sum())} match their source; "
+              f"{len(bad)} to check (text_numbers.py lists them)")
     dump_all()
 
 
