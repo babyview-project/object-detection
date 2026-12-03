@@ -318,6 +318,117 @@ def key_numbers():
                 hi=d.boot_ci_high, source=rel(f), selector=f"model={M}; column=delta_diff_bv_minus_things")
 
 
+def revision_dec():
+    """Numbers the 2026-12 revision text cites from analyses added after 2026-11-23: dataset hours, Depth Pro 2 object
+    distance and scene statistics, image clutter, the 592-category breadth RDMs, the 150-category structure figure,
+    background masking and the 18 densely sampled children."""
+    D, C, S = RES / "depth", RES / "clutter", RES / "structure_150"
+    X = RES / "crossdataset_renamed_things27_core"
+    # ---- data: hours and sampled frames (1 fps frame folders of the 2025.2 release; in_run = in the Qwen run) --------
+    f = RES / "data" / "bv_2025.2_hours_by_child.csv"
+    if f.exists():
+        h = pd.read_csv(f)
+        for run, g in h.groupby("in_run"):
+            tag = "in_run" if run else "not_in_run"
+            for col, what in (("hours", "hours of video"), ("videos", "videos"), ("frames_every5", "frames sampled at 0.2 Hz")):
+                add(f"data.bv.{tag}.{col}", "data", f"BV 2025.2 ({tag.replace('_', ' ')}): {what}", g[col].sum(), n=g.child.nunique(),
+                    source=rel(f), selector=f"in_run={run}; sum of {col}")
+    # ---- depth (Depth Pro 2, every 0.2 Hz frame) -------------------------------------------------------------------
+    rows(D / "depth_main_dp2_all.csv", "depth", "depth.main", "object distance (m), {objects}, {scale}: BV/VEDB ratio",
+         ["objects", "scale"], "ratio", lo="lo", hi="hi", p="p", n="boxes")
+    for col in ("bv", "vedb"):
+        rows(D / "depth_main_dp2_all.csv", "depth", f"depth.main.{col}", f"object distance (m), {{objects}}, {{scale}}: {col}",
+             ["objects", "scale"], col, se=f"{col}_se", n=f"n_{col}")
+    rows(D / "depth_summary_dp2_all.csv", "depth", "depth.summary", "object distance, {objects}, {scale}: BV/VEDB ratio",
+         ["objects", "scale"], "ratio", lo="lo", hi="hi", p="p", n="boxes")
+    for col in ("bv_nearer", "median_ratio", "categories", "main_bv_nearer", "main_median_ratio", "main_set_categories"):
+        rows(D / "depth_same_category_real_dp2_all.csv", "depth", f"depth.same_category.{col}",
+             f"same category, real objects ({{scale}}): {col}", "scale", col)
+    rows(D / "depth_age_dp2_all.csv", "depth", "depth.age.pct_per_year", "object distance change with age (% per year)", "model",
+         "pct_per_year", p="p", n="children")
+    rows(D / "depth_validation_dp2_all.csv", "depth", "depth.validation.spearman", "{dataset}: ρ(log box area, log distance) within category",
+         "dataset", "spearman", n="boxes")
+    # ---- scenes: size decomposition, near space, occlusion, truncation ----------------------------------------------
+    rows(D / "scene_size_decomposition.csv", "scene", "scene.decomp", "box-area decomposition ({objects}; {weighting}): {term} factor",
+         ["objects", "weighting", "term"], "factor", p="p")
+    rows(D / "scene_size_decomposition.csv", "scene", "scene.decomp.logdiff", "box-area decomposition ({objects}; {weighting}): {term} log diff",
+         ["objects", "weighting", "term"], "diff", lo="lo", hi="hi", p="p")
+    for col in ("bv", "vedb", "ratio", "diff"):
+        rows(D / "scene_near_space.csv", "scene", f"scene.near.{col}", f"near space, {{label}}: {col}", "measure", col,
+             lo="lo" if col in ("ratio", "diff") else None, hi="hi" if col in ("ratio", "diff") else None, p="p",
+             se=f"{col}_se" if col in ("bv", "vedb") else None)
+    rows(D / "scene_near_space_age.csv", "scene", "scene.near_age", "near space change with age, {measure} ({unit})", "measure",
+         "per_year", p="p", n="children")
+    for col in ("bv", "vedb", "diff"):
+        rows(D / "scene_occlusion.csv", "scene", f"scene.occlusion.{col}", f"occlusion ({{rule}}; {{objects}}): {col}", ["rule", "objects"],
+             col, lo="lo" if col == "diff" else None, hi="hi" if col == "diff" else None, p="p",
+             se=f"{col}_se" if col != "diff" else None)
+    rows(D / "scene_truncation_by_depth.csv", "scene", "scene.truncation_by_depth", "{dataset}, distance {dbin}: share truncated",
+         ["dataset", "dbin"], "truncated_share", n="boxes")
+    for col in ("truncated_vs_untruncated_depth_ratio", "cats_truncated_nearer"):
+        rows(D / "scene_truncation_depth_within_category.csv", "scene", f"scene.truncation_within_cat.{col}",
+             f"{{dataset}}: {col}", "dataset", col, lo="lo" if col.startswith("trunc") else None,
+             hi="hi" if col.startswith("trunc") else None, n="categories")
+    # ---- image clutter ----------------------------------------------------------------------------------------------
+    rows(D / "scene_clutter_vs_depth.csv", "clutter", "clutter.mixed", "image clutter ({version}; {frames}; control: {control}): {measure}, BV vs VEDB %",
+         ["version", "frames", "measure", "control"], "bv_vs_vedb_pct", lo="lo", hi="hi", p="p", n="n")
+    rows(C / "clutter_summary.csv", "clutter", "clutter.unit_means", "image clutter, unit means: {measure}, BV vs VEDB %", "measure",
+         "pct_diff", p="p", q="q", n="n_vedb")
+    rows(C / "clutter_sharpness_summary.csv", "clutter", "clutter.sharpness", "image clutter ({analysis}): {measure}, BV vs VEDB %",
+         ["analysis", "measure"], "pct_diff", lo="lo", hi="hi", p="p")
+    rows(C / "clutter_lowshare.csv", "clutter", "clutter.low_share", "share of frames in the least cluttered fifth ({measure}, {group})",
+         ["measure", "group"], "low_share", se="se", n="units")
+    rows(C / "clutter_age.csv", "clutter", "clutter.age", "image clutter change with age, {measure} (% of mean per year)", "measure",
+         "pct_of_mean_per_year", p="p", q="q")
+    rows(C / "clutter_corr.csv", "clutter", "clutter.corr", "{dataset}: ρ({measure}, {object_measure})", ["dataset", "measure", "object_measure"], "rho")
+    # ---- structure: breadth RDMs (592 categories) and the 150-category figure --------------------------------------
+    rows(S / "fig_breadth_clustering.csv", "structure", "structure.breadth.dsd", "breadth RDM ({version}): Δ/SD, {domain}", ["version", "domain"],
+         "delta_sd", p="p", q="q", n="n")
+    f = S / "fig_breadth_clustering.csv"
+    if f.exists():
+        add("structure.breadth.rho_all_vs_depicted", "structure", "breadth RDM: ρ, all formats vs depicted only",
+            pd.read_csv(f).rho_all_vs_depicted.iloc[0], source=rel(f), selector="column=rho_all_vs_depicted")
+    rows(S / "fig4_numbers.csv", "structure", "structure.fig5.dsd", "Fig 5C: Δ/SD, {dataset}", "dataset", "delta_sd", se="se", n="n")
+    rows(S / "fig4_depicted_differences.csv", "structure", "structure.fig5.depicted_diff", "Fig 5C: BV depicted only − {vs} (132 categories)",
+         "vs", "diff", lo="lo", hi="hi", p="p", q="q", n="n")
+    f = S / "fig4_agreement.csv"
+    if f.exists():
+        a = pd.read_csv(f, index_col=0)
+        for i in a.index:
+            for j in a.columns:
+                if pd.notna(a.loc[i, j]):
+                    add(slug("structure.fig5.rho", i, j), "structure", f"Fig 5B: RDM ρ, {i} vs {j}", a.loc[i, j], source=rel(f),
+                        selector=f"row={i}; column={j}")
+    rows(X / "background_removed_clustering.csv", "structure", "structure.background.dsd",
+         "background masking ({subset}, {version}): Δ/SD, {dataset}", ["subset", "version", "dataset"], "delta_sd", where={"model": M},
+         se="delta_sd_se", n="categories")
+    rows(X / "background_removed_differences.csv", "structure", "structure.background.diff",
+         "background masking ({subset}; {family}): {comparison}", ["subset", "family", "comparison"], "diff", where={"model": M},
+         lo="ci_low", hi="ci_high", p="p_boot", q="q_bh", se="se")
+    # ---- 18 densely sampled children (Part 3) ------------------------------------------------------------------------
+    f = RES / "open_renamed_things27" / "top_children_rdm_stats.csv"
+    if f.exists():
+        d = pd.read_csv(f)
+        for col, what in (("rho_pooled_bv", "ρ with pooled BabyView RDM"), ("rho_things", "ρ with THINGS RDM"),
+                          ("child_dsd", "child Δ/SD"), ("things_dsd", "THINGS Δ/SD on the child's categories")):
+            add(f"children18.{col}.mean", "children18", f"18 children: mean {what}", d[col].mean(), se=d[col].std() / len(d) ** .5,
+                lo=d[col].min(), hi=d[col].max(), n=len(d), source=rel(f), selector=f"mean of {col}; ci = min, max")
+        add("children18.n_above_things", "children18", "18 children: child Δ/SD > THINGS (point estimate)", (d["diff"] > 0).sum(),
+            n=len(d), source=rel(f), selector="diff > 0")
+        add("children18.n_sig", "children18", "18 children: child differs from THINGS (q < .05)", (d.q_bh < .05).sum(), n=len(d),
+            source=rel(f), selector="q_bh < .05")
+        for col in ("frames", "categories"):
+            add(f"children18.{col}.min", "children18", f"18 children: fewest {col}", d[col].min(), source=rel(f), selector=f"min {col}")
+            add(f"children18.{col}.max", "children18", f"18 children: most {col}", d[col].max(), source=rel(f), selector=f"max {col}")
+    f = RES / "open_renamed_things27" / "top_children_rdm_pairs.csv"
+    if f.exists():
+        p = pd.read_csv(f)
+        add("children18.pair_rho.mean", "children18", "18 children: mean child–child RDM ρ (ci = min, max)", p.spearman.mean(),
+            lo=p.spearman.min(), hi=p.spearman.max(), n=len(p), source=rel(f), selector="spearman")
+    rows(RES / "domain_review" / "fig6a_differences.csv", "structure", "structure.ra_domains", "domain assignments ({variant}): {pair}, Δ/SD diff",
+         ["variant", "pair"], "diff", p="p_boot", q="q_bh", se="se")
+
+
 def dump_all():
     """Every numeric cell of every aggregate result table (per-category tables included; per-box / per-frame excluded)."""
     roots = [RES, MS / "main_results_valid129s_2025.2" / "results", MS / "main_results_valid129s_2025.2_5s" / "results",
@@ -351,6 +462,7 @@ def main():
     if not args.skip_counts:
         counts()
     key_numbers()
+    revision_dec()
     k = pd.DataFrame(ROWS)
     dup = k[k.duplicated(["key", "variant"], keep=False)]
     if len(dup):
