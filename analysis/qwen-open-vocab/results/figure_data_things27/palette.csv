@@ -1,0 +1,19 @@
+kind,key,color
+domain,animal,#4DB8A8
+domain,food,#E8A54C
+domain,clothing,#9B7EC8
+domain,furniture,#6BAB7A
+domain,home decor,#D97B9E
+domain,container,#C9A227
+domain,tool,#A4C639
+domain,electronic device,#E87A5F
+domain,vehicle,#6BA3D5
+domain,people,#E8C44C
+domain,other,#D8C7A0
+dataset,bv,#1F5CA8
+dataset,bv_real,#1F5CA8
+dataset,vedb,#C2511F
+dataset,vedb_real,#C2511F
+dataset,things,#29343F
+dataset,imagenet,#4E5966
+dataset,lvis,#75828F
