@@ -1,5 +1,8 @@
 # Object boxes and formats in BabyView frames: instructions for Mira and Emma
 
+*Version of 2026-10-25: new frames and new pre-drawn boxes. Use only the batch zips Jane shares with this
+version of the guide.*
+
 Thank you for helping with this! You will check and correct object boxes on single frames
 from BabyView, the head-camera videos that children wore at home. Each frame already has
 some boxes drawn by a computer model. Your job is to make every frame correct and complete:
@@ -31,13 +34,15 @@ These frames show the inside of families' homes, children and their family membe
 
 ## 2. What you will get
 
-For each batch, a zip file named like `Mira_batch1.zip`. Unzipped, it contains:
+For each batch, Jane gives you a folder named like `Mira_batch1/` (already unzipped) and the
+same batch as a zip, `Mira_batch1.zip`. **Work from the folder**; the zip is only a backup
+copy, so you don't need to open it. The batch folder contains:
 
 | File | What it is |
 |---|---|
 | `images/` | the frames, 512 × 910 pixels, named with random ids (e.g. `005f24388ca4.jpg`) |
 | `labels.json` | the label setup: one label, **object**, with two attributes, **name** and **format** |
-| `annotations.zip` | the pre-drawn boxes, to load into the task |
+| `annotations.zip` | the pre-drawn boxes, to load into the task (leave it zipped: CVAT reads the zip) |
 
 Batch 1 has 200 frames each. Later batches have 100 frames (batch 5 is a bit smaller).
 Some frames are given to both of you so we can measure agreement. You won't know which
@@ -46,64 +51,65 @@ instead.
 
 ---
 
-## 3. Setting up CVAT (once per computer)
+## 3. Setting up CVAT
 
-CVAT is a free annotation program that runs in your web browser, on your own computer.
-If CVAT is already installed on the computer you use (Mira: the one from last year's
-annotation), skip to 3.3 and log in with your existing account.
+CVAT is a free annotation program that runs in your web browser, on the lab computer.
+**Docker Desktop and CVAT are already installed on the lab computers**, so there is nothing to
+install. CVAT lives in the folder `/Users/vislearnlab/Documents/cvat`.
 
-### 3.1 Install
+### 3.1 Start CVAT (every session)
 
-1. Install **Docker Desktop** (docker.com) and start it. On Windows, accept the WSL 2
-   option when asked.
-2. Install **Git** if it is not there (`git --version` in a terminal to check).
-3. Open a terminal (Mac: Terminal; Windows: PowerShell) and run:
+1. Open **Docker Desktop** and wait until it says it is running.
+2. Open **Terminal** and go to the CVAT folder first, then start CVAT:
 
    ```
-   git clone https://github.com/cvat-ai/cvat
-   cd cvat
+   cd /Users/vislearnlab/Documents/cvat
    docker compose up -d
    ```
 
-   The first start downloads several GB and can take 10-20 minutes.
-4. Create your account (once):
+3. Open **Google Chrome** at <http://localhost:8080> and log in. (CVAT works best in Chrome.)
 
-   ```
-   docker exec -it cvat_server bash -ic 'python3 ~/manage.py createsuperuser'
-   ```
+### 3.2 Create your account (first time only)
 
-   Choose a username (your first name), any email, and a password you will remember.
+Skip this if you already have an account on this computer (Mira: the one from last year's
+annotation). Otherwise, with CVAT running, in Terminal:
 
-### 3.2 Start and stop CVAT
+```
+cd /Users/vislearnlab/Documents/cvat
+docker exec -it cvat_server bash -ic 'python3 ~/manage.py createsuperuser'
+```
 
-- Start: open Docker Desktop, then in a terminal in the `cvat` folder run
-  `docker compose up -d`.
-- Open **Google Chrome** at <http://localhost:8080> and log in. (CVAT works best in Chrome.)
-- Stop when you are done for the day: `docker compose stop`. Your work is kept.
+Choose a username (your first name), any email, and a password you will remember, then log in
+at <http://localhost:8080>.
+
+### Stop CVAT (end of each session)
+
+- In Terminal, in the CVAT folder: `cd /Users/vislearnlab/Documents/cvat`, then
+  `docker compose stop`. Your work is kept.
 - **Never run `docker compose down -v`**: the `-v` deletes all your annotations.
 
 ### 3.3 Create a task for a batch
 
-Do this once per batch, with that batch's unzipped folder.
+Do this once per batch. Everything you need is in that batch's folder (for example
+`Mira_batch1/`): `labels.json`, `annotations.zip` and the `images/` folder sit side by side in it.
 
 1. In CVAT, click **Tasks** at the top, then the blue **+** button → **Create new task**.
 2. **Name**: the batch name, exactly like the zip: `Mira_batch1` or `Emma_batch1`.
-3. **Labels**: click the **Raw** tab. Delete what is in the box, open `labels.json` in a
-   text editor, copy all of it, paste it into the box and click **Done**. You should see
+3. **Labels**: click the **Raw** tab. Delete what is in the box, open `labels.json` (in the
+   batch folder, e.g. `Mira_batch1/labels.json`) in a text editor such as TextEdit, copy all of it, paste it into the box and click **Done**. You should see
    one label, **object**, with two attributes: **name** (text) and **format** (a list).
-4. **Select files**: under **My computer**, drag in **all files inside `images/`** (not
-   the folder itself, not `annotations.zip` or `labels.json`).
-5. Open **Advanced configuration** and set:
-   - **Image quality: 100** (the default 70 blurs small objects).
-   - **Segment size: 50** (splits the batch into jobs of 50 frames).
-   - Leave everything else as it is.
-6. Click **Submit & Open** and wait until the task page shows its jobs.
+4. **Select files**: under **My computer**, open the batch folder's `images/` folder, select
+   **all the files inside it** and drag them in (not the `images` folder itself, and not
+   `annotations.zip` or `labels.json`).
+5. Leave every other setting as it is (no need to open Advanced configuration).
+6. Click **Submit & Open** and wait until the task page shows its job.
 
 ### 3.4 Load the pre-drawn boxes (once per task, before you start)
 
 1. On the task page click **Actions** → **Upload annotations**.
 2. **Import format**: **CVAT 1.1**.
-3. Drop in `annotations.zip` from the batch folder and click **OK**.
+3. Drop in `annotations.zip` from the batch folder (e.g. `Mira_batch1/annotations.zip`; do not
+   unzip it) and click **OK**.
 4. Open the first job and check that boxes appear on the frames, and that clicking a box
    shows its name (e.g. `cup`) and a format (e.g. `real`) in the right sidebar.
 
@@ -200,6 +206,7 @@ The boxes come from a computer model, and it makes mistakes. For each box:
 |---|---|
 | is on an object with the right name | keep it; tighten the box if needed (5.4) |
 | is on an object with the **wrong name**, or a name that breaks 5.7 | correct the name |
+| is named just **toy** (common: about 1 in 12 pre-drawn boxes) | rename it to what the toy shows (`car`, `dog`, `apple`) or, if it shows nothing, the kind of toy (`blocks`, `rattle`, `doll`, `shape sorter`); format **toy** (5.5) |
 | is on a surface, a part of an object (5.1), or on nothing / background | delete it |
 | is on an object you **cannot recognise** (too blurry, dark or small to tell) | delete it |
 | is a **second box on the same object** | keep the better one, delete the other |
@@ -265,8 +272,7 @@ Special cases:
   visible part of their body, even if they are partly out of the frame.
 - If **only one body part** of someone is visible (an adult's hand reaching in from the
   edge), box only that body part, not a person.
-- **Body parts**: box the body parts in the word list (section 7: hand, finger, arm,
-  foot, toe, leg, knee, ankle, head, face, hair, eye, ear, nose, mouth, lip, tongue,
+- **Body parts**: box these body parts (hand, finger, arm, foot, toe, leg, knee, ankle, head, face, hair, eye, ear, nose, mouth, lip, tongue,
   tooth, cheek, chin, shoulder, tummy) on everyone, including the child's own hands and
   feet. A body part box can sit inside a person box. Do not box other body parts.
 - Small parts: box an eye, nose, mouth or tooth only if you can clearly see it.
@@ -276,14 +282,15 @@ Special cases:
 - **Lowercase, singular, no description**: `cup`, not `Cup`, `cups` or `red cup`. The only
   plural names are things that are always plural: `glasses`, `pants`, `jeans`, `shorts`,
   `pajamas`, `scissors`, `blocks` (a set), `tights`.
-- **Use the word-list word when it fits** (section 7): `couch` not `sofa`, `refrigerator`
-  not `fridge`, `tv` not `television`, `telephone` for any phone, `cat` not `kitty`,
-  `dog` not `puppy`, `cup` for a mug.
+- **Use the everyday name a parent would use**; there is no fixed word list (`cabinet`, `shelf`,
+  `rug`, `curtain`, `mirror`, `bag`, `microwave`, `laptop`, `pot`, `marker`, `playpen`). If two
+  everyday names fit (`couch` or `sofa`, `tv` or `television`), either is fine; we standardise
+  names afterwards.
 - **Use a more specific name only for a different kind of thing that people call by its
   own name**: `sippy cup`, `high chair`, `ceiling fan`, `cutting board`, `water bottle`,
   `teddy bear`. Not `plastic cup` or `big chair`.
-- **Not on the word list**: use the everyday name a parent would use (`cabinet`, `shelf`,
-  `rug`, `curtain`, `mirror`, `bag`, `microwave`, `laptop`, `pot`, `marker`, `playpen`).
+- **The model's usual slip**: it sometimes adds a material or colour (`plastic bag`, `plastic bin`):
+  drop it (`bag`, `bin`).
 - **Spell carefully**: names are matched to words by computer, so a typo turns an object
   into a new, unknown word.
 - If you do not know the name of something you can see clearly, name it as best you can
@@ -295,15 +302,12 @@ Special cases:
 |---|---|---|
 | **glass** | a drinking glass | window glass, eyeglasses |
 | **glasses** | eyeglasses, sunglasses | a drinking glass |
-| **cup** | a cup or mug, sippy cup | a glass or bowl |
 | **dish** | a serving dish or a dish of food you cannot call plate or bowl | use **plate** or **bowl** when it is one |
 | **nail** | a metal nail (hardware) | a fingernail (part of **finger**, not boxed) |
 | **can** | a metal can (food, drink) | a jar |
 | **paper** | sheets of paper, newspaper | napkins (**napkin**), books (**book**), a paper bag (**bag**) |
 | **closet** | a closet or wardrobe (doors closed or open) | a chest of drawers (**dresser**, plus **drawer** for each drawer) |
 | **plant** | a potted or garden plant | **flower** (the flower itself), **tree**, **grass** |
-| **fish** | a fish (animal or food) | |
-| **pony** | a pony or horse | |
 
 When in doubt about a name, note the file name in your questions list (6.3).
 
@@ -349,28 +353,7 @@ In your folder, keep two simple notes:
 
 ---
 
-## 7. Word list (use these words when they fit)
-
-This is a list of words young children learn (the CDI). Use a word from it whenever it
-fits the object (5.7); for anything else, use the everyday name. Objects that are not on
-the list are boxed too.
-
-| Group | Words |
-|---|---|
-| people | person |
-| animals | alligator, ant, bear, bee, bird, bunny, butterfly, cat, cow, deer, dog, donkey, duck, elephant, frog, giraffe, goose, hen, horse, lamb, lion, monkey, moose, mouse, owl, penguin, pig, pony, rooster, sheep, squirrel, tiger, turkey, turtle, wolf, zebra |
-| body parts | ankle, arm, cheek, chin, ear, eye, face, finger, foot, hair, hand, head, knee, leg, lip, mouth, nose, shoulder, toe, tongue, tooth, tummy |
-| clothing | beads, belt, bib, boots, coat, diaper, dress, glove, hat, jacket, jeans, mitten, necklace, pajamas, pants, scarf, shirt, shoe, shorts, slipper, sneaker, snowsuit, sock, sweater, tights, underpants |
-| food and drink | apple, applesauce, banana, beans, bread, butter, cake, candy, carrot, cereal, cheerios, cheese, chicken, chips, chocolate, coffee, coke, cookie, corn, cracker, egg, fish, grapes, gum, hamburger, jello, jelly, juice, lollipop, meat, melon, milk, muffin, nut, orange, pancake, pasta, pastry, peas, pickle, pizza, popcorn, popsicle, potato, pretzel, pudding, pumpkin, raisin, sandwich, soda, soup, strawberry, toast, tuna, vitamin, yogurt |
-| furniture and rooms | bathtub, bed, bench, chair, closet, couch, crib, door, drawer, dryer, oven, potty, refrigerator, shower, sink, stairs, stove, table, tv, window |
-| household | basket, blanket, bottle, bowl, box, broom, brush, bucket, camera, can, clock, comb, cup, dish, fork, glass, glasses, hammer, jar, key, knife, lamp, light, medicine, mop, nail, napkin, paper, pen, penny, picture, pillow, plant, plate, purse, radio, scissors, soap, spoon, tape, telephone, tissue, toothbrush, towel, trash, tray, vacuum, walker, watch |
-| outside | cloud, flag, flower, grass, hose, ladder, moon, pool, rock, roof, sandbox, shovel, slide, snowman, sprinkler, star, stick, stone, sun, swing, tree |
-| toys | ball, balloon, bat, blocks, book, bubbles, chalk, crayon, doll, glue, pencil, present, puzzle, teddy bear, toy |
-| vehicles | airplane, bicycle, boat, bus, car, firetruck, helicopter, motorcycle, sled, stroller, tractor, train, tricycle, truck |
-
----
-
-## 8. Quick checklist per frame
+## 7. Quick checklist per frame
 
 1. Every pre-drawn box: a discrete object, right name, tight? Otherwise fix or delete.
 2. Every discrete object in view has exactly one box (no limit per frame).

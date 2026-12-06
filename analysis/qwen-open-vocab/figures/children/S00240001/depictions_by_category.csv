@@ -1,0 +1,1395 @@
+cat,toy,drawing,photo,screen,real,depicted,boxes,share_depicted,frames,domain
+toy,47819,61,3,4,1870,47887,49757,0.9624173483128002,20206,toys
+block,5833,17,0,0,86,5850,5936,0.985512129380054,1115,toys
+ball,3897,21,0,0,1238,3918,5156,0.7598913886733902,3082,toys
+picture,0,231,2413,4,5460,2648,8108,0.32659102121361616,5668,household
+building block,1813,1,0,0,14,1814,1828,0.9923413566739606,359,toys
+animal,1478,210,12,2,259,1702,1961,0.8679245283018868,1495,animals
+drawing,0,1084,0,0,4,1084,1088,0.9963235294117647,644,household
+crocodile,605,362,0,0,69,967,1036,0.9333976833976834,1028,animals
+cup,822,36,0,0,5706,858,6564,0.13071297989031078,5326,household
+car,669,97,4,8,61,778,839,0.9272943980929678,634,vehicles
+elephant,239,478,9,0,0,726,726,1.0,511,animals
+cat,61,553,62,4,93,680,773,0.8796895213454075,638,animals
+dog,161,377,52,2,1663,592,2255,0.26252771618625276,2127,animals
+photo,0,0,548,0,58,548,606,0.9042904290429042,241,household
+teddy bear,472,63,1,0,26,536,562,0.9537366548042705,530,animals
+puzzle,468,1,0,0,119,469,588,0.7976190476190477,508,toys
+bird,10,414,11,4,5,439,444,0.9887387387387387,276,animals
+cow,86,326,18,0,0,430,430,1.0,365,animals
+pig,64,361,2,0,0,427,427,1.0,311,animals
+giraffe,98,304,4,0,0,406,406,1.0,192,animals
+shape sorter,398,0,0,0,2,398,400,0.995,384,toys
+magnetic tile,393,0,0,0,1,393,394,0.9974619289340102,54,toys
+duck,161,227,0,2,0,390,390,1.0,297,animals
+kitchen,385,0,0,0,14,385,399,0.9649122807017544,398,furniture_rooms
+star,121,237,0,17,48,375,423,0.8865248226950354,312,outside
+puzzle piece,344,0,0,0,193,344,537,0.6405959031657356,176,toys
+tree,9,315,2,4,1039,330,1369,0.2410518626734843,1182,outside
+doll,306,15,2,0,4,323,327,0.9877675840978594,307,toys
+xylophone,317,1,0,0,0,318,318,1.0,311,toys
+pot,309,2,0,0,945,311,1256,0.24761146496815287,1083,household
+alligator,161,140,0,6,26,307,333,0.9219219219219219,328,animals
+bucket,280,6,0,0,825,286,1111,0.25742574257425743,987,household
+cactus,267,16,0,0,7,283,290,0.9758620689655172,285,outside
+fish,35,198,11,35,2,279,281,0.9928825622775801,174,animals
+letter,177,94,0,0,619,271,890,0.3044943820224719,327,other
+lego,253,4,0,0,0,257,257,1.0,56,toys
+box,241,3,0,0,9097,244,9341,0.02612140027834279,7601,household
+character,1,209,1,32,1,243,244,0.9959016393442623,143,people
+dinosaur,35,203,0,2,3,240,243,0.9876543209876543,165,animals
+card,219,10,2,0,3789,231,4020,0.057462686567164176,1462,toys
+knob,229,0,0,0,1057,229,1286,0.1780715396578538,519,household
+flower,27,191,7,1,718,226,944,0.23940677966101695,710,outside
+bear,73,139,4,1,5,217,222,0.9774774774774775,192,animals
+child,0,204,5,0,44,209,253,0.8260869565217391,162,people
+phone,208,0,0,0,890,208,1098,0.1894353369763206,1076,household
+oven,202,4,0,0,668,206,874,0.23569794050343248,872,furniture_rooms
+rattle,205,0,0,0,2,205,207,0.9903381642512077,170,toys
+mouse,30,164,2,0,16,196,212,0.9245283018867925,162,animals
+rabbit,15,144,6,5,0,170,170,1.0,134,animals
+spoon,139,29,1,0,2497,169,2666,0.06339084771192798,2420,household
+baby gym,168,0,0,0,24,168,192,0.875,192,toys
+stove,165,2,0,0,1619,167,1786,0.093505039193729,1786,furniture_rooms
+stick,162,0,0,0,202,162,364,0.44505494505494503,206,outside
+lion,3,143,16,0,0,162,162,1.0,118,animals
+horse,33,123,3,0,0,159,159,1.0,152,animals
+sheep,11,143,5,0,0,159,159,1.0,125,animals
+faucet,157,1,0,0,1337,158,1495,0.10568561872909699,1456,household
+monkey,10,145,0,0,0,155,155,1.0,105,animals
+book,142,6,1,0,25437,149,25586,0.005823497225044947,11751,toys
+house,12,136,0,1,313,149,462,0.3225108225108225,417,furniture_rooms
+rainbow,5,142,0,0,3,147,150,0.98,88,outside
+apple,4,101,41,0,369,146,515,0.283495145631068,289,food_drink
+heart,6,140,0,0,3,146,149,0.9798657718120806,110,other
+crayon,137,8,0,0,2111,145,2256,0.06427304964539007,536,toys
+cloud,1,138,0,1,64,140,204,0.6862745098039216,130,outside
+wall decal,0,139,0,0,224,139,363,0.38292011019283745,353,furniture_rooms
+baby,0,107,31,1,31,139,170,0.8176470588235294,132,people
+girl,2,127,0,0,0,129,129,1.0,106,people
+sun,4,119,0,1,12,124,136,0.9117647058823529,135,outside
+letter block,123,0,0,0,152,123,275,0.44727272727272727,93,toys
+lemon,92,31,0,0,49,123,172,0.7151162790697675,131,food_drink
+bowl,111,11,0,0,5427,122,5549,0.02198594341322761,4816,household
+knife,114,5,1,0,613,120,733,0.16371077762619374,695,household
+text,0,87,0,32,131,119,250,0.476,206,other
+banana,39,78,1,0,405,118,523,0.22562141491395793,377,food_drink
+tiger,3,110,4,0,0,117,117,1.0,115,animals
+food,105,10,0,0,3489,115,3604,0.03190899001109878,2760,food_drink
+pan,114,0,0,0,277,114,391,0.2915601023017903,359,household
+pumpkin,30,80,0,0,126,110,236,0.4661016949152542,167,food_drink
+digital clock,0,0,0,109,114,109,223,0.48878923766816146,223,household
+tunnel,108,0,0,0,5,108,113,0.9557522123893806,112,toys
+starfish,7,76,2,22,1,107,108,0.9907407407407407,68,animals
+clock,31,6,0,69,1988,106,2094,0.050620821394460364,2086,household
+sink,101,5,0,0,925,106,1031,0.10281280310378274,999,furniture_rooms
+alphabet puzzle,106,0,0,0,1,106,107,0.9906542056074766,107,toys
+microwave,103,1,0,0,378,104,482,0.2157676348547718,482,furniture_rooms
+chicken,8,96,0,0,1,104,105,0.9904761904761905,100,animals
+beach ball,103,0,0,0,30,103,133,0.7744360902255639,133,toys
+plate,85,16,0,0,4290,101,4391,0.023001594169892964,4162,household
+avocado,5,94,2,0,9,101,110,0.9181818181818182,54,food_drink
+owl,0,97,3,0,0,100,100,1.0,93,animals
+bottle,57,33,9,0,9758,99,9857,0.010043623820635082,7104,household
+man,5,82,12,0,456,99,555,0.1783783783783784,518,people
+shirt,1,90,4,2,9070,97,9167,0.01058143340242173,9054,clothing
+guitar,74,20,0,0,33,94,127,0.7401574803149606,125,household
+carrot,8,77,6,0,160,91,251,0.36254980079681276,175,food_drink
+basketball hoop,87,3,0,0,12,90,102,0.8823529411764706,102,toys
+photograph,0,0,89,0,2,89,91,0.978021978021978,44,household
+penguin,5,82,1,0,0,88,88,1.0,59,animals
+mallet,86,0,0,0,3,86,89,0.9662921348314607,84,toys
+shoe,47,32,4,0,3878,83,3961,0.02095430446856854,2654,clothing
+butterfly,0,80,2,0,16,82,98,0.8367346938775511,43,animals
+egg,61,20,0,0,52,81,133,0.6090225563909775,71,food_drink
+painting,0,79,2,0,18,81,99,0.8181818181818182,64,household
+whale,4,77,0,0,0,81,81,1.0,69,animals
+alphabet block,79,0,0,0,3,79,82,0.9634146341463414,26,toys
+frog,40,29,1,9,0,79,79,1.0,73,animals
+face,0,63,9,6,466,78,544,0.14338235294117646,517,body_parts
+screen,0,0,0,77,8,77,85,0.9058823529411765,85,household
+basket,74,2,0,0,6102,76,6178,0.012301715765619942,5694,household
+mickey mouse,2,74,0,0,0,76,76,1.0,61,animals
+orange,0,71,4,0,268,75,343,0.21865889212827988,174,food_drink
+leaf,0,73,0,0,462,73,535,0.13644859813084112,256,outside
+boat,12,60,1,0,0,73,73,1.0,39,vehicles
+table,41,31,0,0,18346,72,18418,0.003909219242045825,17509,furniture_rooms
+play tunnel,72,0,0,0,27,72,99,0.7272727272727273,99,outside
+dress,7,57,3,0,160,67,227,0.29515418502202645,221,clothing
+candy cane,27,40,0,0,23,67,90,0.7444444444444445,52,food_drink
+baby activity center,66,0,0,0,90,66,156,0.4230769230769231,156,people
+frying pan,66,0,0,0,72,66,138,0.4782608695652174,119,household
+snowflake,14,52,0,0,10,66,76,0.868421052631579,32,outside
+triangle,64,2,0,0,3,66,69,0.9565217391304348,38,other
+santa claus,16,44,5,0,6,65,71,0.9154929577464789,59,people
+smiley face,49,12,2,1,44,64,108,0.5925925925925926,41,other
+goat,4,54,5,0,0,63,63,1.0,60,animals
+sippy cup,61,0,0,0,1646,61,1707,0.035735207967193906,1629,household
+water table,61,0,0,0,3,61,64,0.953125,64,furniture_rooms
+spatula,60,0,0,0,254,60,314,0.1910828025477707,298,household
+spider,5,54,1,0,1,60,61,0.9836065573770492,58,animals
+drawer,59,0,0,0,1259,59,1318,0.044764795144157814,950,furniture_rooms
+baby walker,59,0,0,0,107,59,166,0.35542168674698793,166,household
+mold,58,0,0,0,12,58,70,0.8285714285714286,17,household
+cube,58,0,0,0,2,58,60,0.9666666666666667,26,toys
+boy,0,57,0,0,0,57,57,1.0,54,people
+chair,26,27,2,1,22796,56,22852,0.0024505513740591634,15230,furniture_rooms
+illustration,0,55,0,0,0,55,55,1.0,28,household
+ring,53,1,0,0,1850,54,1904,0.028361344537815126,1879,clothing
+pizza,51,3,0,0,38,54,92,0.5869565217391305,56,food_drink
+woman,1,49,3,0,522,53,575,0.09217391304347826,565,people
+snowman,19,34,0,0,4,53,57,0.9298245614035088,45,outside
+board game,51,1,0,0,94,52,146,0.3561643835616438,98,toys
+donkey,9,43,0,0,0,52,52,1.0,50,animals
+princess,0,52,0,0,0,52,52,1.0,26,people
+balloon,16,34,0,1,439,51,490,0.10408163265306122,253,toys
+button,50,0,0,1,192,51,243,0.20987654320987653,76,clothing
+scissors,46,5,0,0,136,51,187,0.2727272727272727,177,household
+drum,48,2,0,0,1,50,51,0.9803921568627451,46,toys
+baby toy,50,0,0,0,0,50,50,1.0,35,toys
+fork,5,42,2,0,1129,49,1178,0.04159592529711375,1139,household
+watermelon,3,44,2,0,13,49,62,0.7903225806451613,57,food_drink
+walker,49,0,0,0,8,49,57,0.8596491228070176,56,household
+farmer,5,44,0,0,0,49,49,1.0,46,people
+cabinet,44,4,0,0,9369,48,9417,0.005097164702134438,8648,furniture_rooms
+alphabet puzzle piece,48,0,0,0,0,48,48,1.0,6,toys
+strawberry,7,38,2,0,1188,47,1235,0.03805668016194332,496,food_drink
+grape,3,42,2,0,15,47,62,0.7580645161290323,53,food_drink
+lego block,47,0,0,0,0,47,47,1.0,8,toys
+minnie mouse,3,44,0,0,0,47,47,1.0,32,animals
+shelf,44,2,0,0,5427,46,5473,0.008404896765941897,5314,furniture_rooms
+christmas tree,22,23,1,0,522,46,568,0.08098591549295775,564,outside
+letter tile,46,0,0,0,13,46,59,0.7796610169491526,12,toys
+hammer,45,0,0,0,2,45,47,0.9574468085106383,46,household
+hat,6,38,0,0,206,44,250,0.176,243,clothing
+camera,31,8,2,3,52,44,96,0.4583333333333333,92,household
+tray,42,1,0,0,1966,43,2009,0.02140368342458935,1987,household
+tent,40,3,0,0,32,43,75,0.5733333333333334,74,toys
+hook,42,0,0,0,136,42,178,0.23595505617977527,60,household
+cookie cutter,40,0,0,0,0,40,40,1.0,8,household
+handle,39,0,0,0,129,39,168,0.23214285714285715,127,household
+chalk,39,0,0,0,99,39,138,0.2826086956521739,31,toys
+bead,39,0,0,0,43,39,82,0.47560975609756095,36,toys
+mango,1,29,9,0,22,39,61,0.639344262295082,48,food_drink
+pineapple,8,30,1,0,8,39,47,0.8297872340425532,46,food_drink
+seahorse,0,26,2,11,0,39,39,1.0,30,animals
+zebra,1,38,0,0,0,39,39,1.0,38,animals
+shovel,29,9,0,0,7,38,45,0.8444444444444444,39,outside
+deer,1,37,0,0,0,38,38,1.0,22,animals
+hello kitty,38,0,0,0,0,38,38,1.0,38,animals
+turtle,11,23,4,0,0,38,38,1.0,34,animals
+wall art,0,34,3,0,1130,37,1167,0.031705227077977724,1142,household
+hand,4,21,11,0,18135,36,18171,0.001981178801386825,13840,body_parts
+building,0,31,3,2,205,36,241,0.14937759336099585,235,toys
+activity center,36,0,0,0,9,36,45,0.8,45,toys
+truck,27,8,1,0,0,36,36,1.0,34,vehicles
+castle,3,32,0,0,0,35,35,1.0,35,toys
+chick,2,33,0,0,0,35,35,1.0,25,animals
+mermaid,0,33,0,2,0,35,35,1.0,25,people
+panda,6,29,0,0,0,35,35,1.0,33,animals
+sticker,0,29,5,0,816,34,850,0.04,302,household
+jigsaw puzzle,34,0,0,0,37,34,71,0.4788732394366197,62,toys
+flag,0,34,0,0,4,34,38,0.8947368421052632,29,outside
+moon,0,31,0,3,1,34,35,0.9714285714285714,35,outside
+crab,21,11,0,1,0,33,33,1.0,33,animals
+coin,32,0,0,0,145,32,177,0.1807909604519774,50,other
+ladle,32,0,0,0,31,32,63,0.5079365079365079,62,household
+water wheel,32,0,0,0,0,32,32,1.0,17,vehicles
+sofa,25,3,1,2,7577,31,7608,0.00407465825446898,7312,furniture_rooms
+utensil,31,0,0,0,225,31,256,0.12109375,223,household
+tomato,1,29,1,0,162,31,193,0.16062176165803108,124,food_drink
+mobile,30,1,0,0,22,31,53,0.5849056603773585,53,toys
+lime,15,16,0,0,6,31,37,0.8378378378378378,31,food_drink
+bag,28,2,0,0,4775,30,4805,0.006243496357960458,4401,household
+lid,30,0,0,0,196,30,226,0.13274336283185842,203,household
+dolphin,2,24,0,4,0,30,30,1.0,20,animals
+squirrel,2,27,1,0,0,30,30,1.0,30,animals
+wall decoration,9,19,1,0,2785,29,2814,0.010305614783226724,2758,household
+refrigerator,21,8,0,0,1425,29,1454,0.019944979367262722,1453,furniture_rooms
+gift box,6,23,0,0,19,29,48,0.6041666666666666,26,household
+gingerbread man,16,13,0,0,3,29,32,0.90625,30,animals
+monster,0,28,0,1,0,29,29,1.0,24,people
+square,28,1,0,0,0,29,29,1.0,22,other
+train,19,10,0,0,0,29,29,1.0,25,vehicles
+door,7,18,2,1,15647,28,15675,0.0017862838915470493,12414,furniture_rooms
+window,4,23,0,1,10229,28,10257,0.0027298430340255437,9008,furniture_rooms
+clothing,3,19,2,4,4061,28,4089,0.006847640009782343,3392,clothing
+dragon,2,24,0,2,2,28,30,0.9333333333333333,30,people
+bed,5,22,0,0,3122,27,3149,0.008574150523975865,3128,furniture_rooms
+cookie,11,16,0,0,188,27,215,0.12558139534883722,106,food_drink
+cherry,0,27,0,0,1,27,28,0.9642857142857143,26,food_drink
+jar,1,25,0,0,4939,26,4965,0.0052366565961732125,4146,household
+christmas ornament,26,0,0,0,430,26,456,0.05701754385964912,74,toys
+fruit,22,3,1,0,53,26,79,0.3291139240506329,52,food_drink
+skull,2,24,0,0,5,26,31,0.8387096774193549,30,body_parts
+baby rattle,26,0,0,0,3,26,29,0.896551724137931,21,toys
+pear,0,25,1,0,0,26,26,1.0,25,food_drink
+container,24,1,0,0,2747,25,2772,0.009018759018759018,2390,household
+bin,25,0,0,0,583,25,608,0.04111842105263158,571,household
+poster,0,10,15,0,265,25,290,0.08620689655172414,268,household
+baby activity gym,25,0,0,0,7,25,32,0.78125,32,people
+alphabet letter,25,0,0,0,1,25,26,0.9615384615384616,7,other
+bat,0,24,0,0,0,24,24,1.0,23,toys
+jenga block,23,0,0,0,3,23,26,0.8846153846153846,3,toys
+caterpillar,5,17,1,0,0,23,23,1.0,22,animals
+kiwi,1,20,2,0,0,23,23,1.0,19,food_drink
+video game,0,0,0,23,0,23,23,1.0,23,toys
+television,0,0,0,22,3140,22,3162,0.006957621758380772,3161,furniture_rooms
+tongs,22,0,0,0,17,22,39,0.5641025641025641,38,household
+marble,22,0,0,0,4,22,26,0.8461538461538461,8,toys
+figure,18,4,0,0,1,22,23,0.9565217391304348,22,toys
+eggplant,0,21,1,0,0,22,22,1.0,19,food_drink
+gift,7,14,0,0,13,21,34,0.6176470588235294,22,toys
+drawing board,21,0,0,0,8,21,29,0.7241379310344828,29,household
+wheel,21,0,0,0,8,21,29,0.7241379310344828,15,household
+magnetic drawing board,21,0,0,0,1,21,22,0.9545454545454546,22,toys
+play kitchen,21,0,0,0,1,21,22,0.9545454545454546,22,toys
+bee,0,19,2,0,0,21,21,1.0,18,animals
+bread,7,12,1,0,618,20,638,0.03134796238244514,560,food_drink
+toothbrush,20,0,0,0,271,20,291,0.06872852233676977,202,household
+broccoli,0,20,0,0,28,20,48,0.4166666666666667,39,food_drink
+display,2,0,0,18,4,20,24,0.8333333333333334,24,household
+plum,0,19,1,0,2,20,22,0.9090909090909091,18,food_drink
+ghost,0,20,0,0,0,20,20,1.0,12,people
+lamp,10,9,0,0,8587,19,8606,0.0022077620264931443,7686,household
+wall hanging,16,3,0,0,1225,19,1244,0.01527331189710611,1230,household
+stove knob,19,0,0,0,91,19,110,0.17272727272727273,40,furniture_rooms
+artwork,0,17,2,0,56,19,75,0.25333333333333335,74,household
+glasses,1,18,0,0,29,19,48,0.3958333333333333,45,household
+rod,19,0,0,0,9,19,28,0.6785714285714286,15,household
+umbrella,0,19,0,0,3,19,22,0.8636363636363636,20,household
+pail,18,1,0,0,2,19,21,0.9047619047619048,14,household
+spiky ball,19,0,0,0,1,19,20,0.95,11,toys
+fox,0,17,2,0,0,19,19,1.0,18,animals
+hippo,0,19,0,0,0,19,19,1.0,14,animals
+letter puzzle piece,19,0,0,0,0,19,19,1.0,3,toys
+reindeer,8,11,0,0,0,19,19,1.0,17,animals
+shape sorter piece,19,0,0,0,0,19,19,1.0,4,toys
+stitch,18,1,0,0,0,19,19,1.0,19,toys
+grass,0,14,0,4,201,18,219,0.0821917808219178,211,outside
+activity toy,18,0,0,0,0,18,18,1.0,18,toys
+bubble machine,18,0,0,0,0,18,18,1.0,18,toys
+mice,0,18,0,0,0,18,18,1.0,11,animals
+octopus,2,13,0,3,0,18,18,1.0,16,animals
+stool,7,9,1,0,701,17,718,0.023676880222841225,696,furniture_rooms
+brick,17,0,0,0,292,17,309,0.05501618122977346,204,toys
+sponge,16,1,0,0,143,17,160,0.10625,151,household
+cheese,6,10,1,0,125,17,142,0.11971830985915492,85,food_drink
+teether,17,0,0,0,2,17,19,0.8947368421052632,17,toys
+kitchen set,17,0,0,0,0,17,17,1.0,17,toys
+parrot,0,15,2,0,0,17,17,1.0,14,animals
+picture frame,0,14,2,0,9225,16,9241,0.0017314143490964181,6214,household
+pillow,16,0,0,0,6652,16,6668,0.0023995200959808036,5061,household
+play mat,16,0,0,0,699,16,715,0.022377622377622378,707,toys
+mat,16,0,0,0,661,16,677,0.023633677991137372,661,household
+onion,1,15,0,0,37,16,53,0.3018867924528302,31,food_drink
+peach,1,11,4,0,9,16,25,0.64,20,food_drink
+reflection,0,0,0,16,2,16,18,0.8888888888888888,18,other
+shape,16,0,0,0,1,16,17,0.9411764705882353,5,other
+anchor,0,16,0,0,0,16,16,1.0,2,household
+circle,16,0,0,0,0,16,16,1.0,10,other
+planet,0,16,0,0,0,16,16,1.0,4,other
+t-shirt,4,11,0,0,6566,15,6581,0.002279288861875095,6544,clothing
+magnet,12,0,3,0,2243,15,2258,0.006643046944198406,551,household
+toilet,14,1,0,0,98,15,113,0.13274336283185842,109,furniture_rooms
+figurine,15,0,0,0,28,15,43,0.3488372093023256,40,toys
+strainer,15,0,0,0,11,15,26,0.5769230769230769,26,household
+bow,9,6,0,0,8,15,23,0.6521739130434783,22,clothing
+basketball,6,9,0,0,6,15,21,0.7142857142857143,21,toys
+barn,3,12,0,0,0,15,15,1.0,15,outside
+christmas cake,0,15,0,0,0,15,15,1.0,3,food_drink
+lizard,3,12,0,0,0,15,15,1.0,15,animals
+shape puzzle,15,0,0,0,0,15,15,1.0,15,toys
+pants,0,14,0,0,4218,14,4232,0.0033081285444234404,4182,clothing
+hair,0,12,0,2,1732,14,1746,0.008018327605956471,1731,body_parts
+cutting board,11,3,0,0,1378,14,1392,0.010057471264367816,1145,household
+plant,3,10,0,1,995,14,1009,0.013875123885034688,761,household
+night light,7,1,0,6,48,14,62,0.22580645161290322,56,household
+bicycle,2,12,0,0,6,14,20,0.7,18,vehicles
+puzzle board,14,0,0,0,2,14,16,0.875,16,toys
+cartoon,0,13,0,1,1,14,15,0.9333333333333333,15,toys
+swing,1,13,0,0,1,14,15,0.9333333333333333,13,outside
+flamingo,0,14,0,0,0,14,14,1.0,14,animals
+honey pot,0,14,0,0,0,14,14,1.0,2,household
+letter m,4,10,0,0,0,14,14,1.0,13,other
+letter piece,14,0,0,0,0,14,14,1.0,2,other
+shorts,0,13,0,0,2343,13,2356,0.0055178268251273345,2352,clothing
+mug,5,8,0,0,925,13,938,0.013859275053304905,890,household
+boot,4,9,0,0,152,13,165,0.07878787878787878,89,clothing
+paint,0,13,0,0,150,13,163,0.07975460122699386,73,household
+brush,13,0,0,0,54,13,67,0.19402985074626866,56,household
+computer screen,0,0,0,13,1,13,14,0.9285714285714286,14,household
+lemon slice,13,0,0,0,1,13,14,0.9285714285714286,11,food_drink
+gun,13,0,0,0,0,13,13,1.0,12,toys
+letter toy,13,0,0,0,0,13,13,1.0,1,toys
+ship,0,13,0,0,0,13,13,1.0,5,vehicles
+speech bubble,0,13,0,0,0,13,13,1.0,5,other
+wall clock,10,2,0,0,1067,12,1079,0.011121408711770158,1073,household
+cart,7,5,0,0,37,12,49,0.24489795918367346,49,household
+cake,0,10,2,0,11,12,23,0.5217391304347826,18,food_drink
+keyboard,12,0,0,0,9,12,21,0.5714285714285714,21,household
+piano,9,2,0,1,5,12,17,0.7058823529411765,17,household
+paw print,0,12,0,0,1,12,13,0.9230769230769231,10,other
+baby activity toy,12,0,0,0,0,12,12,1.0,12,toys
+duckling,0,12,0,0,0,12,12,1.0,5,animals
+fairy,0,7,0,5,0,12,12,1.0,6,people
+ladybug,4,8,0,0,0,12,12,1.0,11,animals
+llama,0,10,2,0,0,12,12,1.0,10,animals
+maraca,12,0,0,0,0,12,12,1.0,3,toys
+peacock,0,12,0,0,0,12,12,1.0,10,animals
+dish,7,4,0,0,531,11,542,0.02029520295202952,383,household
+fence,1,10,0,0,374,11,385,0.02857142857142857,383,outside
+pot lid,11,0,0,0,79,11,90,0.12222222222222222,78,household
+desk,0,11,0,0,63,11,74,0.14864864864864866,67,furniture_rooms
+comb,11,0,0,0,27,11,38,0.2894736842105263,28,household
+light projection,0,3,0,8,6,11,17,0.6470588235294118,15,household
+educational toy,11,0,0,0,1,11,12,0.9166666666666666,11,toys
+alphabet letter toy,11,0,0,0,0,11,11,1.0,1,toys
+construction toy,11,0,0,0,0,11,11,1.0,9,toys
+cricket ball,11,0,0,0,0,11,11,1.0,1,toys
+farm animal puzzle,11,0,0,0,0,11,11,1.0,10,toys
+insect,0,11,0,0,0,11,11,1.0,11,animals
+magnetic building block,11,0,0,0,0,11,11,1.0,3,toys
+rocket,8,3,0,0,0,11,11,1.0,11,toys
+student,0,11,0,0,0,11,11,1.0,2,people
+wall-mounted toy,11,0,0,0,0,11,11,1.0,11,toys
+counter,9,1,0,0,1738,10,1748,0.005720823798627002,1748,furniture_rooms
+potted plant,6,4,0,0,688,10,698,0.014326647564469915,422,household
+doorknob,10,0,0,0,675,10,685,0.014598540145985401,603,furniture_rooms
+baby bottle,8,2,0,0,410,10,420,0.023809523809523808,411,household
+stroller,9,1,0,0,238,10,248,0.04032258064516129,247,vehicles
+blueberry,0,10,0,0,149,10,159,0.06289308176100629,123,food_drink
+pitcher,7,3,0,0,109,10,119,0.08403361344537816,116,household
+candle,1,9,0,0,91,10,101,0.09900990099009901,86,household
+letter a,7,3,0,0,40,10,50,0.2,50,other
+puzzle mat,10,0,0,0,27,10,37,0.2702702702702703,24,household
+water bead,10,0,0,0,21,10,31,0.3225806451612903,24,food_drink
+game piece,10,0,0,0,19,10,29,0.3448275862068966,6,toys
+measuring cup,0,10,0,0,18,10,28,0.35714285714285715,23,household
+pacifier,9,1,0,0,14,10,24,0.4166666666666667,23,household
+game board,8,2,0,0,10,10,20,0.5,19,toys
+sunflower,0,8,2,0,6,10,16,0.625,16,outside
+alphabet,9,1,0,0,3,10,13,0.7692307692307693,11,other
+watering can,10,0,0,0,3,10,13,0.7692307692307693,12,household
+crown,3,6,1,0,2,10,12,0.8333333333333334,12,toys
+projection,0,6,0,4,2,10,12,0.8333333333333334,8,other
+ice cream cone,0,10,0,0,1,10,11,0.9090909090909091,9,food_drink
+activity cube,10,0,0,0,0,10,10,1.0,10,toys
+bus,2,8,0,0,0,10,10,1.0,9,vehicles
+corn,0,10,0,0,0,10,10,1.0,10,food_drink
+crawling tunnel,10,0,0,0,0,10,10,1.0,10,outside
+hen,1,9,0,0,0,10,10,1.0,9,animals
+sketch,0,10,0,0,0,10,10,1.0,6,other
+wall toy,10,0,0,0,0,10,10,1.0,10,toys
+sweater,1,8,0,0,2901,9,2910,0.003092783505154639,2824,clothing
+storage bin,9,0,0,0,1742,9,1751,0.005139920045688178,1375,household
+sock,1,8,0,0,1429,9,1438,0.006258692628650904,1054,clothing
+backpack,3,6,0,0,472,9,481,0.018711018711018712,455,clothing
+sky,0,6,0,3,256,9,265,0.033962264150943396,265,outside
+tablet,7,0,0,2,120,9,129,0.06976744186046512,123,household
+vegetable,6,3,0,0,26,9,35,0.2571428571428571,28,food_drink
+cylinder,9,0,0,0,9,9,18,0.5,14,other
+activity board,9,0,0,0,1,9,10,0.9,10,toys
+burner,9,0,0,0,1,9,10,0.9,6,furniture_rooms
+mitten,8,1,0,0,1,9,10,0.9,9,clothing
+plushie,9,0,0,0,1,9,10,0.9,8,toys
+writing,0,9,0,0,1,9,10,0.9,9,other
+face of a man,0,9,0,0,0,9,9,1.0,1,people
+footprint,0,3,6,0,0,9,9,1.0,8,other
+frying egg,9,0,0,0,0,9,9,1.0,1,food_drink
+laptop screen,0,0,0,9,0,9,9,1.0,9,household
+letter d,3,6,0,0,0,9,9,1.0,9,other
+seagull,0,5,4,0,0,9,9,1.0,4,animals
+seal,1,8,0,0,0,9,9,1.0,7,animals
+seaweed,0,9,0,0,0,9,9,1.0,3,outside
+triangle block,9,0,0,0,0,9,9,1.0,3,toys
+bookshelf,1,7,0,0,4167,8,4175,0.0019161676646706587,4116,furniture_rooms
+eye,3,5,0,0,222,8,230,0.034782608695652174,156,body_parts
+game controller,1,0,0,7,51,8,59,0.13559322033898305,52,toys
+bauble,8,0,0,0,31,8,39,0.20512820512820512,7,household
+timer,0,0,0,8,18,8,26,0.3076923076923077,26,household
+egg carton,8,0,0,0,14,8,22,0.36363636363636365,22,household
+star pillow,8,0,0,0,14,8,22,0.36363636363636365,22,household
+candy,4,4,0,0,13,8,21,0.38095238095238093,21,food_drink
+baseball,6,2,0,0,6,8,14,0.5714285714285714,6,toys
+bubble wand,8,0,0,0,6,8,14,0.5714285714285714,14,toys
+raspberry,0,8,0,0,6,8,14,0.5714285714285714,10,food_drink
+racket,6,2,0,0,5,8,13,0.6153846153846154,11,toys
+number,1,7,0,0,4,8,12,0.6666666666666666,11,other
+tooth,5,3,0,0,3,8,11,0.7272727272727273,7,body_parts
+gear,8,0,0,0,2,8,10,0.8,5,other
+slide,3,5,0,0,2,8,10,0.8,10,outside
+maze,8,0,0,0,1,8,9,0.8888888888888888,9,toys
+teapot,5,3,0,0,1,8,9,0.8888888888888888,9,household
+alphabet board,8,0,0,0,0,8,8,1.0,8,toys
+animal puzzle,8,0,0,0,0,8,8,1.0,8,toys
+bunny,1,7,0,0,0,8,8,1.0,4,animals
+clownfish,0,8,0,0,0,8,8,1.0,3,animals
+crescent moon,0,8,0,0,0,8,8,1.0,4,outside
+face of a woman,0,8,0,0,0,8,8,1.0,1,people
+funnel,8,0,0,0,0,8,8,1.0,6,household
+green bean,0,8,0,0,0,8,8,1.0,8,food_drink
+handprint,0,2,6,0,0,8,8,1.0,7,body_parts
+musical toy,8,0,0,0,0,8,8,1.0,8,toys
+raccoon,1,5,2,0,0,8,8,1.0,8,animals
+shape mold,8,0,0,0,0,8,8,1.0,1,household
+crib,2,5,0,0,2969,7,2976,0.0023521505376344087,2953,furniture_rooms
+glass,0,7,0,0,599,7,606,0.01155115511551155,569,household
+trouser,0,7,0,0,260,7,267,0.026217228464419477,259,clothing
+toaster,7,0,0,0,250,7,257,0.027237354085603113,257,household
+foam mat,7,0,0,0,197,7,204,0.03431372549019608,171,household
+shoes,0,7,0,0,47,7,54,0.12962962962962962,47,clothing
+helmet,6,1,0,0,43,7,50,0.14,46,clothing
+colander,7,0,0,0,41,7,48,0.14583333333333334,46,household
+board,7,0,0,0,28,7,35,0.2,33,household
+bathtub,3,4,0,0,27,7,34,0.20588235294117646,33,furniture_rooms
+cucumber,1,6,0,0,24,7,31,0.22580645161290322,25,food_drink
+oven door,7,0,0,0,18,7,25,0.28,25,furniture_rooms
+ramp,7,0,0,0,17,7,24,0.2916666666666667,12,toys
+orange slice,0,6,1,0,12,7,19,0.3684210526315789,11,food_drink
+ladder,0,7,0,0,8,7,15,0.4666666666666667,15,outside
+structure,7,0,0,0,3,7,10,0.7,10,other
+baseball bat,7,0,0,0,1,7,8,0.875,4,toys
+dog figurine,7,0,0,0,1,7,8,0.875,8,animals
+peg,7,0,0,0,1,7,8,0.875,2,toys
+play gym,7,0,0,0,1,7,8,0.875,8,toys
+playset,7,0,0,0,1,7,8,0.875,8,toys
+spout,7,0,0,0,1,7,8,0.875,5,household
+ambulance,0,7,0,0,0,7,7,1.0,6,vehicles
+astronaut,0,7,0,0,0,7,7,1.0,6,people
+letter puzzle,7,0,0,0,0,7,7,1.0,7,toys
+pizza slice,7,0,0,0,0,7,7,1.0,5,food_drink
+play-doh,7,0,0,0,0,7,7,1.0,2,toys
+pony,0,5,2,0,0,7,7,1.0,6,animals
+puzzle knob,7,0,0,0,0,7,7,1.0,2,toys
+robot,6,1,0,0,0,7,7,1.0,7,toys
+soccer ball,1,6,0,0,0,7,7,1.0,7,toys
+clothes,3,3,0,0,644,6,650,0.009230769230769232,563,clothing
+fan,5,1,0,0,137,6,143,0.04195804195804196,142,household
+car seat,5,0,1,0,88,6,94,0.06382978723404255,90,vehicles
+projector,6,0,0,0,57,6,63,0.09523809523809523,63,household
+blackberry,0,6,0,0,19,6,25,0.24,17,food_drink
+baby jumper,6,0,0,0,14,6,20,0.3,20,people
+green stick,6,0,0,0,7,6,13,0.46153846153846156,8,outside
+basin,6,0,0,0,5,6,11,0.5454545454545454,8,household
+graphic,0,6,0,0,5,6,11,0.5454545454545454,11,other
+inflatable ball,6,0,0,0,3,6,9,0.6666666666666666,9,toys
+scoop,6,0,0,0,3,6,9,0.6666666666666666,8,household
+ice cream,3,3,0,0,1,6,7,0.8571428571428571,6,food_drink
+radio,6,0,0,0,1,6,7,0.8571428571428571,7,household
+airplane,1,5,0,0,0,6,6,1.0,6,vehicles
+avocado drawing,0,6,0,0,0,6,6,1.0,1,food_drink
+cricket,0,2,0,4,0,6,6,1.0,4,animals
+dandelion,0,6,0,0,0,6,6,1.0,3,outside
+fire truck,0,6,0,0,0,6,6,1.0,6,vehicles
+green toy,6,0,0,0,0,6,6,1.0,6,toys
+hedgehog,2,4,0,0,0,6,6,1.0,6,animals
+joker,0,3,3,0,0,6,6,1.0,6,people
+letter o,6,0,0,0,0,6,6,1.0,6,other
+letter u,6,0,0,0,0,6,6,1.0,6,other
+magnetic building tile,6,0,0,0,0,6,6,1.0,3,toys
+maze toy,6,0,0,0,0,6,6,1.0,6,toys
+pea,0,6,0,0,0,6,6,1.0,6,food_drink
+projected image,0,1,0,5,0,6,6,1.0,6,household
+pterodactyl,0,6,0,0,0,6,6,1.0,5,animals
+pterosaur,0,6,0,0,0,6,6,1.0,6,animals
+rainbow toy,6,0,0,0,0,6,6,1.0,6,toys
+rectangle,6,0,0,0,0,6,6,1.0,5,other
+red ball,6,0,0,0,0,6,6,1.0,5,toys
+ring toy,6,0,0,0,0,6,6,1.0,6,toys
+rooster,0,6,0,0,0,6,6,1.0,6,animals
+shape block,6,0,0,0,0,6,6,1.0,2,toys
+sloth,2,4,0,0,0,6,6,1.0,5,animals
+star fruit,0,6,0,0,0,6,6,1.0,6,food_drink
+swing set,0,6,0,0,0,6,6,1.0,5,outside
+tower,5,1,0,0,0,6,6,1.0,6,toys
+sign,0,4,1,0,2146,5,2151,0.0023245002324500234,1817,household
+pen,3,2,0,0,337,5,342,0.014619883040935672,316,toys
+kettle,5,0,0,0,266,5,271,0.01845018450184502,271,household
+sandwich,0,5,0,0,200,5,205,0.024390243902439025,161,food_drink
+scarf,2,3,0,0,35,5,40,0.125,25,clothing
+drawer handle,5,0,0,0,24,5,29,0.1724137931034483,18,furniture_rooms
+water,0,3,0,2,14,5,19,0.2631578947368421,19,food_drink
+alphabet mat,5,0,0,0,12,5,17,0.29411764705882354,17,household
+stove burner,5,0,0,0,9,5,14,0.35714285714285715,8,furniture_rooms
+token,5,0,0,0,9,5,14,0.35714285714285715,3,household
+whisk,5,0,0,0,7,5,12,0.4166666666666667,12,household
+present,0,5,0,0,5,5,10,0.5,8,toys
+crawling mat,5,0,0,0,4,5,9,0.5555555555555556,9,household
+cloth book,5,0,0,0,3,5,8,0.625,6,toys
+cupcake,0,5,0,0,3,5,8,0.625,8,food_drink
+sieve,5,0,0,0,3,5,8,0.625,8,household
+baby play gym,5,0,0,0,2,5,7,0.7142857142857143,7,people
+calculator,5,0,0,0,2,5,7,0.7142857142857143,7,household
+donut,3,2,0,0,2,5,7,0.7142857142857143,6,food_drink
+hoop,5,0,0,0,2,5,7,0.7142857142857143,7,toys
+rolling pin,5,0,0,0,2,5,7,0.7142857142857143,7,household
+busy board,5,0,0,0,1,5,6,0.8333333333333334,6,toys
+block tower,5,0,0,0,0,5,5,1.0,5,toys
+bridge,0,4,1,0,0,5,5,1.0,5,outside
+building set,5,0,0,0,0,5,5,1.0,4,toys
+camel,0,5,0,0,0,5,5,1.0,4,animals
+construction block,5,0,0,0,0,5,5,1.0,1,toys
+crawling gym,5,0,0,0,0,5,5,1.0,5,furniture_rooms
+crocodile puzzle,5,0,0,0,0,5,5,1.0,5,toys
+crocodile toy,5,0,0,0,0,5,5,1.0,5,toys
+dumbo,0,5,0,0,0,5,5,1.0,5,animals
+felt candy cane,0,5,0,0,0,5,5,1.0,2,food_drink
+fingerprint toy,5,0,0,0,0,5,5,1.0,1,toys
+fishing rod,5,0,0,0,0,5,5,1.0,2,household
+green cube,5,0,0,0,0,5,5,1.0,1,household
+hippopotamus,1,3,1,0,0,5,5,1.0,4,animals
+landscape,0,1,3,1,0,5,5,1.0,5,outside
+lego brick,5,0,0,0,0,5,5,1.0,2,toys
+lego figure,0,5,0,0,0,5,5,1.0,5,toys
+letter h,5,0,0,0,0,5,5,1.0,5,other
+magnetic tile toy,5,0,0,0,0,5,5,1.0,2,toys
+mushroom,3,2,0,0,0,5,5,1.0,4,outside
+pie,0,5,0,0,0,5,5,1.0,4,food_drink
+polar bear,0,5,0,0,0,5,5,1.0,3,animals
+radish,0,5,0,0,0,5,5,1.0,5,food_drink
+rainbow xylophone,5,0,0,0,0,5,5,1.0,5,household
+santa hat,3,2,0,0,0,5,5,1.0,4,clothing
+skunk,0,2,3,0,0,5,5,1.0,5,animals
+stegosaurus,0,5,0,0,0,5,5,1.0,5,animals
+tug,5,0,0,0,0,5,5,1.0,1,vehicles
+curtain,0,4,0,0,20997,4,21001,0.00019046712061330414,17072,furniture_rooms
+foot,0,2,2,0,3404,4,3408,0.0011737089201877935,2621,body_parts
+high chair,1,3,0,0,2526,4,2530,0.0015810276679841897,2494,furniture_rooms
+water bottle,4,0,0,0,1872,4,1876,0.0021321961620469083,1768,household
+light bulb,0,4,0,0,1720,4,1724,0.002320185614849188,748,household
+flowerpot,3,1,0,0,310,4,314,0.012738853503184714,201,household
+flower pot,3,1,0,0,230,4,234,0.017094017094017096,136,household
+stocking,1,3,0,0,120,4,124,0.03225806451612903,63,clothing
+broom,3,1,0,0,73,4,77,0.05194805194805195,76,household
+muffin tin,4,0,0,0,62,4,66,0.06060606060606061,65,household
+salad,0,4,0,0,57,4,61,0.06557377049180328,61,food_drink
+refrigerator magnet,0,0,4,0,41,4,45,0.08888888888888889,6,household
+hanger,4,0,0,0,33,4,37,0.10810810810810811,36,household
+letter t,2,2,0,0,28,4,32,0.125,32,other
+clothes hanger,4,0,0,0,25,4,29,0.13793103448275862,18,household
+baby book,4,0,0,0,23,4,27,0.14814814814814814,14,toys
+potato,2,2,0,0,22,4,26,0.15384615384615385,16,food_drink
+globe,1,3,0,0,15,4,19,0.21052631578947367,19,household
+oven knob,4,0,0,0,12,4,16,0.25,5,furniture_rooms
+smiley face button,4,0,0,0,9,4,13,0.3076923076923077,3,clothing
+star projector,4,0,0,0,7,4,11,0.36363636363636365,11,household
+toilet seat,4,0,0,0,4,4,8,0.5,8,furniture_rooms
+activity table,4,0,0,0,2,4,6,0.6666666666666666,6,furniture_rooms
+party hat,0,4,0,0,2,4,6,0.6666666666666666,3,clothing
+bell,1,3,0,0,1,4,5,0.8,3,household
+cone,4,0,0,0,1,4,5,0.8,5,toys
+letter b,4,0,0,0,1,4,5,0.8,5,other
+letter c,4,0,0,0,1,4,5,0.8,5,other
+overalls,0,4,0,0,1,4,5,0.8,5,clothing
+piano key,2,0,0,2,1,4,5,0.8,5,household
+play table,4,0,0,0,1,4,5,0.8,5,furniture_rooms
+washing machine,0,4,0,0,1,4,5,0.8,2,furniture_rooms
+abacus,4,0,0,0,0,4,4,1.0,3,toys
+bead maze,4,0,0,0,0,4,4,1.0,4,toys
+bowl of food,0,4,0,0,0,4,4,1.0,1,food_drink
+chute,4,0,0,0,0,4,4,1.0,2,animals
+cougar,0,4,0,0,0,4,4,1.0,4,animals
+crawling toy,4,0,0,0,0,4,4,1.0,4,toys
+disney princess,0,4,0,0,0,4,4,1.0,1,people
+dollhouse,2,2,0,0,0,4,4,1.0,4,toys
+dove,0,4,0,0,0,4,4,1.0,3,animals
+drawing tablet,4,0,0,0,0,4,4,1.0,4,household
+felt christmas tree,1,3,0,0,0,4,4,1.0,4,outside
+foam shape,4,0,0,0,0,4,4,1.0,1,other
+game card,4,0,0,0,0,4,4,1.0,1,toys
+goofy,0,4,0,0,0,4,4,1.0,4,people
+hamster,0,1,3,0,0,4,4,1.0,3,animals
+letter g,4,0,0,0,0,4,4,1.0,4,other
+micky mouse,0,4,0,0,0,4,4,1.0,3,animals
+mountain,0,3,0,1,0,4,4,1.0,4,outside
+pigeon,0,4,0,0,0,4,4,1.0,4,animals
+plush,4,0,0,0,0,4,4,1.0,3,toys
+pomegranate,3,1,0,0,0,4,4,1.0,4,food_drink
+popcorn,0,4,0,0,0,4,4,1.0,4,food_drink
+puppet,0,4,0,0,0,4,4,1.0,1,toys
+rhinoceros,0,2,2,0,0,4,4,1.0,4,animals
+ring stacker,4,0,0,0,0,4,4,1.0,4,toys
+seesaw,0,4,0,0,0,4,4,1.0,4,outside
+shape sorter toy,4,0,0,0,0,4,4,1.0,4,toys
+snail,0,4,0,0,0,4,4,1.0,4,animals
+stacking toy,4,0,0,0,0,4,4,1.0,4,toys
+star-shaped cookie cutter,4,0,0,0,0,4,4,1.0,1,food_drink
+stencil,0,4,0,0,0,4,4,1.0,1,household
+telephone,4,0,0,0,0,4,4,1.0,4,household
+unicorn,1,3,0,0,0,4,4,1.0,4,animals
+van,0,4,0,0,0,4,4,1.0,4,vehicles
+violin,0,4,0,0,0,4,4,1.0,4,other
+water play table,4,0,0,0,0,4,4,1.0,4,furniture_rooms
+yellow toy,4,0,0,0,0,4,4,1.0,4,toys
+rug,1,2,0,0,6884,3,6887,0.00043560331058516046,6843,furniture_rooms
+playpen,3,0,0,0,2384,3,2387,0.0012568077084206116,2386,household
+arm,0,3,0,0,1983,3,1986,0.0015105740181268882,1778,body_parts
+cushion,3,0,0,0,1951,3,1954,0.0015353121801432957,1574,furniture_rooms
+light,1,0,0,2,1926,3,1929,0.0015552099533437014,1694,household
+blender,3,0,0,0,433,3,436,0.006880733944954129,434,furniture_rooms
+pencil,2,1,0,0,251,3,254,0.011811023622047244,184,toys
+toe,3,0,0,0,231,3,234,0.01282051282051282,175,body_parts
+storage box,3,0,0,0,216,3,219,0.0136986301369863,197,household
+sandal,3,0,0,0,176,3,179,0.01675977653631285,135,clothing
+baby bouncer,3,0,0,0,147,3,150,0.02,150,furniture_rooms
+utensil holder,3,0,0,0,85,3,88,0.03409090909090909,88,household
+tub,3,0,0,0,60,3,63,0.047619047619047616,62,household
+ornament,3,0,0,0,50,3,53,0.05660377358490566,16,household
+beanie,0,3,0,0,40,3,43,0.06976744186046512,41,clothing
+palm tree,0,3,0,0,34,3,37,0.08108108108108109,36,outside
+cabinet door,3,0,0,0,31,3,34,0.08823529411764706,23,furniture_rooms
+letter e,1,2,0,0,30,3,33,0.09090909090909091,33,other
+headband,0,3,0,0,26,3,29,0.10344827586206896,29,clothing
+jigsaw puzzle piece,3,0,0,0,16,3,19,0.15789473684210525,6,toys
+apricot,0,2,1,0,15,3,18,0.16666666666666666,11,food_drink
+apron,0,3,0,0,15,3,18,0.16666666666666666,18,clothing
+pastry,3,0,0,0,13,3,16,0.1875,8,food_drink
+sweet potato,0,3,0,0,13,3,16,0.1875,10,food_drink
+play tent,3,0,0,0,12,3,15,0.2,15,toys
+milk carton,0,3,0,0,11,3,14,0.21428571428571427,14,household
+pepper,2,1,0,0,9,3,12,0.25,9,food_drink
+beads,3,0,0,0,8,3,11,0.2727272727272727,11,clothing
+mailbox,0,3,0,0,8,3,11,0.2727272727272727,11,outside
+pancake,3,0,0,0,8,3,11,0.2727272727272727,9,food_drink
+drawer knob,3,0,0,0,7,3,10,0.3,5,furniture_rooms
+jumper,3,0,0,0,7,3,10,0.3,10,clothing
+key,0,3,0,0,7,3,10,0.3,10,household
+net,3,0,0,0,7,3,10,0.3,10,household
+ruler,2,1,0,0,7,3,10,0.3,10,household
+map,0,3,0,0,6,3,9,0.3333333333333333,9,household
+wall sticker,0,3,0,0,6,3,9,0.3333333333333333,8,household
+baby mobile,3,0,0,0,5,3,8,0.375,8,toys
+digital display,0,0,0,3,5,3,8,0.375,8,household
+oven handle,3,0,0,0,4,3,7,0.42857142857142855,7,furniture_rooms
+puzzle book,3,0,0,0,4,3,7,0.42857142857142855,6,toys
+activity mat,3,0,0,0,3,3,6,0.5,6,household
+letter i,3,0,0,0,2,3,5,0.6,5,other
+puppy,0,3,0,0,2,3,5,0.6,3,animals
+ball pit,3,0,0,0,1,3,4,0.75,4,toys
+goose,1,2,0,0,1,3,4,0.75,4,animals
+lime slice,3,0,0,0,1,3,4,0.75,4,food_drink
+pea pod,0,3,0,0,1,3,4,0.75,4,food_drink
+playing card,0,3,0,0,1,3,4,0.75,4,toys
+water beads,3,0,0,0,1,3,4,0.75,4,clothing
+ant,0,2,1,0,0,3,3,1.0,3,animals
+balloon drawing,0,3,0,0,0,3,3,1.0,1,toys
+beet,0,3,0,0,0,3,3,1.0,2,food_drink
+beetle,0,3,0,0,0,3,3,1.0,2,animals
+blue toy,3,0,0,0,0,3,3,1.0,3,toys
+book character,0,3,0,0,0,3,3,1.0,1,people
+bull,0,2,1,0,0,3,3,1.0,3,animals
+bullet,3,0,0,0,0,3,3,1.0,1,household
+cash register,3,0,0,0,0,3,3,1.0,3,household
+chameleon,0,3,0,0,0,3,3,1.0,3,animals
+chef,0,3,0,0,0,3,3,1.0,2,people
+christmas pudding,0,3,0,0,0,3,3,1.0,1,food_drink
+coral,0,3,0,0,0,3,3,1.0,2,outside
+cow puzzle piece,3,0,0,0,0,3,3,1.0,3,animals
+dog toy,3,0,0,0,0,3,3,1.0,2,toys
+dragonfly,0,3,0,0,0,3,3,1.0,3,animals
+eiffel tower,0,3,0,0,0,3,3,1.0,3,outside
+farm,1,1,1,0,0,3,3,1.0,3,outside
+felt snowflake,0,3,0,0,0,3,3,1.0,1,outside
+ferret,0,1,2,0,0,3,3,1.0,3,animals
+fig,0,3,0,0,0,3,3,1.0,3,food_drink
+fridge magnet,0,0,3,0,0,3,3,1.0,1,household
+game,1,0,0,2,0,3,3,1.0,3,toys
+game character,0,0,0,3,0,3,3,1.0,3,people
+geometric shape,3,0,0,0,0,3,3,1.0,2,other
+glowing toy,3,0,0,0,0,3,3,1.0,3,toys
+grapefruit,0,2,1,0,0,3,3,1.0,3,food_drink
+grasshopper,0,3,0,0,0,3,3,1.0,3,animals
+guava,0,0,3,0,0,3,3,1.0,2,food_drink
+gym,3,0,0,0,0,3,3,1.0,3,furniture_rooms
+holly leaf,0,3,0,0,0,3,3,1.0,3,outside
+jack-o -lantern,0,3,0,0,0,3,3,1.0,2,food_drink
+kelp,0,0,0,3,0,3,3,1.0,3,outside
+learning walker,3,0,0,0,0,3,3,1.0,3,household
+letter f,3,0,0,0,0,3,3,1.0,2,other
+letter k,3,0,0,0,0,3,3,1.0,3,other
+magnetic block toy,3,0,0,0,0,3,3,1.0,1,toys
+magnetic building block tower,3,0,0,0,0,3,3,1.0,3,toys
+motorcycle,0,3,0,0,0,3,3,1.0,3,vehicles
+music box,3,0,0,0,0,3,3,1.0,3,household
+orange block,3,0,0,0,0,3,3,1.0,3,toys
+otter,0,2,1,0,0,3,3,1.0,2,animals
+papaya,0,1,2,0,0,3,3,1.0,3,food_drink
+pentagon,3,0,0,0,0,3,3,1.0,3,other
+piece,3,0,0,0,0,3,3,1.0,1,other
+projected light,0,0,0,3,0,3,3,1.0,3,household
+rainbow stacker,3,0,0,0,0,3,3,1.0,3,toys
+raisin,0,3,0,0,0,3,3,1.0,3,food_drink
+red cube,3,0,0,0,0,3,3,1.0,1,household
+sandcastle,0,3,0,0,0,3,3,1.0,3,toys
+scientist,0,3,0,0,0,3,3,1.0,2,people
+sea creature,0,3,0,0,0,3,3,1.0,1,animals
+shark,0,3,0,0,0,3,3,1.0,3,animals
+sitting figure,0,3,0,0,0,3,3,1.0,1,people
+soft toy,3,0,0,0,0,3,3,1.0,3,toys
+space,0,3,0,0,0,3,3,1.0,3,other
+spade,2,1,0,0,0,3,3,1.0,3,household
+spinning top,3,0,0,0,0,3,3,1.0,3,toys
+stacking ring toy,3,0,0,0,0,3,3,1.0,3,toys
+suit,0,1,2,0,0,3,3,1.0,3,clothing
+swirl bread,3,0,0,0,0,3,3,1.0,1,food_drink
+television screen,0,0,0,3,0,3,3,1.0,3,furniture_rooms
+tricycle,2,1,0,0,0,3,3,1.0,3,vehicles
+turkey,0,3,0,0,0,3,3,1.0,3,animals
+user interface,0,0,0,3,0,3,3,1.0,3,other
+vehicle,3,0,0,0,0,3,3,1.0,3,vehicles
+vulture,0,3,0,0,0,3,3,1.0,2,animals
+wagon,3,0,0,0,0,3,3,1.0,3,vehicles
+watermelon slice,0,3,0,0,0,3,3,1.0,3,food_drink
+worm,0,3,0,0,0,3,3,1.0,3,animals
+yellow cube,3,0,0,0,0,3,3,1.0,1,food_drink
+wall,2,0,0,0,37116,2,37118,5.388221348132981e-05,36453,furniture_rooms
+laptop,2,0,0,0,700,2,702,0.002849002849002849,701,household
+picture book,1,1,0,0,496,2,498,0.004016064257028112,383,toys
+vase,0,2,0,0,491,2,493,0.004056795131845842,364,household
+mirror,2,0,0,0,445,2,447,0.0044742729306487695,431,household
+straw,2,0,0,0,378,2,380,0.005263157894736842,367,household
+jacket,0,2,0,0,353,2,355,0.005633802816901409,353,clothing
+furniture,0,2,0,0,319,2,321,0.006230529595015576,309,furniture_rooms
+marker,0,2,0,0,315,2,317,0.006309148264984227,171,household
+remote control,2,0,0,0,160,2,162,0.012345679012345678,158,household
+lettuce,0,2,0,0,126,2,128,0.015625,89,food_drink
+sneaker,0,1,1,0,116,2,118,0.01694915254237288,79,clothing
+blackboard,0,2,0,0,58,2,60,0.03333333333333333,60,household
+easel,1,1,0,0,50,2,52,0.038461538461538464,52,household
+chart,0,2,0,0,34,2,36,0.05555555555555555,36,toys
+stovetop,2,0,0,0,34,2,36,0.05555555555555555,36,furniture_rooms
+gift bag,0,2,0,0,33,2,35,0.05714285714285714,32,household
+pasta,1,1,0,0,26,2,28,0.07142857142857142,24,food_drink
+muffin,0,0,2,0,21,2,23,0.08695652173913043,12,food_drink
+jug,2,0,0,0,19,2,21,0.09523809523809523,21,household
+mask,1,1,0,0,14,2,16,0.125,16,clothing
+shower curtain,0,2,0,0,14,2,16,0.125,15,household
+art,0,2,0,0,12,2,14,0.14285714285714285,12,other
+kitchen utensil,2,0,0,0,10,2,12,0.16666666666666666,11,household
+potty,2,0,0,0,10,2,12,0.16666666666666666,12,furniture_rooms
+eggshell,2,0,0,0,8,2,10,0.2,7,food_drink
+record,2,0,0,0,5,2,7,0.2857142857142857,7,toys
+seat,2,0,0,0,5,2,7,0.2857142857142857,7,furniture_rooms
+thermometer,2,0,0,0,5,2,7,0.2857142857142857,7,household
+tool,2,0,0,0,3,2,5,0.4,5,household
+base,2,0,0,0,2,2,4,0.5,4,other
+belt,2,0,0,0,2,2,4,0.5,4,clothing
+carriage,1,1,0,0,2,2,4,0.5,4,toys
+oven door handle,2,0,0,0,2,2,4,0.5,4,furniture_rooms
+paint palette,0,2,0,0,2,2,4,0.5,4,toys
+play structure,2,0,0,0,2,2,4,0.5,4,toys
+statue,2,0,0,0,2,2,4,0.5,4,household
+stylus,2,0,0,0,2,2,4,0.5,4,toys
+teeth,0,2,0,0,2,2,4,0.5,4,body_parts
+baby teether,2,0,0,0,1,2,3,0.6666666666666666,2,toys
+croc,2,0,0,0,1,2,3,0.6666666666666666,3,clothing
+fire hydrant,0,1,1,0,1,2,3,0.6666666666666666,3,outside
+letter r,2,0,0,0,1,2,3,0.6666666666666666,3,other
+pump,2,0,0,0,1,2,3,0.6666666666666666,3,household
+record player,2,0,0,0,1,2,3,0.6666666666666666,3,household
+sack,0,2,0,0,1,2,3,0.6666666666666666,3,household
+scooter,1,1,0,0,1,2,3,0.6666666666666666,3,toys
+stop sign,0,2,0,0,1,2,3,0.6666666666666666,3,household
+teething ring,2,0,0,0,1,2,3,0.6666666666666666,3,toys
+activity walker,2,0,0,0,0,2,2,1.0,2,household
+alien,0,2,0,0,0,2,2,1.0,2,people
+baby face,0,2,0,0,0,2,2,1.0,2,body_parts
+baby photo,0,0,2,0,0,2,2,1.0,2,people
+battleship,2,0,0,0,0,2,2,1.0,2,food_drink
+bean,0,2,0,0,0,2,2,1.0,2,food_drink
+blue block,2,0,0,0,0,2,2,1.0,2,toys
+blue bucket,2,0,0,0,0,2,2,1.0,2,household
+blue plastic toy,2,0,0,0,0,2,2,1.0,2,toys
+bug,0,2,0,0,0,2,2,1.0,2,animals
+building toy,2,0,0,0,0,2,2,1.0,1,toys
+carousel,0,2,0,0,0,2,2,1.0,2,vehicles
+cat figurine,2,0,0,0,0,2,2,1.0,2,animals
+chess piece,2,0,0,0,0,2,2,1.0,1,people
+chimpanzee,0,2,0,0,0,2,2,1.0,2,animals
+chipmunk,0,2,0,0,0,2,2,1.0,2,animals
+circle block,2,0,0,0,0,2,2,1.0,1,toys
+clown,0,2,0,0,0,2,2,1.0,1,people
+clown doll,2,0,0,0,0,2,2,1.0,2,toys
+computer window,0,0,0,2,0,2,2,1.0,2,household
+cotton candy,0,2,0,0,0,2,2,1.0,2,food_drink
+crane,1,1,0,0,0,2,2,1.0,2,vehicles
+crochet toy,2,0,0,0,0,2,2,1.0,2,toys
+crockodile,2,0,0,0,0,2,2,1.0,2,people
+crocodile wall hanging,2,0,0,0,0,2,2,1.0,2,animals
+crocodyl,1,1,0,0,0,2,2,1.0,2,animals
+daisy,0,2,0,0,0,2,2,1.0,2,outside
+date,0,1,1,0,0,2,2,1.0,2,people
+dice,2,0,0,0,0,2,2,1.0,2,toys
+die,2,0,0,0,0,2,2,1.0,2,toys
+donald duck,0,2,0,0,0,2,2,1.0,2,animals
+electronic toy,2,0,0,0,0,2,2,1.0,2,toys
+fabric book,2,0,0,0,0,2,2,1.0,1,toys
+farm worker,1,1,0,0,0,2,2,1.0,2,people
+felt gingerbread man,0,2,0,0,0,2,2,1.0,2,food_drink
+ferris wheel,0,2,0,0,0,2,2,1.0,2,vehicles
+field,0,2,0,0,0,2,2,1.0,2,outside
+firefighter helmet,0,2,0,0,0,2,2,1.0,2,household
+fruit slice,2,0,0,0,0,2,2,1.0,1,food_drink
+game screen,0,0,0,2,0,2,2,1.0,2,household
+geometric puzzle,2,0,0,0,0,2,2,1.0,1,toys
+green ball,2,0,0,0,0,2,2,1.0,2,toys
+green block,2,0,0,0,0,2,2,1.0,1,toys
+grid drawing,0,2,0,0,0,2,2,1.0,2,toys
+hanging toy,2,0,0,0,0,2,2,1.0,1,toys
+hay,0,2,0,0,0,2,2,1.0,1,outside
+holly,0,2,0,0,0,2,2,1.0,2,outside
+inflatable toy,2,0,0,0,0,2,2,1.0,2,toys
+island,0,2,0,0,0,2,2,1.0,2,outside
+jenga,2,0,0,0,0,2,2,1.0,2,toys
+jenga tower,2,0,0,0,0,2,2,1.0,2,toys
+kangaroo,0,2,0,0,0,2,2,1.0,2,animals
+koala,0,2,0,0,0,2,2,1.0,1,animals
+lamb,0,2,0,0,0,2,2,1.0,2,animals
+lego baseplate,2,0,0,0,0,2,2,1.0,2,toys
+lemur,0,2,0,0,0,2,2,1.0,2,animals
+leopard,0,2,0,0,0,2,2,1.0,2,animals
+letter n,2,0,0,0,0,2,2,1.0,2,other
+letter y,2,0,0,0,0,2,2,1.0,2,other
+lollipop,1,1,0,0,0,2,2,1.0,2,food_drink
+magnetic board,2,0,0,0,0,2,2,1.0,2,toys
+magnifying glass,0,2,0,0,0,2,2,1.0,2,household
+maple leaf,0,2,0,0,0,2,2,1.0,1,outside
+microphone,2,0,0,0,0,2,2,1.0,2,household
+musical instrument,1,1,0,0,0,2,2,1.0,2,household
+musical xylophone,2,0,0,0,0,2,2,1.0,2,household
+nest,0,2,0,0,0,2,2,1.0,2,household
+night sky,0,0,0,2,0,2,2,1.0,2,outside
+ostrich,0,2,0,0,0,2,2,1.0,2,animals
+pelican,0,1,1,0,0,2,2,1.0,2,animals
+pig illustration,0,2,0,0,0,2,2,1.0,1,animals
+pig puzzle piece,2,0,0,0,0,2,2,1.0,2,toys
+piggy bank,2,0,0,0,0,2,2,1.0,2,household
+pilot,0,2,0,0,0,2,2,1.0,1,people
+pogo stick,2,0,0,0,0,2,2,1.0,2,outside
+pop-up tunnel,2,0,0,0,0,2,2,1.0,2,furniture_rooms
+princess dress,0,2,0,0,0,2,2,1.0,2,clothing
+push toy,2,0,0,0,0,2,2,1.0,2,toys
+rectangle block,2,0,0,0,0,2,2,1.0,1,toys
+red shape piece,2,0,0,0,0,2,2,1.0,2,body_parts
+rhombus,2,0,0,0,0,2,2,1.0,1,body_parts
+ring block,2,0,0,0,0,2,2,1.0,1,outside
+rings,2,0,0,0,0,2,2,1.0,1,toys
+river,0,2,0,0,0,2,2,1.0,2,outside
+rocking horse,1,1,0,0,0,2,2,1.0,2,toys
+scorpion,0,2,0,0,0,2,2,1.0,2,animals
+sea slug,0,0,2,0,0,2,2,1.0,2,animals
+shape sorting puzzle,2,0,0,0,0,2,2,1.0,2,toys
+sheep illustration,0,2,0,0,0,2,2,1.0,1,animals
+stack of block,2,0,0,0,0,2,2,1.0,2,toys
+stacking block,2,0,0,0,0,2,2,1.0,2,toys
+stall,0,2,0,0,0,2,2,1.0,1,furniture_rooms
+star-shaped toy,2,0,0,0,0,2,2,1.0,1,toys
+sugar,0,2,0,0,0,2,2,1.0,2,food_drink
+t-rex,0,2,0,0,0,2,2,1.0,2,animals
+teacher,0,2,0,0,0,2,2,1.0,2,people
+teepee,2,0,0,0,0,2,2,1.0,2,animals
+tie,0,0,2,0,0,2,2,1.0,2,clothing
+tortoise,2,0,0,0,0,2,2,1.0,2,animals
+triceratops,0,2,0,0,0,2,2,1.0,2,animals
+tunnel toy,2,0,0,0,0,2,2,1.0,2,toys
+wall-mounted musical toy,2,0,0,0,0,2,2,1.0,2,toys
+water sprinkler,2,0,0,0,0,2,2,1.0,2,outside
+yak,0,0,2,0,0,2,2,1.0,2,animals
+yellow block,2,0,0,0,0,2,2,1.0,2,toys
+yellow plastic toy,2,0,0,0,0,2,2,1.0,1,toys
+yule log,0,2,0,0,0,2,2,1.0,1,food_drink
+ceiling,0,1,0,0,18516,1,18517,5.400442836312577e-05,18514,furniture_rooms
+ceiling light,0,0,0,1,7495,1,7496,0.00013340448239060833,7142,household
+paper,0,1,0,0,3134,1,3135,0.0003189792663476874,2468,household
+fireplace,0,0,1,0,1942,1,1943,0.000514668039114771,1935,furniture_rooms
+countertop,1,0,0,0,1745,1,1746,0.000572737686139748,1745,furniture_rooms
+leg,0,1,0,0,1643,1,1644,0.0006082725060827251,1340,body_parts
+dish rack,0,1,0,0,1572,1,1573,0.0006357279084551812,1552,household
+doorway,0,0,0,1,988,1,989,0.0010111223458038423,979,furniture_rooms
+tissue,0,1,0,0,954,1,955,0.0010471204188481676,920,household
+door handle,1,0,0,0,786,1,787,0.0012706480304955528,748,furniture_rooms
+pant,0,1,0,0,697,1,698,0.0014326647564469914,684,clothing
+can,1,0,0,0,692,1,693,0.001443001443001443,660,household
+towel,1,0,0,0,691,1,692,0.001445086705202312,674,household
+armchair,1,0,0,0,617,1,618,0.0016181229773462784,600,furniture_rooms
+trash can,0,1,0,0,535,1,536,0.0018656716417910447,532,household
+radiator,1,0,0,0,470,1,471,0.0021231422505307855,458,furniture_rooms
+dining table,0,1,0,0,382,1,383,0.0026109660574412533,383,furniture_rooms
+thermos,1,0,0,0,365,1,366,0.00273224043715847,361,household
+tissue box,0,1,0,0,342,1,343,0.0029154518950437317,343,household
+tumbler,1,0,0,0,325,1,326,0.003067484662576687,325,household
+bush,0,1,0,0,273,1,274,0.0036496350364963502,229,outside
+apple slice,0,0,1,0,182,1,183,0.00546448087431694,60,food_drink
+pet bed,1,0,0,0,168,1,169,0.005917159763313609,169,furniture_rooms
+floor mat,1,0,0,0,154,1,155,0.0064516129032258064,151,household
+table lamp,0,1,0,0,147,1,148,0.006756756756756757,129,household
+bench,0,1,0,0,136,1,137,0.0072992700729927005,137,furniture_rooms
+ground,0,1,0,0,135,1,136,0.007352941176470588,136,outside
+calendar,0,1,0,0,134,1,135,0.007407407407407408,132,household
+skirt,0,1,0,0,125,1,126,0.007936507936507936,126,clothing
+storage container,1,0,0,0,119,1,120,0.008333333333333333,99,household
+mouth,0,1,0,0,117,1,118,0.00847457627118644,118,body_parts
+baby seat,1,0,0,0,108,1,109,0.009174311926605505,108,people
+rack,1,0,0,0,98,1,99,0.010101010101010102,98,furniture_rooms
+cap,1,0,0,0,94,1,95,0.010526315789473684,95,clothing
+dish soap,1,0,0,0,93,1,94,0.010638297872340425,92,household
+microwave oven,1,0,0,0,80,1,81,0.012345679012345678,81,furniture_rooms
+lunch box,1,0,0,0,78,1,79,0.012658227848101266,73,household
+cradle,1,0,0,0,77,1,78,0.01282051282051282,78,furniture_rooms
+wardrobe,1,0,0,0,72,1,73,0.0136986301369863,72,furniture_rooms
+headphones,1,0,0,0,67,1,68,0.014705882352941176,68,household
+wall decor,1,0,0,0,67,1,68,0.014705882352941176,68,household
+ear,0,1,0,0,59,1,60,0.016666666666666666,60,body_parts
+storage,1,0,0,0,54,1,55,0.01818181818181818,44,household
+shadow,0,1,0,0,53,1,54,0.018518518518518517,42,other
+oven mitt,1,0,0,0,49,1,50,0.02,49,household
+speaker,1,0,0,0,48,1,49,0.02040816326530612,49,household
+kitchen sink,1,0,0,0,47,1,48,0.020833333333333332,47,furniture_rooms
+toast,1,0,0,0,47,1,48,0.020833333333333332,44,food_drink
+canister,1,0,0,0,46,1,47,0.02127659574468085,44,household
+bouncer,1,0,0,0,43,1,44,0.022727272727272728,44,people
+whiteboard,1,0,0,0,38,1,39,0.02564102564102564,39,household
+crayon box,1,0,0,0,36,1,37,0.02702702702702703,37,household
+handbag,0,1,0,0,33,1,34,0.029411764705882353,34,clothing
+cage,0,1,0,0,31,1,32,0.03125,32,household
+melon,0,1,0,0,31,1,32,0.03125,20,food_drink
+pajamas,0,1,0,0,27,1,28,0.03571428571428571,28,clothing
+gate,1,0,0,0,25,1,26,0.038461538461538464,26,furniture_rooms
+ketchup bottle,0,1,0,0,25,1,26,0.038461538461538464,26,household
+baby swing,1,0,0,0,20,1,21,0.047619047619047616,21,outside
+chopstick,1,0,0,0,20,1,21,0.047619047619047616,19,household
+nursery pillow,1,0,0,0,20,1,21,0.047619047619047616,21,household
+water dispenser,1,0,0,0,20,1,21,0.047619047619047616,21,household
+metal bowl,1,0,0,0,19,1,20,0.05,16,household
+banana peel,1,0,0,0,18,1,19,0.05263157894736842,15,food_drink
+kitchen conversion chart,0,1,0,0,18,1,19,0.05263157894736842,19,furniture_rooms
+case,1,0,0,0,17,1,18,0.05555555555555555,18,household
+eraser,1,0,0,0,17,1,18,0.05555555555555555,14,household
+log,0,1,0,0,17,1,18,0.05555555555555555,18,outside
+game console,1,0,0,0,16,1,17,0.058823529411764705,17,toys
+bun,1,0,0,0,15,1,16,0.0625,14,food_drink
+coat,0,1,0,0,14,1,15,0.06666666666666667,15,clothing
+cantaloupe,0,0,1,0,13,1,14,0.07142857142857142,9,food_drink
+lidded container,1,0,0,0,13,1,14,0.07142857142857142,14,household
+milk,0,1,0,0,13,1,14,0.07142857142857142,14,food_drink
+trivet,1,0,0,0,13,1,14,0.07142857142857142,14,household
+stairs,0,1,0,0,12,1,13,0.07692307692307693,13,furniture_rooms
+clementine,0,0,1,0,11,1,12,0.08333333333333333,3,food_drink
+stand,1,0,0,0,11,1,12,0.08333333333333333,12,furniture_rooms
+butter,0,1,0,0,10,1,11,0.09090909090909091,9,food_drink
+loaf of bread,0,1,0,0,9,1,10,0.1,10,food_drink
+taco,1,0,0,0,9,1,10,0.1,9,food_drink
+tree branch,0,1,0,0,9,1,10,0.1,10,outside
+barrel,0,1,0,0,7,1,8,0.125,8,household
+game box,1,0,0,0,7,1,8,0.125,6,household
+slice,1,0,0,0,7,1,8,0.125,2,food_drink
+wheelbarrow,0,1,0,0,7,1,8,0.125,8,outside
+sunglasses,0,1,0,0,6,1,7,0.14285714285714285,7,clothing
+toothbrush holder,1,0,0,0,6,1,7,0.14285714285714285,7,household
+device,1,0,0,0,5,1,6,0.16666666666666666,6,household
+footstool,1,0,0,0,5,1,6,0.16666666666666666,5,furniture_rooms
+juice box,0,1,0,0,5,1,6,0.16666666666666666,5,food_drink
+roll,1,0,0,0,5,1,6,0.16666666666666666,6,food_drink
+rope,1,0,0,0,5,1,6,0.16666666666666666,6,household
+yellow object,1,0,0,0,5,1,6,0.16666666666666666,6,other
+baby play mat,1,0,0,0,4,1,5,0.2,5,household
+clip,1,0,0,0,4,1,5,0.2,5,household
+knot,0,1,0,0,4,1,5,0.2,2,household
+baby food,1,0,0,0,3,1,4,0.25,4,food_drink
+birdhouse,1,0,0,0,3,1,4,0.25,4,outside
+document,0,0,0,1,3,1,4,0.25,4,other
+ring pillow,1,0,0,0,3,1,4,0.25,4,household
+rock,0,1,0,0,3,1,4,0.25,3,outside
+tap,1,0,0,0,3,1,4,0.25,3,furniture_rooms
+yellow tray,1,0,0,0,3,1,4,0.25,4,household
+bookend,1,0,0,0,2,1,3,0.3333333333333333,2,household
+chip bag,1,0,0,0,2,1,3,0.3333333333333333,3,household
+green apple,0,1,0,0,2,1,3,0.3333333333333333,3,food_drink
+hula hoop,1,0,0,0,2,1,3,0.3333333333333333,3,toys
+kitchen converter,0,1,0,0,2,1,3,0.3333333333333333,3,furniture_rooms
+marmalade,0,1,0,0,2,1,3,0.3333333333333333,2,food_drink
+stove top,1,0,0,0,2,1,3,0.3333333333333333,3,furniture_rooms
+yellow ball,1,0,0,0,2,1,3,0.3333333333333333,3,toys
+yellow cup,1,0,0,0,2,1,3,0.3333333333333333,3,household
+activity book,1,0,0,0,1,1,2,0.5,2,toys
+arch,1,0,0,0,1,1,2,0.5,2,furniture_rooms
+baby bowl,1,0,0,0,1,1,2,0.5,2,household
+backboard,1,0,0,0,1,1,2,0.5,2,toys
+blue ball,1,0,0,0,1,1,2,0.5,2,toys
+cat toy,1,0,0,0,1,1,2,0.5,2,toys
+children s activity mat,1,0,0,0,1,1,2,0.5,2,toys
+chimney,0,1,0,0,1,1,2,0.5,2,furniture_rooms
+cinnamon,0,1,0,0,1,1,2,0.5,2,food_drink
+clipping tool,1,0,0,0,1,1,2,0.5,2,household
+craft stick,1,0,0,0,1,1,2,0.5,2,outside
+crib mobile,1,0,0,0,1,1,2,0.5,2,people
+fingerprint,0,1,0,0,1,1,2,0.5,2,body_parts
+ice pop,1,0,0,0,1,1,2,0.5,2,food_drink
+juice,0,1,0,0,1,1,2,0.5,2,food_drink
+panel,1,0,0,0,1,1,2,0.5,2,furniture_rooms
+peg puzzle,1,0,0,0,1,1,2,0.5,2,toys
+polo shirt,0,1,0,0,1,1,2,0.5,2,clothing
+red block,1,0,0,0,1,1,2,0.5,2,toys
+rubik s cube,1,0,0,0,1,1,2,0.5,2,toys
+shower cap,1,0,0,0,1,1,2,0.5,2,household
+snake,0,1,0,0,1,1,2,0.5,2,animals
+snow globe,1,0,0,0,1,1,2,0.5,2,outside
+spigot,1,0,0,0,1,1,2,0.5,2,food_drink
+star topper,1,0,0,0,1,1,2,0.5,2,outside
+turnip,0,1,0,0,1,1,2,0.5,2,food_drink
+wall picture,0,0,1,0,1,1,2,0.5,2,household
+wall-mounted puzzle,1,0,0,0,1,1,2,0.5,2,toys
+white plate,1,0,0,0,1,1,2,0.5,2,household
+abstract pattern,0,0,0,1,0,1,1,1.0,1,other
+action figure,1,0,0,0,0,1,1,1.0,1,toys
+activity gym,1,0,0,0,0,1,1,1.0,1,furniture_rooms
+alligator puzzle,1,0,0,0,0,1,1,1.0,1,toys
+alligator toy,1,0,0,0,0,1,1,1.0,1,animals
+alphabet toy,1,0,0,0,0,1,1,1.0,1,toys
+american flag,0,1,0,0,0,1,1,1.0,1,outside
+animal toy,1,0,0,0,0,1,1,1.0,1,toys
+antler,0,1,0,0,0,1,1,1.0,1,animals
+app icon,0,0,0,1,0,1,1,1.0,1,other
+arcade game,1,0,0,0,0,1,1,1.0,1,toys
+avocado plush,1,0,0,0,0,1,1,1.0,1,food_drink
+baboon,0,1,0,0,0,1,1,1.0,1,animals
+baby activity mat,1,0,0,0,0,1,1,1.0,1,toys
+baby elephant,0,1,0,0,0,1,1,1.0,1,animals
+baby mirror,1,0,0,0,0,1,1,1.0,1,household
+baby xylophone,1,0,0,0,0,1,1,1.0,1,furniture_rooms
+ball and socket construction set,1,0,0,0,0,1,1,1.0,1,toys
+ball sorter,1,0,0,0,0,1,1,1.0,1,household
+basketball hoop pole,1,0,0,0,0,1,1,1.0,1,outside
+beach,0,1,0,0,0,1,1,1.0,1,outside
+beach umbrella,0,1,0,0,0,1,1,1.0,1,outside
+bead abacus,1,0,0,0,0,1,1,1.0,1,toys
+beaver,0,1,0,0,0,1,1,1.0,1,animals
+beehive,0,1,0,0,0,1,1,1.0,1,outside
+blue cat,0,1,0,0,0,1,1,1.0,1,animals
+blue cube,1,0,0,0,0,1,1,1.0,1,other
+blue cup,1,0,0,0,0,1,1,1.0,1,household
+blue elephant,0,1,0,0,0,1,1,1.0,1,animals
+blue foam block,1,0,0,0,0,1,1,1.0,1,household
+blue monster,0,1,0,0,0,1,1,1.0,1,people
+blue plastic brick,1,0,0,0,0,1,1,1.0,1,household
+blue ring,1,0,0,0,0,1,1,1.0,1,clothing
+blue shape piece,1,0,0,0,0,1,1,1.0,1,other
+boar,0,1,0,0,0,1,1,1.0,1,animals
+body of water,0,1,0,0,0,1,1,1.0,1,food_drink
+book cover,0,1,0,0,0,1,1,1.0,1,toys
+brown shape piece,1,0,0,0,0,1,1,1.0,1,people
+building block tower,1,0,0,0,0,1,1,1.0,1,toys
+busy book,1,0,0,0,0,1,1,1.0,1,toys
+cardboard block,1,0,0,0,0,1,1,1.0,1,toys
+carol,1,0,0,0,0,1,1,1.0,1,people
+carrousel,0,1,0,0,0,1,1,1.0,1,vehicles
+cat tunnel,1,0,0,0,0,1,1,1.0,1,animals
+ceiling light projector,1,0,0,0,0,1,1,1.0,1,household
+cello,0,1,0,0,0,1,1,1.0,1,other
+cheese wedge,1,0,0,0,0,1,1,1.0,1,food_drink
+chess board,1,0,0,0,0,1,1,1.0,1,toys
+chicken puzzle piece,1,0,0,0,0,1,1,1.0,1,animals
+chickpea,0,1,0,0,0,1,1,1.0,1,food_drink
+child activity toy,1,0,0,0,0,1,1,1.0,1,toys
+child s activity toy,1,0,0,0,0,1,1,1.0,1,toys
+child walker,1,0,0,0,0,1,1,1.0,1,household
+children,0,1,0,0,0,1,1,1.0,1,people
+chinchilla,0,1,0,0,0,1,1,1.0,1,animals
+chocolate donut,0,1,0,0,0,1,1,1.0,1,food_drink
+cinderella,0,1,0,0,0,1,1,1.0,1,animals
+cinnamon roll,1,0,0,0,0,1,1,1.0,1,food_drink
+circus tent,0,1,0,0,0,1,1,1.0,1,vehicles
+citrus,1,0,0,0,0,1,1,1.0,1,food_drink
+cityscape,0,1,0,0,0,1,1,1.0,1,outside
+clifford the big red dog,1,0,0,0,0,1,1,1.0,1,animals
+clock face,0,1,0,0,0,1,1,1.0,1,household
+coconut,0,0,1,0,0,1,1,1.0,1,food_drink
+cog,1,0,0,0,0,1,1,1.0,1,household
+color sorting toy,1,0,0,0,0,1,1,1.0,1,toys
+colored block,1,0,0,0,0,1,1,1.0,1,toys
+colorful block puzzle,1,0,0,0,0,1,1,1.0,1,toys
+colorful light pattern,0,0,0,1,0,1,1,1.0,1,household
+courgette,0,1,0,0,0,1,1,1.0,1,food_drink
+cow illustration,0,1,0,0,0,1,1,1.0,1,animals
+cowboy,0,1,0,0,0,1,1,1.0,1,people
+crayon structure,1,0,0,0,0,1,1,1.0,1,toys
+creature,0,1,0,0,0,1,1,1.0,1,other
+creeper toy,1,0,0,0,0,1,1,1.0,1,toys
+crib toy,1,0,0,0,0,1,1,1.0,1,toys
+cricket bat,1,0,0,0,0,1,1,1.0,1,toys
+crocodile wall decoration,1,0,0,0,0,1,1,1.0,1,animals
+croissant,0,1,0,0,0,1,1,1.0,1,food_drink
+crow,0,1,0,0,0,1,1,1.0,1,animals
+crowd,0,1,0,0,0,1,1,1.0,1,people
+cruiser roll,0,0,1,0,0,1,1,1.0,1,toys
+currant,0,1,0,0,0,1,1,1.0,1,food_drink
+custard apple,0,0,1,0,0,1,1,1.0,1,food_drink
+daisy duck,0,1,0,0,0,1,1,1.0,1,animals
+dessert,0,1,0,0,0,1,1,1.0,1,food_drink
+display screen,0,0,0,1,0,1,1,1.0,1,household
+dog bone,1,0,0,0,0,1,1,1.0,1,body_parts
+dora the explorer,0,1,0,0,0,1,1,1.0,1,people
+doraemon,0,1,0,0,0,1,1,1.0,1,animals
+dream catcher,0,1,0,0,0,1,1,1.0,1,household
+dress-up cabinet,1,0,0,0,0,1,1,1.0,1,furniture_rooms
+dress-up kitchen,1,0,0,0,0,1,1,1.0,1,furniture_rooms
+dress-up microwave,1,0,0,0,0,1,1,1.0,1,furniture_rooms
+drill,1,0,0,0,0,1,1,1.0,1,household
+drop,0,1,0,0,0,1,1,1.0,1,food_drink
+duck illustration,0,1,0,0,0,1,1,1.0,1,animals
+eagle,0,0,1,0,0,1,1,1.0,1,animals
+earth,0,1,0,0,0,1,1,1.0,1,outside
+edamame,0,0,1,0,0,1,1,1.0,1,food_drink
+edible thing,0,1,0,0,0,1,1,1.0,1,food_drink
+edison bulb,0,0,1,0,0,1,1,1.0,1,household
+educational game mat,1,0,0,0,0,1,1,1.0,1,household
+eggs,1,0,0,0,0,1,1,1.0,1,food_drink
+einstein,0,1,0,0,0,1,1,1.0,1,people
+emily in paris,0,0,0,1,0,1,1,1.0,1,people
+family,0,1,0,0,0,1,1,1.0,1,people
+farm animal sound toy,1,0,0,0,0,1,1,1.0,1,toys
+farmer illustration,0,1,0,0,0,1,1,1.0,1,people
+farmhouse,0,1,0,0,0,1,1,1.0,1,furniture_rooms
+fawn,0,1,0,0,0,1,1,1.0,1,animals
+felt candy,0,1,0,0,0,1,1,1.0,1,food_drink
+felt present,0,1,0,0,0,1,1,1.0,1,toys
+felt reindeer,0,1,0,0,0,1,1,1.0,1,animals
+felt santa claus,0,1,0,0,0,1,1,1.0,1,toys
+felt snowman,0,1,0,0,0,1,1,1.0,1,outside
+felt star,0,1,0,0,0,1,1,1.0,1,outside
+fiddle,0,1,0,0,0,1,1,1.0,1,household
+figure drawing,0,1,0,0,0,1,1,1.0,1,people
+firefighter,0,1,0,0,0,1,1,1.0,1,people
+fly,0,1,0,0,0,1,1,1.0,1,animals
+flying saucer,0,1,0,0,0,1,1,1.0,1,toys
+foam puzzle mat,1,0,0,0,0,1,1,1.0,1,household
+food set,1,0,0,0,0,1,1,1.0,1,food_drink
+football,0,1,0,0,0,1,1,1.0,1,toys
+galaxy,0,0,0,1,0,1,1,1.0,1,outside
+garfield,0,1,0,0,0,1,1,1.0,1,animals
+geometric shape toy,1,0,0,0,0,1,1,1.0,1,toys
+goal net,0,1,0,0,0,1,1,1.0,1,household
+golf,1,0,0,0,0,1,1,1.0,1,food_drink
+golf ball,1,0,0,0,0,1,1,1.0,1,toys
+graffiti,0,1,0,0,0,1,1,1.0,1,toys
+gray toy,1,0,0,0,0,1,1,1.0,1,toys
+green caterpillar,0,1,0,0,0,1,1,1.0,1,food_drink
+green plastic brick,1,0,0,0,0,1,1,1.0,1,household
+green plush toy,1,0,0,0,0,1,1,1.0,1,toys
+green shape,0,1,0,0,0,1,1,1.0,1,food_drink
+green shape piece,1,0,0,0,0,1,1,1.0,1,food_drink
+grid,0,1,0,0,0,1,1,1.0,1,other
+guitar strap,1,0,0,0,0,1,1,1.0,1,clothing
+gummy bear,0,1,0,0,0,1,1,1.0,1,animals
+hand chime,1,0,0,0,0,1,1,1.0,1,body_parts
+hand mirror,1,0,0,0,0,1,1,1.0,1,household
+hands,0,1,0,0,0,1,1,1.0,1,body_parts
+handwriting tablet,1,0,0,0,0,1,1,1.0,1,toys
+hay bale,0,1,0,0,0,1,1,1.0,1,outside
+hearts,0,1,0,0,0,1,1,1.0,1,toys
+helicopter,0,1,0,0,0,1,1,1.0,1,vehicles
+hexagon,1,0,0,0,0,1,1,1.0,1,other
+home screen interface,0,0,0,1,0,1,1,1.0,1,people
+horseshoe,0,1,0,0,0,1,1,1.0,1,body_parts
+hummingbird,0,1,0,0,0,1,1,1.0,1,animals
+iceberg,0,1,0,0,0,1,1,1.0,1,food_drink
+inflatable tunnel,1,0,0,0,0,1,1,1.0,1,toys
+jump rope,1,0,0,0,0,1,1,1.0,1,toys
+key pattern,0,1,0,0,0,1,1,1.0,1,toys
+kitchen conversions chart,0,1,0,0,0,1,1,1.0,1,household
+kitchen playset,1,0,0,0,0,1,1,1.0,1,toys
+knob puzzle,0,0,1,0,0,1,1,1.0,1,toys
+lake,0,1,0,0,0,1,1,1.0,1,outside
+learning machine,1,0,0,0,0,1,1,1.0,1,toys
+learning tablet,1,0,0,0,0,1,1,1.0,1,toys
+learning toy,1,0,0,0,0,1,1,1.0,1,toys
+lego movie character,0,1,0,0,0,1,1,1.0,1,people
+lemonade,0,1,0,0,0,1,1,1.0,1,food_drink
+letter j,1,0,0,0,0,1,1,1.0,1,other
+letter l,1,0,0,0,0,1,1,1.0,1,other
+letter mat,1,0,0,0,0,1,1,1.0,1,household
+letter p,1,0,0,0,0,1,1,1.0,1,other
+letter puzzle board,1,0,0,0,0,1,1,1.0,1,toys
+letter q,1,0,0,0,0,1,1,1.0,1,other
+letter v,1,0,0,0,0,1,1,1.0,1,other
+letter x,1,0,0,0,0,1,1,1.0,1,other
+letters,1,0,0,0,0,1,1,1.0,1,other
+light panel,1,0,0,0,0,1,1,1.0,1,household
+light-up ball,1,0,0,0,0,1,1,1.0,1,toys
+logo,0,1,0,0,0,1,1,1.0,1,other
+magnet board,1,0,0,0,0,1,1,1.0,1,household
+magnetic block,1,0,0,0,0,1,1,1.0,1,toys
+magnetic car,1,0,0,0,0,1,1,1.0,1,vehicles
+magnetic maze,1,0,0,0,0,1,1,1.0,1,toys
+magnetic tile structure,1,0,0,0,0,1,1,1.0,1,toys
+magnetic tile tower,1,0,0,0,0,1,1,1.0,1,toys
+magnetic wire,1,0,0,0,0,1,1,1.0,1,household
+mail slot,0,1,0,0,0,1,1,1.0,1,furniture_rooms
+mario,0,1,0,0,0,1,1,1.0,1,people
+mascot,0,1,0,0,0,1,1,1.0,1,people
+messenger,0,0,0,1,0,1,1,1.0,1,people
+michelle mouse,0,1,0,0,0,1,1,1.0,1,animals
+microscope,0,1,0,0,0,1,1,1.0,1,household
+mobile toy,1,0,0,0,0,1,1,1.0,1,toys
+molding tray,1,0,0,0,0,1,1,1.0,1,household
+montessori toy,1,0,0,0,0,1,1,1.0,1,toys
+moose,0,1,0,0,0,1,1,1.0,1,animals
+mouse puzzle piece,1,0,0,0,0,1,1,1.0,1,animals
+movie title,0,0,0,1,0,1,1,1.0,1,toys
+mugiwara,0,1,0,0,0,1,1,1.0,1,people
+mulan,0,1,0,0,0,1,1,1.0,1,people
+music note,0,1,0,0,0,1,1,1.0,1,other
+music player,1,0,0,0,0,1,1,1.0,1,household
+nesting bowl,1,0,0,0,0,1,1,1.0,1,household
+nesting cup,1,0,0,0,0,1,1,1.0,1,household
+nursery rhyme,1,0,0,0,0,1,1,1.0,1,people
+opossum,0,1,0,0,0,1,1,1.0,1,animals
+orange cube,1,0,0,0,0,1,1,1.0,1,food_drink
+orange plastic brick,1,0,0,0,0,1,1,1.0,1,food_drink
+organ pipe,1,0,0,0,0,1,1,1.0,1,household
+outfit,0,1,0,0,0,1,1,1.0,1,clothing
+oven rack,0,1,0,0,0,1,1,1.0,1,household
+oven window,1,0,0,0,0,1,1,1.0,1,furniture_rooms
+overall,0,1,0,0,0,1,1,1.0,1,clothing
+painted surface,0,1,0,0,0,1,1,1.0,1,household
+painter,0,1,0,0,0,1,1,1.0,1,people
+pegboard,1,0,0,0,0,1,1,1.0,1,household
+pencil drawing,0,1,0,0,0,1,1,1.0,1,household
+people,0,1,0,0,0,1,1,1.0,1,people
+phone screen,0,0,0,1,0,1,1,1.0,1,household
+photo collage,0,0,1,0,0,1,1,1.0,1,toys
+pinecone,1,0,0,0,0,1,1,1.0,1,household
+pink plastic brick,1,0,0,0,0,1,1,1.0,1,food_drink
+pink toy,1,0,0,0,0,1,1,1.0,1,toys
+play board,1,0,0,0,0,1,1,1.0,1,toys
+play kitchen sink,1,0,0,0,0,1,1,1.0,1,furniture_rooms
+play set,1,0,0,0,0,1,1,1.0,1,toys
+playground,0,1,0,0,0,1,1,1.0,1,outside
+pop-up tent,1,0,0,0,0,1,1,1.0,1,furniture_rooms
+popcorn container,0,1,0,0,0,1,1,1.0,1,food_drink
+popcorn machine,0,1,0,0,0,1,1,1.0,1,food_drink
+popsicle,1,0,0,0,0,1,1,1.0,1,food_drink
+portrait,0,1,0,0,0,1,1,1.0,1,people
+possum,0,1,0,0,0,1,1,1.0,1,animals
+pretzel,1,0,0,0,0,1,1,1.0,1,food_drink
+projected animal,0,0,0,1,0,1,1,1.0,1,animals
+projected flower,0,0,0,1,0,1,1,1.0,1,outside
+projected star,0,0,0,1,0,1,1,1.0,1,outside
+pufferfish,0,0,1,0,0,1,1,1.0,1,animals
+puffin,0,1,0,0,0,1,1,1.0,1,animals
+purple cup,1,0,0,0,0,1,1,1.0,1,household
+purple plastic toy,1,0,0,0,0,1,1,1.0,1,toys
+purple toy,1,0,0,0,0,1,1,1.0,1,toys
+puzzle cube,1,0,0,0,0,1,1,1.0,1,toys
+puzzle frame,1,0,0,0,0,1,1,1.0,1,toys
+pyramid,1,0,0,0,0,1,1,1.0,1,other
+rabbir,0,1,0,0,0,1,1,1.0,1,people
+rain cloud,0,1,0,0,0,1,1,1.0,1,outside
+rainbow stacking ring,1,0,0,0,0,1,1,1.0,1,toys
+raining box,1,0,0,0,0,1,1,1.0,1,household
+ram,0,1,0,0,0,1,1,1.0,1,animals
+ramp block,1,0,0,0,0,1,1,1.0,1,toys
+rat,0,1,0,0,0,1,1,1.0,1,animals
+rectangular block,1,0,0,0,0,1,1,1.0,1,toys
+red ball toy,1,0,0,0,0,1,1,1.0,1,toys
+red circle,0,1,0,0,0,1,1,1.0,1,other
+red plastic brick,1,0,0,0,0,1,1,1.0,1,food_drink
+rhino,0,1,0,0,0,1,1,1.0,1,animals
+ride-on toy,1,0,0,0,0,1,1,1.0,1,toys
+rifle strap,1,0,0,0,0,1,1,1.0,1,clothing
+round toy,1,0,0,0,0,1,1,1.0,1,toys
+sailboat,0,1,0,0,0,1,1,1.0,1,vehicles
+scene,0,0,0,1,0,1,1,1.0,1,other
+school,0,1,0,0,0,1,1,1.0,1,furniture_rooms
+school building,0,1,0,0,0,1,1,1.0,1,outside
+school bus,0,0,1,0,0,1,1,1.0,1,vehicles
+scramble cube,1,0,0,0,0,1,1,1.0,1,toys
+screen image,0,0,0,1,0,1,1,1.0,1,household
+sea lion,0,0,1,0,0,1,1,1.0,1,animals
+sea turtle,0,0,0,1,0,1,1,1.0,1,animals
+seashell,0,1,0,0,0,1,1,1.0,1,outside
+sewing machine,1,0,0,0,0,1,1,1.0,1,household
+shape board,1,0,0,0,0,1,1,1.0,1,toys
+shape sorting board,1,0,0,0,0,1,1,1.0,1,toys
+shape sorting toy,1,0,0,0,0,1,1,1.0,1,toys
+shape-sorting toy,1,0,0,0,0,1,1,1.0,1,toys
+sheep puzzle piece,1,0,0,0,0,1,1,1.0,1,animals
+shelf reflection,0,0,0,1,0,1,1,1.0,1,household
+shop,0,1,0,0,0,1,1,1.0,1,furniture_rooms
+shrimp,0,1,0,0,0,1,1,1.0,1,food_drink
+shut box,1,0,0,0,0,1,1,1.0,1,household
+shut the box,1,0,0,0,0,1,1,1.0,1,household
+skeleton,0,1,0,0,0,1,1,1.0,1,toys
+slice of watermelon,1,0,0,0,0,1,1,1.0,1,food_drink
+smoking pipe,1,0,0,0,0,1,1,1.0,1,household
+snowman ornament,1,0,0,0,0,1,1,1.0,1,toys
+soccer field,0,0,0,1,0,1,1,1.0,1,outside
+software interface,0,0,0,1,0,1,1,1.0,1,other
+sorting toy,1,0,0,0,0,1,1,1.0,1,toys
+space suit,0,1,0,0,0,1,1,1.0,1,clothing
+spacecraft,0,0,0,1,0,1,1,1.0,1,vehicles
+spike ball,1,0,0,0,0,1,1,1.0,1,toys
+spongebob squarepants,0,1,0,0,0,1,1,1.0,1,people
+spring,0,1,0,0,0,1,1,1.0,1,household
+square block,1,0,0,0,0,1,1,1.0,1,toys
+stack of disc,1,0,0,0,0,1,1,1.0,1,household
+stacking ring,1,0,0,0,0,1,1,1.0,1,toys
+standing figure,0,1,0,0,0,1,1,1.0,1,people
+star block,1,0,0,0,0,1,1,1.0,1,toys
+star projection,0,0,0,1,0,1,1,1.0,1,outside
+star shape block,1,0,0,0,0,1,1,1.0,1,outside
+star toy,1,0,0,0,0,1,1,1.0,1,toys
+steering wheel,1,0,0,0,0,1,1,1.0,1,vehicles
+stick figure,0,1,0,0,0,1,1,1.0,1,other
+stomp,0,1,0,0,0,1,1,1.0,1,clothing
+sugar bowl,0,1,0,0,0,1,1,1.0,1,household
+swimming trunks,0,1,0,0,0,1,1,1.0,1,clothing
+sword,1,0,0,0,0,1,1,1.0,1,toys
+tablet screen,0,0,0,1,0,1,1,1.0,1,household
+tablet toy,1,0,0,0,0,1,1,1.0,1,toys
+target,0,1,0,0,0,1,1,1.0,1,toys
+teething toy,1,0,0,0,0,1,1,1.0,1,toys
+telescope,0,1,0,0,0,1,1,1.0,1,household
+thank-you card,0,1,0,0,0,1,1,1.0,1,household
+tigger,0,1,0,0,0,1,1,1.0,1,animals
+tire,0,1,0,0,0,1,1,1.0,1,vehicles
+tissue box illustration,0,1,0,0,0,1,1,1.0,1,household
+toddler walker,1,0,0,0,0,1,1,1.0,1,household
+toe piano,1,0,0,0,0,1,1,1.0,1,body_parts
+toilet training potty,1,0,0,0,0,1,1,1.0,1,furniture_rooms
+toucan,0,1,0,0,0,1,1,1.0,1,animals
+track,1,0,0,0,0,1,1,1.0,1,toys
+trident,0,1,0,0,0,1,1,1.0,1,household
+trowel,1,0,0,0,0,1,1,1.0,1,household
+tubby,1,0,0,0,0,1,1,1.0,1,people
+utensil rack,1,0,0,0,0,1,1,1.0,1,household
+very hungry caterpillar,0,1,0,0,0,1,1,1.0,1,food_drink
+video call interface,0,0,0,1,0,1,1,1.0,1,toys
+video game character,0,0,0,1,0,1,1,1.0,1,people
+virus,0,0,1,0,0,1,1,1.0,1,household
+volcano,0,1,0,0,0,1,1,1.0,1,outside
+wall activity mat,1,0,0,0,0,1,1,1.0,1,toys
+wall game,1,0,0,0,0,1,1,1.0,1,toys
+wall-mounted activity board,1,0,0,0,0,1,1,1.0,1,household
+wall-mounted activity gym,1,0,0,0,0,1,1,1.0,1,furniture_rooms
+wall-mounted activity panel,1,0,0,0,0,1,1,1.0,1,household
+wall-mounted activity toy,1,0,0,0,0,1,1,1.0,1,toys
+wall-mounted toy rack,1,0,0,0,0,1,1,1.0,1,toys
+walnut,0,1,0,0,0,1,1,1.0,1,food_drink
+walrus,1,0,0,0,0,1,1,1.0,1,animals
+water gun,1,0,0,0,0,1,1,1.0,1,food_drink
+water play set,1,0,0,0,0,1,1,1.0,1,outside
+water toy,1,0,0,0,0,1,1,1.0,1,toys
+waterfall,0,1,0,0,0,1,1,1.0,1,outside
+wax gourd,0,0,1,0,0,1,1,1.0,1,food_drink
+weather station,1,0,0,0,0,1,1,1.0,1,household
+wheelchair,0,1,0,0,0,1,1,1.0,1,vehicles
+windmill,0,1,0,0,0,1,1,1.0,1,outside
+window reflection,0,0,0,1,0,1,1,1.0,1,furniture_rooms
+word,0,1,0,0,0,1,1,1.0,1,other
+yellow plastic board,1,0,0,0,0,1,1,1.0,1,food_drink
+yellow plate,1,0,0,0,0,1,1,1.0,1,household
+yellow shape piece,1,0,0,0,0,1,1,1.0,1,other
+yellow shape sorter,1,0,0,0,0,1,1,1.0,1,household
+zebra pattern,0,1,0,0,0,1,1,1.0,1,animals

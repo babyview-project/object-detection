@@ -39,14 +39,14 @@ HERE = Path(__file__).resolve().parent
 D = V.out_dir(HERE / "out" / "private" / "bv_vedb")
 FIG = V.out_dir(HERE / "figures" / "bv_vedb"); FIG.mkdir(parents=True, exist_ok=True)
 RES = V.out_dir(HERE / "results" / "bv_vedb"); RES.mkdir(parents=True, exist_ok=True)
-import fig_style as FS                      # manuscript style: Lato, bold labels / legends, dataset colours
+import fig_style as FS                      # manuscript style: Lato, bold labels / legends, dataset colors
 FS.apply()
 C_BV, C_VEDB = FS.DS_COLOR["bv"], FS.DS_COLOR["vedb"]
 M1 = {"n_obj": "objects / frame", "n_distinct": "distinct categories / frame", "n_person": "people / frame",
-      "n_hand": "hands / frame", "n_face": "face parts / frame", "n_screen": "objects shown on screens / frame",
+      "n_screen": "objects shown on screens / frame",
       "dep_share": "share of objects depicted", "median_area": "median object size (frame share)",
       "mean_cy": "mean object height (0 top, 1 bottom)"}
-MW = list(M1)
+MW = list(M1)                              # hands / faces dropped: body parts are excluded (privacy)
 FITS = ("unweighted", "frame weights", "meta-analytic")
 
 

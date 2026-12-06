@@ -1,0 +1,38 @@
+rater,scheme,category,current,ra
+Emma,cdi,board,household,other
+Emma,cdi,bubble,toys,other
+Emma,cdi,controller,toys,household
+Emma,cdi,drum,toys,other
+Emma,cdi,glasses,household,clothing
+Emma,cdi,pole,household,other
+Emma,cdi,post,furniture_rooms,other
+Emma,cdi,purse,household,clothing
+Emma,cdi,shopping cart,household,vehicles
+Emma,cdi,sign,household,other
+Emma,cdi,teddy bear,animals,toys
+Emma,cdi,tent,toys,outside
+Emma,cdi,vacuum cleaner,furniture_rooms,household
+Emma,cdi,watch,household,clothing
+Mira,cdi,bubble,toys,other
+Mira,cdi,controller,toys,other
+Mira,cdi,pole,household,outside
+Mira,cdi,post,furniture_rooms,outside
+Mira,cdi,shopping cart,household,other
+Mira,cdi,sign,household,outside
+Mira,cdi,teddy bear,animals,toys
+Mira,cdi,tent,toys,furniture_rooms
+Mira,cdi,vacuum cleaner,furniture_rooms,household
+Mira,cdi,watch,household,clothing
+Mira,cdi,wheel,household,outside
+Emma,things27,backpack,container,clothing
+Emma,things27,board,tool,other:board
+Emma,things27,cloth,tool,other:cloth
+Emma,things27,helmet,other:helmet,clothing
+Emma,things27,paper towel,tool,other:paper towel
+Emma,things27,pot,container,tool
+Mira,things27,cloth,tool,clothing
+Mira,things27,heater,electronic device,tool
+Mira,things27,keyboard,electronic device,other:keyboard
+Mira,things27,shopping cart,vehicle,container
+Mira,things27,tent,tool,home decor
+Mira,things27,tray,container,other:tray

@@ -11,9 +11,9 @@ content-based stand-in for setting matching (VEDB setting labels exist for 80 of
 Outputs (out/private/bv_vedb/, private: per-frame / per-child tables):
   frames.csv.gz        dataset, unit, video_id, frame_number, age_months, age_bin, home, n_obj, n_tier1, n_distinct,
                        n_person, n_hand, n_face (face / eye / mouth / nose), n_screen (format), n_depicted (toy / photo /
-                       drawing / screen), median_area (box area / frame area), mean_cy (box centre, 0 top - 1 bottom)
+                       drawing / screen), median_area (box area / frame area), mean_cy (box center, 0 top - 1 bottom)
   presence.csv.gz      dataset, unit, age_bin, home, category, frames (frames with the category), boxes
-  geometry.csv.gz      dataset, age_bin, category: boxes, median area, centre y, edge-touching share, depicted share
+  geometry.csv.gz      dataset, age_bin, category: boxes, median area, center y, edge-touching share, depicted share
   sample_{clip,dinov3}.npz  up to K boxes per (dataset, age bin, Tier 1 category), random: dataset, unit, age_bin,
                        category, format, home, emb (float16, not normalized), video_id, frame_number, bbox (px; re-cut
                        crops for the blur control, build_blur_control.py)

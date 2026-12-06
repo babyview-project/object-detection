@@ -172,6 +172,8 @@ MEAS = {"rdm_rho_vedb": "RDM ρ with adults (VEDB)", "rdm_rho_others": "RDM ρ w
 # ------------------------------------------------------------------------------------------------------- object size
 def size_by_category():
     bx = pd.read_parquet(D / "boxes.parquet")
+    MAIN = {l.strip() for l in open(HERE.parents[1] / "data" / "included_categories_qwen_core.txt") if l.strip()}
+    bx = bx[bx.category.astype(str).isin(MAIN)]              # main set (152), 2026-11-22
     bx = bx[bx.area > 0].assign(la=lambda d: np.log(d.area), dom=lambda d: d.category.map(DOM).fillna("other"))
     out, summ = [], []
     for fmt in ("all", "real"):

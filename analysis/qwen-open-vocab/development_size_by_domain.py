@@ -194,7 +194,7 @@ REFS = (12, 6)                 # reference bins: 12-14 mo (26 children, main), 6
 
 
 def twoway(df, y, w="w"):
-    """y ~ child + bin (weighted least squares). Returns (bin levels at the mean child, child intercepts centred so that
+    """y ~ child + bin (weighted least squares). Returns (bin levels at the mean child, child intercepts centerd so that
     a child's own trajectory is y - intercept + mean intercept)."""
     d = df.dropna(subset=[y])
     Ud = pd.get_dummies(d.unit); U = Ud.to_numpy(float); B_ = pd.get_dummies(d.bin)
@@ -386,7 +386,7 @@ def children_figure(cl, lg, dec, fmt_label, ref):
         a.set_xticks(xs, xt, rotation=45, ha="right"); a.set_xlabel("age (months)")
     n_multi = cl[cl.domain == "overall"].groupby("unit").bin.nunique().ge(2).sum()
     fig.suptitle(f"Each child's own trajectory (grey; child's level removed, {n_multi} children with >= 2 bins) and the "
-                 f"group estimate (colour, 95% CI); dot area = recording days; change from {rt}; {fmt_label}", x=0.01, ha="left", fontsize=10.5,
+                 f"group estimate (color, 95% CI); dot area = recording days; change from {rt}; {fmt_label}", x=0.01, ha="left", fontsize=10.5,
                  fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.97))
     return fig

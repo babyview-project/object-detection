@@ -29,10 +29,13 @@ OUT = HERE.parent / "manuscript-2026" / "revision_private" / "figures"
 SAM = Path("/data2/dataset/babyview/2025.2/outputs/object_detections/sam3_crop_sample_bv_vedb_adults")
 SAMPLE = HERE / "out" / "private" / "bv_vedb_renamed" / "sample_dinov3.npz"
 CORE = {l.strip() for l in open(HERE.parents[1] / "data" / "included_categories_qwen_core.txt") if l.strip()}
-DOM = pd.read_csv(HERE / "out/private/open_renamed/categories.csv", index_col=0).domain.to_dict()
-DOMS = ["animals", "vehicles", "food_drink", "toys", "furniture_rooms", "household", "clothing", "outside"]
-DLAB = {"animals": "animal", "vehicles": "vehicle", "food_drink": "food", "toys": "toy", "furniture_rooms": "furniture",
-        "household": "household", "clothing": "clothing", "outside": "outside"}
+DOM_CDI = pd.read_csv(HERE / "out/private/open_renamed/categories.csv", index_col=0).domain.to_dict()   # people filter
+# one object per THINGS-27 domain (the manuscript's scheme since 2026-11-23)
+DOM = {c: ("other" if str(d).startswith("other") else d) for c, d in
+       pd.read_csv(HERE / "out/private/open_renamed_things27/categories.csv", index_col=0).domain.items()}
+DOMS = ["animal", "vehicle", "food", "clothing", "furniture", "home decor", "container", "tool", "electronic device"]
+DLAB = {d: d for d in DOMS}
+SI_DIR = HERE.parent / "manuscript-2026" / "revision_private" / "manuscript_revision" / "latex_revision" / "figures" / "revision_things27"
 GREY, T, G = 128, 150, 4
 INK, FAINT = (40, 40, 40), (120, 120, 120)
 DSC = {"bv": (13, 71, 161), "vedb": (224, 123, 57)}
@@ -98,51 +101,75 @@ def label(d, xy, text, size=17, fill=INK, anchor="la"):
     d.text(xy, text, fill=fill, font=MT.font(size), anchor=anchor)
 
 
+CAND = HERE / "out" / "private" / "sam3_example_candidates"      # screened before use (2026-11-24)
+
+
+def sam3_candidates(S, z, bad, rng, n=8):
+    """n candidate objects per dataset and domain, each saved as its triplet strip; screen with
+    screen_sam3_candidates.py (NudeNet + YuNet) before sam3_examples uses them."""
+    CAND.mkdir(parents=True, exist_ok=True); rows = []
+    for ds in ("bv", "vedb"):
+        for dom in DOMS:
+            saved = DOMS, globals()["DOMS"]
+            globals()["DOMS"] = [dom]
+            rr = pick_rows(S, z, bad, ds, rng, S["used"], n_per=n)
+            globals()["DOMS"] = saved[0]
+            for k, r in enumerate(rr):
+                strip = Image.new("RGB", (3 * T + 2 * G, T), "white")
+                for j, tl in enumerate(triplet(S, z, r)):
+                    strip.paste(tl, (j * (T + G), 0))
+                f = f"{ds}_{dom.replace(' ', '_')}_{k}.jpg"; strip.save(CAND / f, quality=92)
+                rows.append(dict(file=f, dataset=ds, domain=dom, rank=k, r=int(r)))
+    pd.DataFrame(rows).to_csv(CAND / "candidates.csv", index=False); print(len(rows), "candidates ->", CAND)
+
+
 def sam3_examples(S, z, bad, rng):
-    """Two blocks (BabyView, VEDB), 8 objects each (one per domain) in 2 rows of 4 triplets."""
-    cols, tw = 4, 3 * T + 2 * G
+    """Two blocks (BabyView, VEDB), 9 objects each (one per THINGS-27 domain) in rows of 5 triplets."""
+    cols, tw = 5, 3 * T + 2 * G
     cw = tw + 28; W = 20 + cols * cw
-    rowh = T + 52; blockh = 46 + 2 * rowh
-    img = Image.new("RGB", (W, 60 + 2 * blockh), "white"); d = ImageDraw.Draw(img)
-    label(d, (20, 12), "Qwen box  |  SAM 3 box  |  background removed (what the control embeds)", 22)
+    rowh = T + 62; blockh = 56 + 2 * rowh
+    img = Image.new("RGB", (W, 70 + 2 * blockh), "white"); d = ImageDraw.Draw(img)
+    label(d, (20, 12), "Qwen box  |  SAM 3 box  |  background removed", 30)
     for b, ds in enumerate(("bv", "vedb")):
-        y0 = 60 + b * blockh
-        label(d, (20, y0), NAME[ds], 24, DSC[ds])
-        rows = pick_rows(S, z, bad, ds, rng, S["used"])
+        y0 = 70 + b * blockh
+        label(d, (20, y0), NAME[ds], 30, DSC[ds])
+        cs = pd.read_csv(CAND / "candidates.csv").merge(pd.read_csv(CAND / "screen.csv"), on="file")
+        cs = cs[(cs.dataset == ds) & (cs.tier == "low") & ~cs.face & (cs.yunet < .3)].sort_values(["domain", "rank"])   # strict
+        rows = [int(cs[cs.domain == dom].r.iloc[0]) for dom in DOMS if (cs.domain == dom).any()]   # first that passes
         for k, r in enumerate(rows):
-            x = 20 + (k % cols) * cw; y = y0 + 40 + (k // cols) * rowh
+            x = 20 + (k % cols) * cw; y = y0 + 48 + (k // cols) * rowh
             c = str(z["category"][S["idx"][r]])
-            label(d, (x, y), f"{c} ({DLAB[DOM[c]]}) · score {S['score'][r]:.2f}", 16)
+            label(d, (x, y), f"{c} · {S['score'][r]:.2f}", 26)
             for j, tl in enumerate(triplet(S, z, r)):
-                img.paste(tl, (x + j * (T + G), y + 24))
-    img.save(OUT / "R1j_examples_sam3.jpg", quality=90)
+                img.paste(tl, (x + j * (T + G), y + 34))
+    img.save(OUT / "R1j_examples_sam3.jpg", quality=90); img.save(SI_DIR / "figS_sam3_examples.jpg", quality=90)
 
 
-def sam3_quality(S, z, bad, rng, n=6):
-    """Random objects (any category in the core set) in three SAM 3 score bands, BabyView and VEDB."""
+def sam3_quality(S, z, bad, rng, n=4):
+    """Drawn for a full-width SI figure (labels >= 8 pt at 7 in). Random objects (any category in the core set) in three SAM 3 score bands, BabyView and VEDB."""
     dset = z["dataset"][S["idx"]]
     bands = [("score ≥ 0.5", (S["score"] >= 0.5) & S["used"]),
              ("0 < score < 0.5", (S["score"] > 0) & (S["score"] < 0.5) & S["used"]),
              ("no object found (score 0; left out)", S["score"] == 0)]
     tw = 2 * T + G; cw = tw + 22; W = 20 + n * cw
-    rowh = T + 50
-    img = Image.new("RGB", (W, 40 + 2 * (44 + 3 * (rowh + 34))), "white"); d = ImageDraw.Draw(img)
+    rowh = T + 62
+    img = Image.new("RGB", (W, 40 + 2 * (56 + 3 * (rowh + 44))), "white"); d = ImageDraw.Draw(img)
     y = 10
     for ds in ("bv", "vedb"):
-        label(d, (20, y), NAME[ds] + ": random objects by SAM 3 score (left: Qwen box; right: background removed)", 22, DSC[ds])
-        y += 44
+        label(d, (20, y), NAME[ds] + ": random objects by SAM 3 score", 28, DSC[ds])
+        y += 56
         for name, cond in bands:
             share = cond[dset == ds].mean()
-            label(d, (20, y), f"{name}: {share:.0%} of sampled objects", 18, FAINT)
+            label(d, (20, y), f"{name}: {share:.0%} of sampled objects", 24, FAINT)
             rows = pick_rows(S, z, bad, ds, rng, cond, n_per=n, by_domain=False)
             for k, r in enumerate(rows):
                 x = 20 + k * cw; c = str(z["category"][S["idx"][r]])
-                label(d, (x, y + 28), f"{c} · {S['score'][r]:.2f}", 15)
+                label(d, (x, y + 34), f"{c} · {S['score'][r]:.2f}", 22)
                 a, _, m = triplet(S, z, r) if S["score"][r] > 0 else (triplet_plain(z, S, r), None, None)
-                img.paste(a, (x, y + 50))
+                img.paste(a, (x, y + 62))
                 if m is not None:
-                    img.paste(m, (x + T + G, y + 50))
-            y += rowh + 34
+                    img.paste(m, (x + T + G, y + 62))
+            y += rowh + 44
     img.save(OUT / "R1j_examples_sam3_quality.jpg", quality=90)
 
 
@@ -152,19 +179,20 @@ def triplet_plain(z, S, r):
 
 
 # one category per domain, all among the 92 categories of the LVIS whole-vs-crop analysis
-LVIS_CATS = [("dog", "animals"), ("car", "vehicles"), ("banana", "food_drink"), ("doll", "toys"),
-             ("chair", "furniture_rooms"), ("cup", "household"), ("shoe", "clothing"), ("flower", "outside")]
+LVIS_CATS = [("dog", "animal"), ("car", "vehicle"), ("banana", "food"), ("hat", "clothing"), ("chair", "furniture"),
+             ("pillow", "home decor"), ("cup", "container"), ("spoon", "tool"), ("phone", "electronic device")]
 
 
 def lvis_examples(rng, n=2):
     """Per category n LVIS images: whole image (box outlined) | crop, 4 categories per row."""
     MT._other_images("lvis", "dog", 1, rng, 10)                      # builds MT._LVIS (crop table)
     C = MT._LVIS["c"]; mp = pd.read_csv(MT.Q / "mapping/map_lvis.csv")
-    th = 170; cols = 4
+    th = 170; cols = 3
     cw = 2 * (n * (th + G)) + 10; W = 20 + cols * (cw + 20)
     W = 20 + cols * ((th * 4 // 3 + th + 3 * G) + 26)
     cellw = th * 4 // 3 + th + 3 * G + 26
-    img = Image.new("RGB", (W, 60 + 2 * n * (th + G) + 2 * 40 + 40), "white"); d = ImageDraw.Draw(img)
+    nr = -(-len(LVIS_CATS) // cols)
+    img = Image.new("RGB", (W, 60 + nr * (n * (th + G) + 40) + 10), "white"); d = ImageDraw.Draw(img)
     label(d, (20, 12), "LVIS: whole image (object outlined)  |  crop", 22)
     for k, (cat, dom) in enumerate(LVIS_CATS):
         ids = set(mp.query("category == @cat").id)
@@ -179,12 +207,13 @@ def lvis_examples(rng, n=2):
             dw = ImageDraw.Draw(wim); dw.rectangle([r.xmin * s, r.ymin * s, r.xmax * s, r.ymax * s], outline=(255, 210, 0), width=3)
             img.paste(wim, (x + (bw - wim.width) // 2, y + 26 + j * (th + G) + (th - wim.height) // 2))
             img.paste(MT._square(im, th, (r.xmin, r.ymin, r.xmax, r.ymax)), (x + th * 4 // 3 + G, y + 26 + j * (th + G)))
-    img.save(OUT / "R1d_examples_lvis_crop_vs_whole.jpg", quality=90)
+    img.save(OUT / "R1d_examples_lvis_crop_vs_whole.jpg", quality=90); img.save(SI_DIR / "figS_lvis_crop_vs_whole.jpg", quality=90)
 
 
 def main():
     rng = np.random.default_rng(1)
-    lvis_examples(rng); print("lvis")
+    if not {"quality", "examples"} & set(sys.argv[1:]):
+        lvis_examples(rng); print("lvis")
     if "lvis" in sys.argv[1:]:
         return
     z = np.load(SAMPLE, allow_pickle=True)
@@ -195,11 +224,15 @@ def main():
         lab = ix.label.astype(str)
         b = MT.basic_of(lab.unique()); cat = lab.map(b)
         p = lab.str.contains(r"\b(?:person|face|man|woman|child|baby|girl|boy|adult|people|kid|toddler)\b", regex=True) | \
-            (cat.map(DOM) == "people")
+            (cat.map(DOM_CDI) == "people")
         bad[ds] = set(zip(ix.video_id[p].astype(str), ix.frame_number[p].astype(int)))
         print(ds, "frames with people", len(bad[ds]), flush=True)
-    sam3_examples(S, z, bad, rng); print("sam3 examples")
-    sam3_quality(S, z, bad, rng); print("sam3 quality")
+    if "candidates" in sys.argv[1:]:
+        sam3_candidates(S, z, bad, rng); return
+    if "quality" not in sys.argv[1:]:
+        sam3_examples(S, z, bad, rng); print("sam3 examples")
+    if "examples" not in sys.argv[1:]:
+        sam3_quality(S, z, bad, rng); print("sam3 quality")
 
 
 if __name__ == "__main__":

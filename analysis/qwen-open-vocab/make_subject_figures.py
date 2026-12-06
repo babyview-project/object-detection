@@ -18,7 +18,7 @@ Figures (aggregate only, no frames) -> figures/<subject>/ as .png and .pdf:
   long_tailed_by_depiction_format                 top 30 per format (toy, drawing, photo, screen)
   long_tailed_powerlaw_real_vs_depicted           both tails with their power-law fits
   individual_rdm_<model>_all                      all categories with embeddings, domain blocks
-  individual_rdm_<model>_top100                   the 100 most frequent categories, labelled
+  individual_rdm_<model>_top100                   the 100 most frequent categories, labeled
   individual_rdm_<model>_valid129_vs_yoloe        the categories shared with the manuscript's 129, manuscript
                                                   order: Qwen boxes | this child's YOLOE + CLIP crops
   ..._clustered                                   each RDM again with categories ordered by average-linkage
@@ -53,7 +53,7 @@ HERE = Path(__file__).resolve().parent
 PRIV = QP / "out" / "private"      # crop-embedding means (embed_qwen_crops.py) live with the pipeline
 MS_RES = qd.OD_ROOT / "analysis" / "manuscript-2026" / "main_results_valid129s_2025.2" / "results"
 ORDER = list(FS.DOMAIN_ORDER)                                          # manuscript notebook 01 (CDI) or THINGS-27
-COLORS = FS.DOMAIN_COLOR                                               # manuscript CDI domain colours
+COLORS = FS.DOMAIN_COLOR                                               # manuscript CDI domain colors
 MIN_FRAMES, MIN_CROPS = 30, 30
 
 
@@ -191,7 +191,7 @@ def main():
     print(f"{N:,} frames, {len(prev):,} categories")
 
     # ---- long tail
-    top50_plus_domains(prev, dom, f"{args.subject}: top 50 Qwen categories (coloured by CDI semantic domain; "
+    top50_plus_domains(prev, dom, f"{args.subject}: top 50 Qwen categories (colored by CDI semantic domain; "
                        f"(n) = categories in >= {MIN_FRAMES} frames)", out, "long_tailed_top50_plus_domain_subplots", N)
     top50_plus_domains(prev_real, dom, f"{args.subject}: top 50 Qwen categories, real objects only (no toys, pictures, screens)",
                        out, "long_tailed_top50_plus_domain_subplots_real", N)

@@ -1,0 +1,151 @@
+category,imagenet_classes,domain
+appliance,4,electronic device
+apron,1,clothing
+backpack,1,container
+bag,3,container
+ball,7,other:ball
+balloon,1,other:balloon
+basket,1,container
+basketball,1,other:basketball
+bear,4,animal
+bed,1,furniture
+belt,1,clothing
+bicycle,2,vehicle
+binder,1,other:binder
+blanket,1,home decor
+board,1,tool
+boot,1,clothing
+bottle,5,container
+box,2,container
+bread,1,food
+broom,1,tool
+bubble,1,other:bubble
+bucket,1,container
+bus,3,vehicle
+cabinet,2,furniture
+camera,2,electronic device
+can,1,container
+cardigan,1,clothing
+cat,6,animal
+chair,4,furniture
+chicken,2,animal
+clock,3,home decor
+closet,1,furniture
+cloth,4,tool
+coat,3,clothing
+container,27,container
+controller,1,electronic device
+couch,1,furniture
+cow,1,animal
+crate,1,container
+cucumber,1,food
+cup,2,container
+curtain,1,home decor
+decoration,1,home decor
+desk,1,furniture
+dishwasher,1,electronic device
+dog,118,animal
+doormat,1,home decor
+dress,1,clothing
+drum,1,other:drum
+dumbbell,1,other:dumbbell
+envelope,1,other:envelope
+eraser,1,other:eraser
+fan,1,electronic device
+filing cabinet,1,furniture
+fire truck,1,vehicle
+fish,16,animal
+frog,3,animal
+garment,10,clothing
+glass,2,container
+glasses,1,clothing
+glove,1,clothing
+guitar,2,other:guitar
+hammer,1,tool
+hamper,1,container
+hat,4,clothing
+heater,1,electronic device
+helmet,2,other:helmet
+ice cream,1,food
+jar,1,container
+jeans,1,clothing
+jug,2,container
+keyboard,2,electronic device
+knife,2,tool
+ladle,1,tool
+laptop,1,electronic device
+light,3,electronic device
+lion,1,animal
+measuring cup,1,tool
+microphone,1,electronic device
+microwave,1,electronic device
+mirror,1,home decor
+monkey,13,animal
+mop,1,tool
+necklace,1,clothing
+orange,1,food
+oven,1,electronic device
+owl,1,animal
+paintbrush,1,tool
+pan,1,tool
+paper towel,1,tool
+pen,3,other:pen
+penguin,1,animal
+phone,3,electronic device
+piano,2,other:piano
+pig,1,animal
+pillow,1,home decor
+pitcher,1,container
+pizza,1,food
+plant,2,other:plant
+plate,1,container
+pole,1,other:pole
+post,1,other:post
+pot,1,container
+potato,1,food
+printer,1,electronic device
+purse,1,clothing
+rabbit,2,animal
+radio,1,electronic device
+refrigerator,1,electronic device
+remote control,1,electronic device
+rug,1,home decor
+salt shaker,1,container
+sandwich,2,food
+scale,1,tool
+scarf,2,clothing
+sheep,1,animal
+shirt,1,clothing
+shopping cart,1,vehicle
+shower curtain,1,home decor
+sign,1,other:sign
+sink,1,furniture
+skirt,4,clothing
+sock,1,clothing
+soup,1,food
+speaker,1,electronic device
+spoon,1,tool
+starfish,1,animal
+stove,1,electronic device
+strainer,1,tool
+table,2,furniture
+teapot,1,container
+teddy bear,1,other:teddy bear
+tent,1,tool
+tiger,1,animal
+towel,1,home decor
+tractor,1,vehicle
+trash can,1,container
+tray,1,container
+tricycle,1,vehicle
+tripod,1,tool
+truck,4,vehicle
+turtle,5,animal
+umbrella,1,tool
+utensil,1,tool
+vacuum cleaner,1,electronic device
+vegetable,5,food
+wallet,1,container
+washing machine,1,electronic device
+watch,1,clothing
+wheel,4,other:wheel

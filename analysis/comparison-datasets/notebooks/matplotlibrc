@@ -1,0 +1,5 @@
+# Figure PDFs keep real, editable text (TrueType/Type 42), not Type 3 glyph outlines.
+# Matplotlib reads this file from the working directory, i.e. when notebooks here are run.
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: none

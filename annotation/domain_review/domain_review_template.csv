@@ -1,0 +1,183 @@
+category,meaning,things_concepts,on_cdi_as,babyview_boxes,cdi_suggested,cdi_choice,things27_suggested,things27_choice,unsure,notes,cdi_key_suggested,cdi_how,things27_how
+airplane,an aircraft that has a fixed wing and is powered by propellers or jets,"airplane, jet, seaplane",vehicles,4587,vehicles,,vehicle,,,,vehicles,Qwen judgment,exact
+apple,fruit with red or yellow or green skin and sweet to tart crisp whitish flesh,apple,food & drink,11978,food & drink,,food,,,,food_drink,Qwen judgment,exact
+appliance,durable goods for home or office use,"sewing machine, curling iron, iron, hotplate, icemaker, waffle iron, food processor",,3282,small household items,,electronic device,,,,household,hand override,hand (provisional)
+apron,a garment of cloth or leather or plastic that is tied about the waist and worn to protect your clothing,apron,,1662,clothing,,clothing,,,,clothing,Qwen judgment,exact
+backpack,a bag carried by a strap on your back or shoulder,backpack,,20015,clothing,,container,,,,clothing,hand override,exact
+bag,a flexible container with a single opening,"bag, beanbag, airbag, paper bag, teabag, sleeping bag, sandbag, ice pack, duffel bag",,99400,small household items,,container,,,,household,Qwen judgment,exact
+ball,a spherical object used as a plaything,"ball, volleyball, beachball, marble, tennis ball, soccer ball, bowling ball",toys,106583,toys,,toy,,,,toys,Qwen judgment,exact
+balloon,small thin inflatable rubber bag with narrow neck,balloon,toys,14222,toys,,toy,,,,toys,Qwen judgment,exact
+banana,elongated crescent-shaped yellow fruit with soft sweet flesh,banana,food & drink,25786,food & drink,,food,,,,food_drink,Qwen judgment,exact
+basket,a container that is usually woven and has handles,"basket, shopping basket",small household items,86268,small household items,,container,,,,household,Qwen judgment,exact
+basketball,an inflated ball used in playing basketball,basketball,,2988,toys,,sports equipment,,,,toys,Qwen judgment,exact
+bathtub,a relatively large open container that you fill with water and use to wash the body,"bathtub, hot tub, footbath",furniture & rooms,4925,furniture & rooms,,container,,,,furniture_rooms,Qwen judgment,exact
+bear,massive plantigrade carnivorous or omnivorous mammals with long shaggy coats and strong claws,"bear, polar bear",animals,15366,animals,,animal,,,,animals,Qwen judgment,exact
+bed,a piece of furniture that provides a place to sleep,"bed, bunkbed, cot",furniture & rooms,49010,furniture & rooms,,furniture,,,,furniture_rooms,Qwen judgment,exact
+belt,a band to tie or buckle around the body (usually at the waist),"belt, seatbelt",clothing,455,clothing,,clothing,,,,clothing,Qwen judgment,exact
+bench,a long seat for more than one person,bench,furniture & rooms,9396,furniture & rooms,,furniture,,,,furniture_rooms,Qwen judgment,exact
+bicycle,a wheeled vehicle that has two wheels and is moved by foot pedals,bike,vehicles,5055,vehicles,,vehicle,,,,vehicles,Qwen judgment,exact
+binder,holds loose papers or magazines,binder,,426,small household items,,office supply,,,,household,Qwen judgment,exact
+bird,warm-blooded egg-laying vertebrates characterized by feathers and forelimbs modified as wings,"bird, parrot, vulture, eagle, cockatoo, hawk, ostrich, toucan, swan, hummingbird, turkey, puffin, flamingo, pigeon, crow",animals,14972,animals,,animal,,,,animals,Qwen judgment,exact
+blanket,bedding that keeps a person warm in bed,"quilt, blanket",small household items,67815,small household items,,home decor,,,,household,Qwen judgment,hand (provisional)
+board,a flat piece of material designed for a special purpose,"palette, bulletin board, surfboard, springboard, snowboard, scoreboard, ironing board, diving board",,2408,small household items,,none of these,,,,household,Qwen judgment,hand (provisional)
+boat,a small vessel for travel on water,"boat, gondola, ferry, tugboat, speedboat, canoe, kayak",vehicles,6027,vehicles,,vehicle,,,,vehicles,Qwen judgment,exact
+boot,footwear that covers the whole foot and lower leg,"boot, ski boots",,1739,clothing,,clothing,,,,clothing,Qwen judgment,exact
+bottle,a glass or plastic vessel used for storing drinks or other liquids; typically cylindrical without handles and with a narrow neck that can be plugged or capped,"bottle, water bottle, wine bottle, flask, vial",small household items,184860,small household items,,container,,,,household,Qwen judgment,exact
+box,a (usually rectangular) container; may have a lid,"box, matchbox, mailbox, coffin, ballot box, sarcophagus",small household items,275069,small household items,,container,,,,household,Qwen judgment,exact
+bread,food made from dough of flour or meal and usually raised with yeast or baking powder and then baked,"bread, breadstick, roll, crouton, biscuit, scone, cornbread, pita, meatloaf",food & drink,11971,food & drink,,food,,,,food_drink,Qwen judgment,exact
+broom,a cleaning implement for sweeping; bundle of straws or twigs attached to a long handle,broom,small household items,3673,small household items,,tool,,,,household,Qwen judgment,exact
+bubble,"a hollow globule of gas (e.g., air or carbon dioxide)","bubble, shaving cream",,2484,toys,,none of these,,,,toys,Qwen judgment,hand (provisional)
+bucket,a roughly cylindrical vessel that is open at the top,"bucket, wine cooler",small household items,18738,small household items,,container,,,,household,Qwen judgment,exact
+building,a structure that has a roof and walls and stands more or less permanently in one place,"doghouse, coop",,19898,outside things & places,,none of these,,,,outside,hand override,hand (provisional)
+bus,a vehicle carrying many passengers; used for public transport,"bus, school bus",vehicles,6039,vehicles,,vehicle,,,,vehicles,Qwen judgment,exact
+cabinet,a piece of furniture resembling a cupboard with doors and shelves and drawers; for storage or display,cabinet,,347979,furniture & rooms,,furniture,,,,furniture_rooms,Qwen judgment,exact
+camera,equipment for taking photographs (usually consisting of a lightproof box with a lens at one end and light-sensitive film at the other),"camera, webcam",small household items,3401,small household items,,electronic device,,,,household,Qwen judgment,name
+can,airtight sealed metal container for food or drink or paint etc.,"can, oilcan",small household items,9363,small household items,,container,,,,household,Qwen judgment,exact
+candle,stick of wax with a wick in the middle,candle,,3693,small household items,,home decor,,,,household,Qwen judgment,exact
+cap,a tight-fitting headdress,shower cap,,4152,clothing,,clothing,,,,clothing,Qwen judgment,hand (provisional)
+car,a motor vehicle with four wheels; usually propelled by an internal combustion engine,"car, jeep, limousine, taxi, police car, station wagon, minivan",vehicles,129711,vehicles,,vehicle,,,,vehicles,Qwen judgment,exact
+cardigan,knitted jacket that is fastened up the front with buttons or a zipper,cardigan,,3966,clothing,,clothing,,,,clothing,Qwen judgment,exact
+cat,feline mammal usually having thick soft fur and no ability to roar: domestic cats; wildcats,cat,animals,32667,animals,,animal,,,,animals,Qwen judgment,exact
+chair,"a seat for one person, with a support for the back","chair, wheelchair, highchair, rocking chair, throne",furniture & rooms,384967,furniture & rooms,,furniture,,,,furniture_rooms,Qwen judgment,exact
+chicken,a domestic fowl bred for flesh or eggs; believed to have been developed from the red jungle fowl,"chicken, rooster",food & drink / animals,1740,animals,,animal,,,,animals,Qwen judgment,exact
+clip,any of various small fasteners used to hold loose articles together,paperclip,,353,small household items,,office supply,,,,household,Qwen judgment,hand (provisional)
+clock,a timepiece that shows the time of day,"clock, cuckoo clock",small household items,29568,small household items,,home decor,,,,household,Qwen judgment,hand (provisional)
+closet,a tall piece of furniture that provides storage space for clothes; has a door and rails or hooks for hanging clothes,closet,furniture & rooms,10595,furniture & rooms,,furniture,,,,furniture_rooms,Qwen judgment,exact
+cloth,artifact made by weaving or felting or knitting or crocheting natural or synthetic fibers,"velcro, dishrag, sail, gauze, duster, patch, handkerchief, bandanna",,19354,small household items,,none of these,,,,household,Qwen judgment,hand (provisional)
+coat,an outer garment that has sleeves and covers the body from shoulder down; worn outdoors,"coat, lab coat, fur coat, raincoat",clothing,6468,clothing,,clothing,,,,clothing,Qwen judgment,exact
+coffee maker,a kitchen appliance for brewing coffee automatically,coffeemaker,,9340,small household items,,electronic device,,,,household,hand override,exact
+computer mouse,a hand-operated electronic device that controls the coordinates of a cursor on your computer screen as you move it around on a pad; on the bottom of the device is a ball that rolls on the surface of the pad,mouse,,1464,small household items,,electronic device,,,,household,hand override,exact
+container,any object that can be used to hold things (especially a large metal boxlike object of standardized dimensions that can be loaded from one form of transport to another),"container, bank, trough, breadbox, thimble, cassette, dumpster, videocassette, ashtray, piggy bank, hot-water bottle, bo",,57751,small household items,,container,,,,household,Qwen judgment,exact
+controller,a mechanism that controls the operation of a machine,"joystick, valve",,381,toys,,electronic device,,,,toys,Qwen judgment,hand (provisional)
+couch,an upholstered seat for more than one person,"couch, loveseat, sofa bed",furniture & rooms,187235,furniture & rooms,,furniture,,,,furniture_rooms,fallback rule,exact
+cow,female of domestic cattle:,"bull, cow",animals,4946,animals,,animal,,,,animals,Qwen judgment,name
+cracker,a thin crisp wafer made of flour and water with or without leavening and shortening; unsweetened or semisweet,"cracker, pretzel",food & drink,8089,food & drink,,food,,,,food_drink,Qwen judgment,exact
+crate,a rugged box (usually made of wood); used for shipping,crate,,1642,small household items,,container,,,,household,Qwen judgment,exact
+cucumber,cylindrical green fruit with thin green rind and white flesh eaten as a vegetable; related to melons,cucumber,,1392,food & drink,,food,,,,food_drink,Qwen judgment,exact
+cup,a small open container usually used for drinking; usually has a handle,"cup, mug, teacup, chalice",small household items,223289,small household items,,container,,,,household,Qwen judgment,exact
+curtain,hanging cloth used as a blind (especially for a window),curtain,,157942,furniture & rooms,,home decor,,,,furniture_rooms,Qwen judgment,exact
+decoration,something used to beautify,"wind chimes, graffiti, centerpiece, gargoyle, christmas tree, jewelry, sequin, cufflink, whipped cream, jewel, ring, tot",,5625,small household items,,home decor,,,,household,Qwen judgment,hand (provisional)
+desk,a piece of furniture with a writing surface and usually drawers or other compartments,desk,,12202,furniture & rooms,,furniture,,,,furniture_rooms,Qwen judgment,exact
+dishwasher,a machine for washing dishes,dishwasher,,13033,furniture & rooms,,electronic device,,,,furniture_rooms,Qwen judgment,exact
+dog,a member of the genus Canis (probably descended from the common wolf) that has been domesticated by man since prehistoric times; occurs in many breeds,"dog, puppy, pug, poodle, chihuahua",animals,46823,animals,,animal,,,,animals,Qwen judgment,exact
+doormat,a mat placed outside an exterior door for wiping the shoes before entering,doormat,,4581,small household items,,home decor,,,,household,Qwen judgment,hand (provisional)
+dress,a one-piece garment for a woman; has skirt and bodice,dress,clothing,18607,clothing,,clothing,,,,clothing,Qwen judgment,exact
+drum,a musical percussion instrument; usually consists of a hollow cylinder with a membrane stretched across each end,"drum, bongo, tambourine",,4258,toys,,musical instrument,,,,toys,Qwen judgment,exact
+duck,small wild or domesticated web-footed broad-billed swimming bird usually having a depressed body and short legs,"duck, duckling",animals,19102,animals,,animal,,,,animals,Qwen judgment,exact
+dumbbell,an exercising weight; two spheres connected by a short bar that serves as a handle,dumbbell,,956,small household items,,sports equipment,,,,household,Qwen judgment,exact
+elephant,five-toed pachyderm,elephant,animals,19483,animals,,animal,,,,animals,Qwen judgment,exact
+envelope,"a flat (usually rectangular) container for a letter, thin package, etc.",envelope,,2403,small household items,,office supply,,,,household,Qwen judgment,exact
+eraser,an implement used to erase something,eraser,,378,small household items,,office supply,,,,household,Qwen judgment,exact
+fan,a device for creating a current of air by movement of a surface or surfaces,fan,,35712,small household items,,electronic device,,,,household,Qwen judgment,exact
+filing cabinet,office furniture consisting of a container for keeping papers in order,filing cabinet,,501,furniture & rooms,,furniture,,,,furniture_rooms,Qwen judgment,exact
+fire truck,any of various large trucks that carry firemen and equipment to the site of a fire,firetruck,,2300,vehicles,,vehicle,,,,vehicles,Qwen judgment,exact
+fish,any of various mostly cold-blooded aquatic vertebrates usually having scales and breathing through gills,"fish, shark, eel, seahorse, stingray, catfish, blowfish, swordfish, goldfish",food & drink / animals,11550,animals,,animal,,,,animals,Qwen judgment,exact
+frog,any of various tailless stout-bodied amphibians with long hind limbs for leaping; semiaquatic and terrestrial species,frog,animals,5970,animals,,animal,,,,animals,Qwen judgment,exact
+fruit,the ripened reproductive body of a seed plant,"fruit, olive, gourd, seed, acorn, almond, cranberry, coffee bean, star fruit, pomegranate, bean, okra, papaya, nut, grai",,3477,food & drink,,food,,,,food_drink,Qwen judgment,exact
+garment,an article of clothing,"wetsuit, jumpsuit, loincloth, swimsuit, sweatsuit, suit, straightjacket, leggings, leotard, veil, vest, snowsuit, cloak,",,487,clothing,,clothing,,,,clothing,Qwen judgment,hand (provisional)
+glass,a container for holding liquids while drinking,"glass, goblet",small household items,20336,small household items,,container,,,,household,Qwen judgment,exact
+glasses,optical instrument consisting of a frame that holds a pair of lenses for correcting defective vision,"glasses, goggles, sunglasses",small household items,53093,small household items,,clothing,,,,household,Qwen judgment,exact
+glove,handwear: covers the hand and wrist,"baseball glove, glove, mitten",clothing,859,clothing,,clothing,,,,clothing,Qwen judgment,exact
+goat,any of numerous agile ruminants related to sheep but having a beard and straight horns,goat,,646,animals,,animal,,,,animals,Qwen judgment,exact
+guitar,a stringed instrument usually having six strings; played by strumming or plucking,guitar,,4683,small household items,,musical instrument,,,,household,Qwen judgment,exact
+gun,a weapon that discharges a missile at high velocity (especially from a metal tube or barrel),"gun, rifle, revolver, machine gun",,707,toys,,weapon,,,,toys,Qwen judgment,exact
+hair dryer,a hand-held electric blower that can blow warm air onto the hair; used for styling hair,hairdryer,,370,small household items,,electronic device,,,,household,Qwen judgment,exact
+hammer,a hand tool with a heavy rigid head and a handle; used to deliver an impulsive force by striking,"hammer, mallet, sledgehammer, gavel",small household items,1095,small household items,,weapon,,,,household,Qwen judgment,exact
+hamper,a basket usually with a cover,laundry basket,,508,small household items,,container,,,,household,Qwen judgment,hand (provisional)
+hat,headdress that protects the head from bad weather; has shaped crown and usually a brim,"hat, bonnet, top hat, bowler hat, beaver",clothing,10619,clothing,,clothing,,,,clothing,Qwen judgment,exact
+heater,device that heats water or supplies warmth to a room,"heater, water heater",,1425,furniture & rooms,,electronic device,,,,furniture_rooms,Qwen judgment,hand (provisional)
+helmet,a protective headgear made of hard material to resist blows,"helmet, football helmet",,3154,clothing,,sports equipment,,,,clothing,hand override,exact
+ice cream,frozen dessert containing cream and sugar and flavoring,ice cream,,1722,food & drink,,food,,,,food_drink,Qwen judgment,exact
+jar,a vessel (usually cylindrical) with a wide mouth and without handles,"jar, beaker",small household items,44708,small household items,,container,,,,household,Qwen judgment,exact
+jeans,(usually plural) close-fitting trousers of heavy denim for manual work or casual wear,jeans,clothing,31789,clothing,,clothing,,,,clothing,Qwen judgment,exact
+jug,a large bottle with a narrow mouth,jug,,5169,small household items,,container,,,,household,Qwen judgment,exact
+keyboard,device consisting of a set of keys on a piano or organ or typewriter or typesetting machine or computer or the like,keyboard,,3204,small household items,,musical instrument,,,,household,hand override,exact
+knife,edge tool used as a cutting instrument; has a pointed blade with a sharp edge and a handle,"knife, pocketknife, cleaver, letter opener, scalpel",small household items,17817,small household items,,weapon,,,,household,Qwen judgment,exact
+ladle,a spoon-shaped vessel with a long handle; frequently used to transfer liquids from one container to another,"ladle, scoop",,1713,small household items,,tool,,,,household,Qwen judgment,exact
+laptop,a portable computer small enough to use in your lap,laptop,,15325,small household items,,electronic device,,,,household,hand override,exact
+light,any device serving as a source of illumination,"lamp, headlight, torch, taillight, flashbulb, flashlight, penlight",small household items,277273,small household items,,electronic device,,,,household,Qwen judgment,exact
+lion,large gregarious predatory feline of Africa and India having a tawny coat with a shaggy mane in the male,lion,animals,3313,animals,,animal,,,,animals,Qwen judgment,exact
+measuring cup,graduated cup used to measure liquid or granular ingredients,measuring cup,,2580,small household items,,tool,,,,household,Qwen judgment,exact
+microphone,device for converting sound waves into electrical energy,microphone,,559,small household items,,electronic device,,,,household,Qwen judgment,exact
+microwave,kitchen appliance that cooks food by passing an electromagnetic wave through it; heat results from the absorption of energy by the water molecules in the food,microwave,,41236,furniture & rooms,,electronic device,,,,furniture_rooms,Qwen judgment,exact
+mirror,polished surface that forms images by reflecting light,"mirror, rearview mirror",,26973,small household items,,home decor,,,,household,Qwen judgment,exact
+monkey,any of various long-tailed primates (excluding the prosimians),monkey,animals,4738,animals,,animal,,,,animals,Qwen judgment,exact
+mop,cleaning implement consisting of absorbent material fastened to a handle; for cleaning floors,mop,small household items,1702,small household items,,tool,,,,household,Qwen judgment,exact
+necklace,jewelry consisting of a cord or chain (often bearing gems) worn about the neck as an ornament (especially by women),necklace,clothing,2130,clothing,,clothing,,,,clothing,Qwen judgment,hand (provisional)
+orange,round yellow to orange fruit of any of several citrus trees,orange,food & drink,5222,food & drink,,food,,,,food_drink,Qwen judgment,exact
+oven,kitchen appliance used for baking or roasting,oven,furniture & rooms,28730,furniture & rooms,,electronic device,,,,furniture_rooms,Qwen judgment,exact
+owl,nocturnal bird of prey with hawk-like beak and claws and large head with front-facing eyes,owl,animals,1938,animals,,animal,,,,animals,Qwen judgment,exact
+paintbrush,a brush used as an applicator (to apply paint),paintbrush,,370,small household items,,tool,,,,household,Qwen judgment,exact
+pan,cooking utensil consisting of a wide metal vessel,"pan, wok",,8777,small household items,,container,,,,household,Qwen judgment,exact
+paper towel,a disposable towel made of absorbent paper,paper towel,,8456,small household items,,none of these,,,,household,Qwen judgment,hand (provisional)
+pen,a writing implement with a point from which ink flows,"pen, fountain pen, quill",toys,7156,small household items,,office supply,,,,household,hand override,exact
+penguin,short-legged flightless birds of cold southern especially Antarctic regions having webbed feet and wings modified as flippers,penguin,animals,3693,animals,,animal,,,,animals,Qwen judgment,exact
+phone,electronic equipment that converts sound into electrical signals that can be transmitted over distances and then converts received signals back into sounds,"phone, cellphone",,63209,small household items,,electronic device,,,,household,Qwen judgment,hand (provisional)
+piano,a keyboard instrument that is played by depressing keys that cause hammers to strike tuned strings and produce sounds,piano,,7654,small household items,,musical instrument,,,,household,hand override,exact
+pig,domestic swine,pig,animals,9164,animals,,animal,,,,animals,Qwen judgment,exact
+pillow,a cushion to support the head of a sleeping person,pillow,small household items,143916,small household items,,home decor,,,,household,Qwen judgment,exact
+pitcher,an open vessel with a handle and a spout for pouring,pitcher,,1292,small household items,,container,,,,household,Qwen judgment,exact
+pizza,Italian open pie made of thin bread dough spread with a spiced mixture of e.g. tomato sauce and cheese,pizza,food & drink,2831,food & drink,,food,,,,food_drink,Qwen judgment,exact
+plant,(botany) a living organism lacking the power of locomotion,"plant, flower, orchid, poppy, daisy",small household items,74818,small household items,,plant,,,,household,Qwen judgment,exact
+plate,dish on which food is served or from which food is eaten,"plate, paper plate",small household items,85056,small household items,,container,,,,household,Qwen judgment,hand (provisional)
+pole,a long (usually round) rod of wood or metal or plastic,"pole, stilt, ski pole, mast",,1552,small household items,,none of these,,,,household,Qwen judgment,hand (provisional)
+post,an upright consisting of a piece of timber or metal fixed firmly in an upright position,"lamppost, goalpost, telephone pole, stake",,491,furniture & rooms,,none of these,,,,furniture_rooms,Qwen judgment,hand (provisional)
+pot,metal or earthenware cooking vessel that is usually round and deep; often has a handle and lid,pot,,25001,small household items,,container,,,,household,Qwen judgment,exact
+potato,an edible tuber native to South America; a staple food of Ireland,"potato, mashed potato, french fries",food & drink,2110,food & drink,,food,,,,food_drink,Qwen judgment,exact
+printer,a machine that prints,"printer, typewriter",,1185,small household items,,electronic device,,,,household,Qwen judgment,exact
+purse,a container used for carrying money and small personal items or accessories (especially by women),purse,small household items,3148,small household items,,clothing,,,,household,Qwen judgment,exact
+rabbit,any of various burrowing animals of the family Leporidae having long ears and short tails; some domesticated and raised for pets or food,rabbit,,12725,animals,,animal,,,,animals,Qwen judgment,exact
+racket,a sports implement (usually consisting of a handle and an oval frame with a tightly interlaced network of strings) used to strike a ball (or shuttlecock) in various games,racket,,483,toys,,sports equipment,,,,toys,Qwen judgment,exact
+radio,an electronic receiver that detects and demodulates and amplifies transmitted signals,radio,small household items,453,small household items,,electronic device,,,,household,Qwen judgment,exact
+refrigerator,white goods in which food can be stored at low temperatures,"refrigerator, freezer",furniture & rooms,88245,furniture & rooms,,electronic device,,,,furniture_rooms,Qwen judgment,exact
+remote control,a device that can be used to control a machine or apparatus from a distance,remote control,,10112,small household items,,electronic device,,,,household,Qwen judgment,exact
+rug,floor covering consisting of a piece of thick heavy fabric (usually with nap or pile),"rug, red carpet",,167386,furniture & rooms,,home decor,,,,furniture_rooms,hand override,exact
+salt shaker,a shaker with a perforated top for sprinkling salt,saltshaker,,998,small household items,,container,,,,household,Qwen judgment,exact
+sandal,a shoe consisting of a sole fastened by straps to the foot,sandal,,7517,clothing,,clothing,,,,clothing,Qwen judgment,exact
+sandwich,two (or more) slices of bread with a filling between them,"sandwich, wrap, hamburger, hotdog, gyro, cheeseburger",food & drink,2639,food & drink,,food,,,,food_drink,Qwen judgment,exact
+scale,a measuring instrument for weighing; shows amount of mass,scale,,333,small household items,,tool,,,,household,Qwen judgment,hand (provisional)
+scarf,a garment worn around the head or neck or shoulders for warmth or decoration,"scarf, boa, headscarf",clothing,1083,clothing,,clothing,,,,clothing,Qwen judgment,exact
+screw,a fastener with a tapered threaded shank and a slotted head,"screw, bolt",,607,small household items,,tool,,,,household,Qwen judgment,hand (provisional)
+screwdriver,a hand tool for driving screws; has a tip that fits into the head of a screw,screwdriver,,365,small household items,,tool,,,,household,Qwen judgment,exact
+sheep,woolly usually horned ruminant mammal related to the goat,sheep,animals,2108,animals,,animal,,,,animals,Qwen judgment,exact
+shirt,a garment worn on the upper half of the body,"shirt, t-shirt",clothing,208799,clothing,,clothing,,,,clothing,Qwen judgment,exact
+shoe,footwear shaped to fit the foot (below the ankle) with a flexible upper of leather or plastic and a sole and heel of heavier material,"shoe, walker, moccasin, flipper",clothing,133709,clothing,,clothing,,,,clothing,Qwen judgment,exact
+shopping cart,a handcart that holds groceries or other goods while shopping,shopping cart,,1024,small household items,,container,,,,household,Qwen judgment,exact
+shovel,a hand tool for lifting loose material; consists of a curved container or scoop and a handle,shovel,outside things & places,4397,outside things & places,,tool,,,,outside,Qwen judgment,exact
+shower curtain,a curtain that keeps water from splashing out of the shower area,shower curtain,,876,small household items,,home decor,,,,household,Qwen judgment,hand (provisional)
+sign,a public display of a message,road sign,,8958,small household items,,none of these,,,,household,Qwen judgment,hand (provisional)
+sink,plumbing fixture consisting of a water basin fixed to a wall or floor and having a drainpipe,sink,furniture & rooms,29722,furniture & rooms,,furniture,,,,furniture_rooms,Qwen judgment,hand (provisional)
+skirt,a garment hanging from the waist; worn mainly by girls and women,"skirt, kilt",,5524,clothing,,clothing,,,,clothing,Qwen judgment,exact
+sock,hosiery consisting of a cloth covering for the foot; worn inside the shoe; reaches to between the ankle and the knee,sock,clothing,42516,clothing,,clothing,,,,clothing,Qwen judgment,exact
+soup,liquid food especially of meat or fish or vegetable stock often containing pieces of solid food,soup,food & drink,2162,food & drink,,food,,,,food_drink,Qwen judgment,exact
+speaker,electro-acoustic transducer that converts electrical signals into sounds loud enough to be heard at a distance,speaker,,5336,small household items,,electronic device,,,,household,Qwen judgment,hand (provisional)
+spoon,a piece of cutlery with a shallow bowl-shaped container and a handle; used to stir or serve or take up food,spoon,small household items,49159,small household items,,tool,,,,household,Qwen judgment,exact
+starfish,echinoderms characterized by five arms extending from a central disk,starfish,,840,animals,,animal,,,,animals,Qwen judgment,exact
+stick,an implement consisting of a length of wood,"stick, swizzle stick, drumstick, baton, crutch, flagpole, cane",outside things & places,3617,outside things & places,,none of these,,,,outside,Qwen judgment,hand (provisional)
+stove,a kitchen appliance used for cooking food,stove,furniture & rooms,35593,furniture & rooms,,electronic device,,,,furniture_rooms,Qwen judgment,exact
+strainer,a filter to retain larger pieces while smaller pieces and liquids pass through,"strainer, sifter",,845,small household items,,tool,,,,household,Qwen judgment,exact
+table,a piece of furniture having a smooth flat top that is usually supported by one or more vertical legs,"table, ping-pong table, coffee table, pool table, workbench",furniture & rooms,376753,furniture & rooms,,furniture,,,,furniture_rooms,Qwen judgment,exact
+teapot,pot for brewing tea; usually has a spout and handle,teapot,,1506,small household items,,container,,,,household,Qwen judgment,exact
+teddy bear,plaything consisting of a child's toy bear (usually plush and stuffed with soft materials),teddy bear,,19524,animals,,toy,,,,animals,Qwen judgment,exact
+tent,a portable shelter (usually of canvas stretched over supporting poles and fastened to the ground with ropes and pegs),"tent, teepee",,3191,toys,,container,,,,toys,Qwen judgment,exact
+tiger,a fierce or audacious person,tiger,animals,4102,animals,,animal,,,,animals,Qwen judgment,exact
+toaster,a kitchen appliance (usually electric) for toasting bread,toaster,,5063,small household items,,electronic device,,,,household,hand override,exact
+toilet paper,a soft thin absorbent paper for use in toilets,toilet paper,,3373,small household items,,none of these,,,,household,Qwen judgment,hand (provisional)
+towel,a rectangular piece of absorbent cloth (or paper) for drying or wiping,towel,small household items,42316,small household items,,home decor,,,,household,Qwen judgment,hand (provisional)
+tractor,a wheeled vehicle with large wheels; used in farming and other applications,"tractor, bulldozer",vehicles,1263,vehicles,,vehicle,,,,vehicles,Qwen judgment,exact
+train,public transport provided by a line of railway cars coupled together and drawn by a locomotive,train,vehicles,16963,vehicles,,vehicle,,,,vehicles,Qwen judgment,exact
+trash can,a bin that holds rubbish until it is collected,trashcan,,22016,small household items,,container,,,,household,Qwen judgment,exact
+tray,an open receptacle for holding or displaying or serving articles or food,tray,small household items,25005,small household items,,container,,,,household,Qwen judgment,hand (provisional)
+tricycle,a vehicle with three wheels that is moved by foot pedals,tricycle,vehicles,5813,vehicles,,vehicle,,,,vehicles,Qwen judgment,exact
+tripod,a three-legged rack used for support,tripod,,1017,small household items,,tool,,,,household,Qwen judgment,hand (provisional)
+truck,an automotive vehicle suitable for hauling,"truck, garbage truck",vehicles,17013,vehicles,,vehicle,,,,vehicles,Qwen judgment,exact
+turtle,any of various aquatic and land reptiles having a bony shell and flipper-like limbs for swimming,turtle,animals,3511,animals,,animal,,,,animals,Qwen judgment,exact
+umbrella,a lightweight handheld collapsible canopy,umbrella,,3130,small household items,,clothing,,,,household,Qwen judgment,hand (provisional)
+utensil,an implement for practical use (especially in a household),"funnel, juicer, cooker, cookie sheet",,3703,small household items,,tool,,,,household,Qwen judgment,hand (provisional)
+vacuum cleaner,an electrical home appliance that cleans by suction,vacuum,,7985,furniture & rooms,,electronic device,,,,furniture_rooms,Qwen judgment,exact
+vase,an open jar of glass or porcelain used as an ornament or to hold flowers,"vase, urn",,23279,small household items,,home decor,,,,household,Qwen judgment,exact
+vegetable,edible seeds or roots or stems or leaves or bulbs or tubers or nonsweet fruits of any of numerous herbaceous plant,"vegetable, artichoke, asparagus, rhubarb, scallion, radish, sweet potato, chickpea, carrot, spinach, beet, brussels spro",,3235,food & drink,,food,,,,food_drink,Qwen judgment,exact
+wallet,a pocket-size case for holding papers and paper money,wallet,,1169,small household items,,container,,,,household,Qwen judgment,exact
+washing machine,a home appliance for washing clothes and linens automatically,washing machine,,2241,furniture & rooms,,electronic device,,,,furniture_rooms,Qwen judgment,exact
+watch,a small portable timepiece,"watch, pocket watch",small household items,25170,small household items,,clothing,,,,household,Qwen judgment,exact
+wheel,a simple machine consisting of a circular frame with spokes (or a solid disc) that can rotate on a shaft or axle (as in vehicles or other machines),"wheel, waterwheel",,3409,small household items,,part of car,,,,household,Qwen judgment,exact

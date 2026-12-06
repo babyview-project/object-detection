@@ -1,0 +1,2 @@
+category_set,frame_pool,n_categories,pearson_r,pearson_p,spearman_rho,spearman_p
+valid85,full 2025.2 infant-view dataset (valid85 inclusion list),85,0.23765416003075385,0.028516840020854594,0.2946103134513149,0.006200533263230501

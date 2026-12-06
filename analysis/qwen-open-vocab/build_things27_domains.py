@@ -12,6 +12,9 @@ THINGS labels overlap; nested labels fold into their parent (bird -> animal; fru
 clothing accessory -> clothing; kitchen appliance -> electronic device; kitchen tool -> tool), and remaining ties
 break by PRECEDENCE. Rule 3 is validated by leave-one-out on the labeled THINGS concepts.
 
+Hand labels (mapping/domain_handmap_things27*.csv) override the rules, and the domain review's final decisions
+(annotation/domain_review/domain_decisions.csv) override both.
+
 Output: data/category_domains_things27.csv (category, domain_things27, source, detail, cdi_domain)
   python build_things27_domains.py
 """
@@ -141,6 +144,13 @@ def main():
     for c, l in hand.items():
         i = out.index[out.category == c]
         out.loc[i, ["domain_things27", "source"]] = [None if l == "none" else l, how]
+    # domain review (2026-11-23): final THINGS-27 domains from the RA review (Mira, Emma) and the researcher's decisions
+    # where they disagreed (annotation/domain_review/domain_decisions.csv, column "final"); "none of these" = no group
+    dd = pd.read_csv(HERE.parents[1] / "annotation" / "domain_review" / "domain_decisions.csv")
+    dd = dd[dd.scheme.str.contains("THINGS", case=False)].dropna(subset=["final"])
+    for c, l in zip(dd.category, dd.final):
+        i = out.index[out.category == c]
+        out.loc[i, ["domain_things27", "source"]] = [None if l == "none of these" else l, "domain review (final)"]
     # display domains: THINGS groups with >= MIN_CORE core categories; the rest "other" (never a domain in clustering)
     size = out[out.core].domain_things27.value_counts()
     keep = set(size[size >= MIN_CORE].index)

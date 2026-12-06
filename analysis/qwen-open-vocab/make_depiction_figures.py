@@ -99,7 +99,7 @@ def page(t: pd.DataFrame, title: str):
     handles = [Patch(color=FMT[f], label=f) for f in DEPICT + ["real"]]
     a.set_title(title, loc="left", fontsize=11, color=INK, pad=28)
     a.legend(handles=handles, loc="lower left", ncol=5, frameon=False, fontsize=9, bbox_to_anchor=(0, 1.0))
-    fig.text(.01, .2 / h, "Category names coloured by semantic domain (as in the long-tail figures).", fontsize=7, color=INK2)
+    fig.text(.01, .2 / h, "Category names colored by semantic domain (as in the long-tail figures).", fontsize=7, color=INK2)
     fig.tight_layout(rect=(0, .35 / h, 1, 1))
     return fig
 

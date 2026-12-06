@@ -4,7 +4,7 @@ and recompute the THINGS RDM and its domain clustering.
 
 Variants (same models as embed_things.py; L2-normalized image vectors, averaged per concept, pooled to categories by
 mapping/map_things.csv, z-scored across the core categories, cosine RDMs):
-  full / center     whole image, or the central 60% of each side (the object region in THINGS' centred photos)
+  full / center     whole image, or the central 60% of each side (the object region in THINGS' centerd photos)
   dinov3 cls / patch   DINOv3 global token (pooler_output, as in the main analyses) or the mean of its patch tokens
 
 Reported per variant: delta / SD and AUC of domain clustering, CLIP-DINOv3 RDM agreement, Spearman with BabyView's RDM

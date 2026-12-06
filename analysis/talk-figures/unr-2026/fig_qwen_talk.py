@@ -19,7 +19,7 @@ import talk_style as ts
 
 Q = ts.ANALYSIS / "qwen-open-vocab"
 sys.path.insert(0, str(Q))
-import fig_style as FS  # noqa: E402  (manuscript domain colours incl. people / other)
+import fig_style as FS  # noqa: E402  (manuscript domain colors incl. people / other)
 
 import os as _os
 _T = "_things27" if _os.environ.get("QOV_DOMAINS", "cdi") == "things27" else ""   # THINGS-27 domain variant
@@ -36,6 +36,9 @@ RES = Q / "results" / f"crossdataset_renamed{_T}_core"
 PRIV = Q / "out" / "private"
 CORE = [l.strip() for l in open(ts.ANALYSIS.parent / "data" / "included_categories_qwen_core.txt") if l.strip()]
 DOM = pd.read_csv(PRIV / f"open_renamed{_T}" / "categories.csv", index_col=0).domain.to_dict()
+# display domain: THINGS-27 keeps each small-group category as its own one-member domain ("other:ball") in the analyses;
+# in RDM pictures they are shown together as one "other" block at the end, so every core category is drawn
+DDOM = {c: ("other" if str(d).startswith("other") else d) for c, d in DOM.items()}
 DC = FS.DOMAIN_COLOR
 DL = FS.DOMAIN_LABEL
 C = {"bv": ts.DS_COLOR["bv"], "vedb": ts.DS_COLOR["vedb"], "things": ts.DS_COLOR["things"], "bv_real": ts.DS_COLOR["bv"],
@@ -44,9 +47,11 @@ L = {"bv": "BabyView (child)", "vedb": "VEDB (adult)", "things": "THINGS", "bv_r
      "vedb_real": "VEDB, real objects"}
 
 
-def prevalence(root):
+def prevalence(root, main=True):
+    """Share of all frames with the category; main=True: the main set (CORE, 152) only."""
     f = pd.read_csv(root / "frames_by_child.csv"); n = pd.read_csv(root / "frames_total.csv").frames.sum()
-    return f.groupby("cat").frames_all.sum() / n
+    p = f.groupby("cat").frames_all.sum() / n
+    return p.reindex(CORE).fillna(0) if main else p
 
 
 def q01_examples():
@@ -82,13 +87,15 @@ def q02_long_tail():
 
 def q03_rank_frequency():
     pb, pv = prevalence(PRIV / f"open_renamed{_T}"), prevalence(PRIV / f"open_vedb_renamed{_T}")
-    shared = pb.index.intersection(pv.index[pv > 0])
+    shared = pb.index[(pb > 0) & (pv > 0)]
     fig, ax = plt.subplots(figsize=(ts.SLIDE_W * 0.62, ts.SLIDE_H))
+    FS.dump("fig2b_rank_frequency_bv_vedb", pd.concat([pd.DataFrame({"dataset": k, "category": p.sort_values(ascending=False).index,
+            "prevalence": p.sort_values(ascending=False).values, "rank": np.arange(1, len(p) + 1)}) for k, p in (("bv", pb[shared]), ("vedb", pv[shared]))]))
     for k, p in (("bv", pb[shared]), ("vedb", pv[shared])):
         v = np.sort(p.values)[::-1]; r = np.arange(1, len(v) + 1)
         ax.loglog(r, v, color=C[k], lw=2.6, label=L[k])
     ax.set_xlabel("rank (each dataset's own order)"); ax.set_ylabel("proportion of frames\nwith object detection")
-    ax.legend(loc="lower left"); ax.set_title(f"{len(shared)} categories in both datasets", loc="left")
+    ax.legend(loc="lower left"); ax.set_title(f"{len(shared)} categories (main set)", loc="left")
     fig.tight_layout(); ts.save(fig, "q03_rank_frequency_bv_vedb")
     return len(shared), spearmanr(pb[shared], pv[shared]).statistic
 
@@ -98,11 +105,12 @@ def q04_scatter():
     s = pd.DataFrame({"bv": pb, "vedb": pv}).dropna(); s = s[(s.bv > 0) & (s.vedb > 0)]
     s["dom"] = [DOM.get(c, "other") for c in s.index]; s["r"] = np.log2(s.bv / s.vedb)
     rho = spearmanr(s.bv, s.vedb).statistic
+    FS.dump("fig2d_frequency_vedb", s.rename(columns={"bv": "prevalence_bv", "vedb": "prevalence_vedb", "r": "log2_ratio"}), index=True)
     fig, ax = plt.subplots(figsize=(ts.SLIDE_W, ts.SLIDE_H))
     lim = [s[["bv", "vedb"]].min().min() * 0.7, s[["bv", "vedb"]].max().max() * 1.5]
     ax.plot(lim, lim, color=ts.FAINT, lw=1.2, ls="--", zorder=0)
     ax.scatter(s.vedb, s.bv, s=14, c=[DC.get(d, DC["other"]) for d in s.dom], alpha=0.8, lw=0)
-    # hand-picked, recognisable examples (all >= 7x more common in one view), labelled in the empty corners with leader
+    # hand-picked, recognisable examples (all >= 7x more common in one view), labeled in the empty corners with leader
     # lines so no label sits on the data: child-heavy stacked top-left, adult-heavy stacked bottom-right
     # examples across the range, not only the extremes (ratio child/adult in brackets)
     CHILD = ["crib", "rattle", "block", "dog", "stroller", "ball", "spoon"]          # 202x ... 3x
@@ -157,6 +165,7 @@ def q05_formats():
     import unit_shares as US
     allu = US.per_unit()
     domu = US.per_unit(DOM, exclude_intrinsic=True)
+    FS.dump("fig3c_depictions_overall", allu, private=True); FS.dump("fig3c_depictions_by_domain", domu, private=True)
     fig, (a, b) = plt.subplots(1, 2, figsize=(ts.SLIDE_W, ts.SLIDE_H), gridspec_kw={"width_ratios": [1.5, 2.3]})
     F = [("depicted", "all\ndepicted"), ("toy", "toy"), ("picture", "pic-\nture"), ("screen", "screen")]
     for i, (f, lab) in enumerate(F):
@@ -193,6 +202,7 @@ def q06_size():
     g = pd.read_csv(Q / f"results/controls_renamed{_T}_core/geom_describe.csv")
     g = g[(g.model == "dinov3") & (g.part == "all")]
     fig, (a, b) = plt.subplots(1, 2, figsize=(ts.SLIDE_W, ts.SLIDE_H), gridspec_kw={"width_ratios": [1, 2.3]})
+    FS.dump("figS_size_truncation_size", um[um.group.isin(["all ages", "VEDB"])], private=True)
     for j, (grp, k) in enumerate((("all ages", "bv"), ("VEDB", "vedb"))):
         r = s.loc[(grp, "median_area")]
         v = um[um.group == grp].median_area * 100                      # one dot per child / session
@@ -205,6 +215,7 @@ def q06_size():
     import unit_shares as US                                          # every child / session, core categories
     core = [l.strip() for l in open(ts.ANALYSIS.parent / "data" / "included_categories_qwen_core.txt") if l.strip()]
     tu = US.per_unit(DOM, categories=core)
+    FS.dump("figS_size_truncation_edge", tu, private=True)
     doms = _doms(["animals", "clothing", "food_drink", "furniture_rooms", "household", "toys", "vehicles"])
     for i, d in enumerate(doms):
         for j, k in enumerate(("bv", "vedb")):
@@ -239,7 +250,7 @@ def q07_rdms(keys=("things", "imagenet", "bv"), name="q07_rdms_things_imagenet_b
     T = tables()
     order = []
     for d in FS.DOMAIN_ORDER:
-        cs = [c for c in CORE if DOM.get(c) == d]
+        cs = [c for c in CORE if DDOM.get(c, "other") == d]
         if len(cs) > 2:
             D = rdm(T["bv"], CORE)[np.ix_([CORE.index(c) for c in cs], [CORE.index(c) for c in cs])]
             cs = [cs[i] for i in leaves_list(linkage(squareform(D, checks=False), "average"))]
@@ -248,7 +259,7 @@ def q07_rdms(keys=("things", "imagenet", "bv"), name="q07_rdms_things_imagenet_b
     iu = np.triu_indices(len(order), 1)
     n = len(order)
     fig, axs = plt.subplots(1, len(keys), figsize=(2.75 * len(keys) + 1.4, 3.5))
-    doms = [DOM[c] for c in order]
+    doms = [DDOM[c] for c in order]
     starts = [0] + [i for i in range(1, n) if doms[i] != doms[i - 1]]; ends = starts[1:] + [n]
     for ax, k in zip(axs, keys):
         D = R[k].copy(); v = D[iu]
@@ -370,7 +381,9 @@ def q16_frequency_imagenet():
     pb = prevalence(PRIV / f"open_renamed{_T}")
     s = pd.DataFrame({"bv": pb, "im": ni}).dropna(); s = s[(s.bv > 0) & (s.im > 0)]
     s["dom"] = [DOM.get(c, "other") for c in s.index]
-    r = pd.read_csv(Q / f"results/controls_renamed{_T}/prevalence_spearman.csv").set_index("versus").loc["imagenet"]
+    s = s[s.index.isin(CORE)]
+    FS.dump("fig2c_frequency_imagenet", s.rename(columns={"bv": "prevalence_bv", "im": "share_imagenet"}), index=True)
+    r = pd.read_csv(Q / f"results/controls_renamed{_T}_core/prevalence_spearman.csv").set_index("versus").loc["imagenet"]
     fig, ax = plt.subplots(figsize=(ts.SLIDE_W, ts.SLIDE_H))
     ax.scatter(s.bv, s.im, s=26, c=[DC.get(d, DC["other"]) for d in s.dom], alpha=.85, lw=0)
     s["r"] = np.log10(s.bv) - np.log10(s.im) * 1.0
@@ -385,7 +398,7 @@ def q16_frequency_imagenet():
             ax.annotate(c, (row.bv, row.im), xytext=(4, 2), textcoords="offset points", fontsize=11, color=ts.INK)
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_xlabel("proportion of frames with object detection, BabyView"); ax.set_ylabel("proportion of images, ImageNet")
-    ax.set_title(f"{len(s)} shared categories, Spearman ρ = {r.spearman:.2f} [{r.ci_lo:.2f}, {r.ci_hi:.2f}]", loc="left")
+    ax.set_title(f"{len(s)} categories, Spearman ρ = {r.spearman:.2f} [{r.ci_lo:.2f}, {r.ci_hi:.2f}]", loc="left")
     fig.tight_layout(); ts.save(fig, "q16_frequency_bv_vs_imagenet")
 
 
@@ -441,9 +454,10 @@ def q12_age():
 
 
 def q13_similarity():
-    c = pd.read_csv(Q / f"results/open_renamed{_T}/open_categorywise_bv_things.csv"); c = c[c.model == "dinov3"]
+    c = pd.read_csv(Q / f"results/main_set{_T}/similarity_categorywise.csv"); c = c[c.other == "things"]   # main_set.py
     doms = c.groupby("domain").cosine.median().sort_values().index.tolist()
     doms = [d for d in doms if d in DC]
+    FS.dump("fig4a_similarity_to_things", c[c.domain.isin(doms)])
     fig, ax = plt.subplots(figsize=(ts.SLIDE_W, ts.SLIDE_H))
     rng = np.random.default_rng(0)
     for i, d in enumerate(doms):
@@ -454,16 +468,17 @@ def q13_similarity():
     for tk, d in zip(ax.get_xticklabels(), doms):
         tk.set_color(DC[d]); tk.set_fontweight("bold")
     ax.set_ylabel("similarity to THINGS\n(DINOv3 cosine)")
-    ax.set_title(f"{len(c)} categories with a THINGS match; line = median", loc="left", fontsize=13)
+    ax.set_title(f"{len(c)} categories (main set); line = median", loc="left", fontsize=13)
     fig.tight_layout(); ts.save(fig, "q13_similarity_to_things_by_domain")
 
 
 def q14_depicted_categories(n_show=30, min_bv=1000):
     g = pd.read_csv(Q / f"results/crossdataset_renamed{_T}/depiction_gap_bv_vs_vedb.csv")
-    g = g[g.bv_n >= min_bv].sort_values("bv_depicted", ascending=False).head(n_show)
+    g = g[(g.bv_n >= min_bv) & g.category.isin(CORE)].sort_values("bv_depicted", ascending=False).head(n_show)
+    FS.dump("figS_most_depicted_categories", g)
     fig, ax = plt.subplots(figsize=(ts.SLIDE_W, ts.SLIDE_H))
     x = np.arange(len(g))
-    ax.bar(x, g.bv_depicted * 100, color=[DC.get(d, DC["other"]) for d in g.domain], width=0.75, label="BabyView (child), bar colour = domain")
+    ax.bar(x, g.bv_depicted * 100, color=[DC.get(d, DC["other"]) for d in g.domain], width=0.75, label="BabyView (child), bar color = domain")
     v = g[g.vedb_n >= 30]
     ax.scatter(x[g.vedb_n.values >= 30], v.vedb_depicted * 100, color=C["vedb"], s=55, zorder=3, edgecolor="white",
                label="VEDB (adult), where ≥ 30 boxes")
@@ -517,7 +532,7 @@ if _THINGS:
 
 
 def q15c_long_tail_ccn(key="bv", n_top=60, per_domain=10):
-    """CCN-deck layout (CCN slide 20): top-n bars with a domain legend in coloured text at the right, then the top
+    """CCN-deck layout (CCN slide 20): top-n bars with a domain legend in colored text at the right, then the top
     categories of the nine CDI domains in two rows (5 + 4), one shared y label. People and 'other' left out, as at CCN."""
     root = PRIV / (f"open_renamed{_T}" if key == "bv" else f"open_vedb_renamed{_T}")
     tier1 = [l.strip() for l in open(ts.ANALYSIS.parent / "data" / "included_categories_qwen_open_tier1.txt") if l.strip()]
@@ -552,7 +567,7 @@ def _rdm_order(T):
     from scipy.cluster.hierarchy import leaves_list, linkage
     order = []
     for d in FS.DOMAIN_ORDER:
-        cs = [c for c in CORE if DOM.get(c) == d]
+        cs = [c for c in CORE if DDOM.get(c, "other") == d]
         if len(cs) > 2:
             D = rdm(T["bv"], CORE)[np.ix_([CORE.index(c) for c in cs], [CORE.index(c) for c in cs])]
             cs = [cs[i] for i in leaves_list(linkage(squareform(D, checks=False), "average"))]
@@ -577,11 +592,11 @@ DS_NAME = {"bv": "BabyView Dataset", "things": "THINGS Dataset", "imagenet": "Im
 
 
 def q07p_rdm_pair(other="things"):
-    """CCN-deck layout (CCN slide 47): BabyView and one other dataset side by side, colour bar and domain labels at the
+    """CCN-deck layout (CCN slide 47): BabyView and one other dataset side by side, color bar and domain labels at the
     left, Spearman's rho between the two RDMs underneath."""
     T = tables(); order = _rdm_order(T); n = len(order); iu = np.triu_indices(n, 1)
     R = {k: rdm(T[k], order) for k in ("bv", other)}
-    doms = [DOM[c] for c in order]
+    doms = [DDOM[c] for c in order]
     starts = [0] + [i for i in range(1, n) if doms[i] != doms[i - 1]]; ends = starts[1:] + [n]
     fig = plt.figure(figsize=(ts.SLIDE_W, ts.SLIDE_H * 0.92))
     cax = fig.add_axes([0.045, 0.2, 0.018, 0.55])
@@ -608,7 +623,7 @@ def q07p_rdm_pair(other="things"):
                      arrowprops=dict(arrowstyle="-", color=DC.get(d, DC["other"]), lw=0.7, shrinkA=1, shrinkB=0))
     rho = spearmanr(R["bv"][iu], R[other][iu]).statistic
     from matplotlib.lines import Line2D
-    x1, x2, y0 = 0.25 + 0.18, 0.62 + 0.18, 0.105                      # bracket joining the two panel centres
+    x1, x2, y0 = 0.25 + 0.18, 0.62 + 0.18, 0.105                      # bracket joining the two panel centers
     fig.add_artist(Line2D([x1, x1, x2, x2], [y0, y0 - 0.02, y0 - 0.02, y0], color=ts.INK, lw=1.2))
     fig.add_artist(Line2D([(x1 + x2) / 2] * 2, [y0 - 0.02, y0 - 0.035], color=ts.INK, lw=1.2))
     fig.text((x1 + x2) / 2, 0.02, f"Spearman's ρ = {rho:.2f}", ha="center", va="bottom", fontsize=13, fontweight="bold")
@@ -627,7 +642,7 @@ def q11p_subject_rdms(k=8):
         i = subj.index(sb)
         cs = [c for c in order if c in cats and N[i, cats.index(c)] >= 10]
         M = pd.DataFrame(S[i, [cats.index(c) for c in cs]] / N[i, [cats.index(c) for c in cs], None], index=cs)
-        doms = [DOM[c] for c in cs]; starts = [0] + [q for q in range(1, len(cs)) if doms[q] != doms[q - 1]]
+        doms = [DDOM[c] for c in cs]; starts = [0] + [q for q in range(1, len(cs)) if doms[q] != doms[q - 1]]
         ax.imshow(_pct(rdm(M, cs)), cmap="viridis", vmin=0, vmax=1, interpolation="nearest")
         _blocks(ax, starts, lw=0.5); ax.set_title(f"Subject {j + 1}", fontsize=11, fontweight="bold", pad=3)
     fig.text(0.01, 0.01, f"RDMs from the top {k} children with the densest data (categories with ≥10 crops each)",
@@ -644,6 +659,8 @@ def q08e_ego_vs_curated(model="dinov3"):
     ev = pd.read_csv(RES / "ego_vs_curated.csv")
     ev = ev[(ev.model == model) & (ev.measure == "delta_sd")].set_index("pair")
     order = [("things", "THINGS"), ("imagenet", "ImageNet"), ("lvis", "LVIS"), ("vedb", "VEDB\n(adult)"), ("bv", "BabyView\n(child)")]
+    FS.dump("fig6a_cluster_strength", cs.reset_index()[["dataset", "n", "delta_sd", "delta_sd_se"]])
+    FS.dump("fig6a_cluster_strength_bracket", ev.reset_index())
     col = {k: ts.DS_COLOR[k] for k, _ in order}
     x = [0, 1, 2, 3.5, 4.5]
     fig, ax = plt.subplots(figsize=(ts.SLIDE_W * 0.8, ts.SLIDE_H))
@@ -687,6 +704,7 @@ def q09b_bv_vs_each_by_domain(model="dinov3"):
     w = 0.21
     ax.axhline(0, color=ts.MUTED, lw=1.2, ls="--", zorder=1)
     shown = sg[sg.domain.isin(doms) & sg.dataset.isin(ks)]
+    FS.dump("fig6b_cluster_by_domain", shown)
     top = (shown["diff"] + shown.se).max(); bot = min(0, (shown["diff"] - shown.se).min()); rng_ = top - bot
     row = top + rng_ * .07                                               # one row of stars above the data
     for j, k in enumerate(ks):
@@ -718,6 +736,7 @@ def q09e_ego_vs_curated_by_domain(model="dinov3"):
     ev = ev[(ev.model == model) & (ev.pair == "ego - curated")].set_index("domain")
     doms = _doms(["animals", "vehicles", "food_drink", "furniture_rooms", "household", "clothing", "toys"])
     ks = ["things", "imagenet", "lvis", "vedb", "bv"]
+    FS.dump("figS_ego_vs_curated_by_domain", dd[dd.domain.isin(doms) & dd.dataset.isin(ks)])
     col = {"things": C["things"], "imagenet": ts.DS_COLOR["imagenet"], "lvis": ts.DS_COLOR["lvis"], "vedb": C["vedb"], "bv": C["bv"]}
     lab = {"things": "THINGS", "imagenet": "ImageNet", "lvis": "LVIS", "vedb": "VEDB (adult)", "bv": "BabyView (child)"}
     fig, ax = plt.subplots(figsize=(ts.SLIDE_W, ts.SLIDE_H))

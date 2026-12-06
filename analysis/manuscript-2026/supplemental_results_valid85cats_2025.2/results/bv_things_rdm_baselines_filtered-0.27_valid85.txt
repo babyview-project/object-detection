@@ -1,0 +1,28 @@
+BV-vs-THINGS RDM baseline summary (run=valid85)
+Threshold token: 0.27
+N permutations: 5000
+Seed: 2026
+
+[clip] n_categories=85, n_pairs=3570
+  bv_vs_things_spearman_r: 0.569572
+  bv_vs_things_pearson_r: 0.694873
+  perm_empirical_p_two_sided: 0.00019996
+  perm_empirical_z: 34.739332
+  semantic_block_vs_bv_spearman_r: 0.373140
+  semantic_block_vs_things_spearman_r: 0.402165
+
+[dinov3] n_categories=85, n_pairs=3570
+  bv_vs_things_spearman_r: 0.455895
+  bv_vs_things_pearson_r: 0.616946
+  perm_empirical_p_two_sided: 0.00019996
+  perm_empirical_z: 26.847548
+  semantic_block_vs_bv_spearman_r: 0.356951
+  semantic_block_vs_things_spearman_r: 0.318962
+
+[clip_vs_dinov3_anchor] dataset=bv
+  cross_model_spearman_r: 0.854457
+  cross_model_pearson_r: 0.896443
+
+[clip_vs_dinov3_anchor] dataset=things
+  cross_model_spearman_r: 0.514016
+  cross_model_pearson_r: 0.701937

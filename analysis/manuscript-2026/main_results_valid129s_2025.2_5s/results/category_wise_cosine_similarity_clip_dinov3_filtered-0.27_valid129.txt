@@ -1,0 +1,20 @@
+========================================================================
+CATEGORY-WISE COSINE SIMILARITY (BABYVIEW vs THINGS): CLIP + DINOv3
+========================================================================
+CATEGORY_SET: valid129
+Included categories file: /home/j7yang/babyview-projects/vss2026/object-detection/data/included_categories_valid129.txt
+Categories analyzed: 129
+
+CLIP summary:
+  Mean:   0.575561
+  Std:    0.107451
+  Median: 0.583528
+  Min:    0.137100
+  Max:    0.786853
+
+DINOv3 summary:
+  Mean:   0.446356
+  Std:    0.163477
+  Median: 0.437542
+  Min:    0.037788
+  Max:    0.791756

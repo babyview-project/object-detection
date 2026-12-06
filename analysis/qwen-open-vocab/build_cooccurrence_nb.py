@@ -34,7 +34,7 @@ categories, Tier 1 list). A category is *present* in a frame if Qwen boxed it at
 independent, -1 = never together. Jaccard (used in the subject and children notebooks) mostly ranks pairs by how
 common they are, which differs a lot between the datasets (hands are in most BabyView frames). Pairs are compared only
 when their expected count under independence, n·p(a)p(b), is >= 5 in every sample compared; this does not depend
-on the observed co-occurrence, so it does not favour positive associations.
+on the observed co-occurrence, so it does not favor positive associations.
 
 **Agreement** (sections 4, 8) uses the split-half design of `bv_vedb_analysis.ipynb`: children and sessions are split
 into random halves; BabyView half vs VEDB half is the comparison, half vs half within each dataset the reliability,

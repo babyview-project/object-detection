@@ -1,0 +1,19 @@
+Input: annotation/sampled_object_crops_100_bucket_assignments_diverse_rebalanced.csv
+Filter list: /data2/dataset/babyview/868_hours/outputs/yoloe_cdi_embeddings/clip_image_embeddings_filtered-by-clip-0.27_exclude-people_exclude-subject-00270001.txt
+n_per_category (min stems in filter list): 100
+min_unique_subjects (in filter list + in output): 8
+min_score: 0.27
+
+Eligible categories: 150
+Excluded (< 100 stems in filter list): 12
+applesauce, bear, cloud, deer, duck, firetruck, game, helicopter, mop, owl, pastry, penguin
+
+Excluded (< 8 subjects in filter list): 1
+pasta
+
+Categories resampled for >= 8 subjects in assignments: 1
+plate
+
+Output rows: 15651 (was 16241)
+Wrote: annotation/sampled_object_crops_100_bucket_assignments_100ex_8subj.csv
+Wrote: data/things_bv_overlap_categories_100ex_8subj.txt

@@ -496,7 +496,7 @@ def sec_prev(q):
     rows = []
     rng = np.random.default_rng(10)
     for other in ("vedb", "imagenet", "lvis"):
-        cs = sorted(set(P["bv"][P["bv"] > 0].index) & set(P[other][P[other] > 0].index))
+        cs = restrict(sorted(set(P["bv"][P["bv"] > 0].index) & set(P[other][P[other] > 0].index)))   # main set under QOV_CATS=core
         x, y = P["bv"].loc[cs].to_numpy(), P[other].loc[cs].to_numpy()
         rho, p = stats.spearmanr(x, y)
         bs = [stats.spearmanr(x[i], y[i]).statistic for i in (rng.integers(0, len(cs), len(cs)) for _ in range(2000))]

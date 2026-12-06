@@ -1,0 +1,205 @@
+model,subset,version,dataset,domain,n,delta
+clip,all formats,original,bv,electronic device,21,0.2231839157222777
+clip,all formats,original,bv,container,21,0.2061925612725296
+clip,all formats,original,bv,clothing,18,0.3194406098744653
+clip,all formats,original,bv,tool,18,0.12552383084610552
+clip,all formats,original,bv,animal,17,0.5582588738738116
+clip,all formats,original,bv,home decor,10,0.15579736709085112
+clip,all formats,original,bv,furniture,9,0.4760941001382297
+clip,all formats,original,bv,food,9,0.5510825890772448
+clip,all formats,original,bv,vehicle,7,0.5418372554147435
+clip,all formats,original,vedb,electronic device,21,0.17930082845809636
+clip,all formats,original,vedb,container,21,0.18747533708676767
+clip,all formats,original,vedb,clothing,18,0.33775563482009696
+clip,all formats,original,vedb,tool,18,0.09385077936688113
+clip,all formats,original,vedb,animal,17,0.3036070825563597
+clip,all formats,original,vedb,home decor,10,0.1996881468507895
+clip,all formats,original,vedb,furniture,9,0.31726851758777463
+clip,all formats,original,vedb,food,9,0.3323417138171808
+clip,all formats,original,vedb,vehicle,7,0.24829963301173952
+clip,all formats,box,bv,electronic device,21,0.2231539883496706
+clip,all formats,box,bv,container,21,0.22226232593567807
+clip,all formats,box,bv,clothing,18,0.309819068953718
+clip,all formats,box,bv,tool,18,0.12309696875391285
+clip,all formats,box,bv,animal,17,0.5607770353305939
+clip,all formats,box,bv,home decor,10,0.15242873562142278
+clip,all formats,box,bv,furniture,9,0.47784499272225367
+clip,all formats,box,bv,food,9,0.5583683237242976
+clip,all formats,box,bv,vehicle,7,0.5473487309274129
+clip,all formats,box,vedb,electronic device,21,0.18431867554107562
+clip,all formats,box,vedb,container,21,0.19669585271186252
+clip,all formats,box,vedb,clothing,18,0.3294146093527188
+clip,all formats,box,vedb,tool,18,0.09287314240545219
+clip,all formats,box,vedb,animal,17,0.3138099836020243
+clip,all formats,box,vedb,home decor,10,0.17988232628440726
+clip,all formats,box,vedb,furniture,9,0.30849785076583824
+clip,all formats,box,vedb,food,9,0.3033051323929177
+clip,all formats,box,vedb,vehicle,7,0.26465264484591067
+clip,all formats,masked,bv,electronic device,21,0.32212415607657396
+clip,all formats,masked,bv,container,21,0.23635326570880566
+clip,all formats,masked,bv,clothing,18,0.297913409241399
+clip,all formats,masked,bv,tool,18,0.1943413075764967
+clip,all formats,masked,bv,animal,17,0.5782810314123837
+clip,all formats,masked,bv,home decor,10,0.19733001637061331
+clip,all formats,masked,bv,furniture,9,0.43425699484050595
+clip,all formats,masked,bv,food,9,0.5712421877460994
+clip,all formats,masked,bv,vehicle,7,0.5832610955440884
+clip,all formats,masked,vedb,electronic device,21,0.29486462388739765
+clip,all formats,masked,vedb,container,21,0.19176854432757284
+clip,all formats,masked,vedb,clothing,18,0.28624410725292815
+clip,all formats,masked,vedb,tool,18,0.1588374855558481
+clip,all formats,masked,vedb,animal,17,0.3969841579593494
+clip,all formats,masked,vedb,home decor,10,0.19362213146566898
+clip,all formats,masked,vedb,furniture,9,0.3662776385880595
+clip,all formats,masked,vedb,food,9,0.3661655515523987
+clip,all formats,masked,vedb,vehicle,7,0.2684629384416667
+clip,real objects,original,bv,electronic device,21,0.19583616322174202
+clip,real objects,original,bv,container,21,0.18480173780919673
+clip,real objects,original,bv,clothing,18,0.32695668592190485
+clip,real objects,original,bv,tool,18,0.10243484964651461
+clip,real objects,original,bv,home decor,10,0.1406158640591587
+clip,real objects,original,bv,furniture,9,0.4386458353061754
+clip,real objects,original,bv,food,9,0.5746415298834155
+clip,real objects,original,bv,animal,4,0.2632824185630588
+clip,real objects,original,vedb,electronic device,21,0.1649357953732723
+clip,real objects,original,vedb,container,21,0.17726171889747677
+clip,real objects,original,vedb,clothing,18,0.3354642434889116
+clip,real objects,original,vedb,tool,18,0.0735754996022785
+clip,real objects,original,vedb,home decor,10,0.18818179228472232
+clip,real objects,original,vedb,furniture,9,0.30028438163295235
+clip,real objects,original,vedb,food,9,0.3358550785666816
+clip,real objects,original,vedb,animal,4,0.2763178116129138
+clip,real objects,box,bv,electronic device,21,0.2009513581010156
+clip,real objects,box,bv,container,21,0.2014773199710903
+clip,real objects,box,bv,clothing,18,0.3203607190299953
+clip,real objects,box,bv,tool,18,0.10033686891841931
+clip,real objects,box,bv,home decor,10,0.13192751277494286
+clip,real objects,box,bv,furniture,9,0.439685236658259
+clip,real objects,box,bv,food,9,0.5620273345550252
+clip,real objects,box,bv,animal,4,0.26429582022559417
+clip,real objects,box,vedb,electronic device,21,0.17172789349243112
+clip,real objects,box,vedb,container,21,0.18522176125651124
+clip,real objects,box,vedb,clothing,18,0.3264539262696664
+clip,real objects,box,vedb,tool,18,0.07127975232608386
+clip,real objects,box,vedb,home decor,10,0.16802700963573758
+clip,real objects,box,vedb,furniture,9,0.2915936183392561
+clip,real objects,box,vedb,food,9,0.30190538232018904
+clip,real objects,box,vedb,animal,4,0.32918948159484185
+clip,real objects,masked,bv,electronic device,21,0.3044864235088123
+clip,real objects,masked,bv,container,21,0.21341535424431846
+clip,real objects,masked,bv,clothing,18,0.31124791678358943
+clip,real objects,masked,bv,tool,18,0.1676266663718573
+clip,real objects,masked,bv,home decor,10,0.16952162696789685
+clip,real objects,masked,bv,furniture,9,0.38952130738246593
+clip,real objects,masked,bv,food,9,0.5987479806632875
+clip,real objects,masked,bv,animal,4,0.3453036943752382
+clip,real objects,masked,vedb,electronic device,21,0.27859583544449906
+clip,real objects,masked,vedb,container,21,0.16551851351756375
+clip,real objects,masked,vedb,clothing,18,0.29893094768342254
+clip,real objects,masked,vedb,tool,18,0.13940040167838963
+clip,real objects,masked,vedb,home decor,10,0.1729410414048792
+clip,real objects,masked,vedb,furniture,9,0.3469461071462838
+clip,real objects,masked,vedb,food,9,0.3872093292072891
+clip,real objects,masked,vedb,animal,4,0.3474703064436052
+dinov3,all formats,original,bv,electronic device,21,0.15897857892493716
+dinov3,all formats,original,bv,container,21,0.19084491447352947
+dinov3,all formats,original,bv,clothing,18,0.2468294216299366
+dinov3,all formats,original,bv,tool,18,0.09678255203210684
+dinov3,all formats,original,bv,animal,17,0.5151411492782539
+dinov3,all formats,original,bv,home decor,10,0.14070993625116557
+dinov3,all formats,original,bv,furniture,9,0.31975394067344176
+dinov3,all formats,original,bv,food,9,0.42439563640675615
+dinov3,all formats,original,bv,vehicle,7,0.46836321704079187
+dinov3,all formats,original,vedb,electronic device,21,0.11996688252968868
+dinov3,all formats,original,vedb,container,21,0.15898800484954512
+dinov3,all formats,original,vedb,clothing,18,0.26211602092843966
+dinov3,all formats,original,vedb,tool,18,0.0851815339134101
+dinov3,all formats,original,vedb,animal,17,0.24463885622974368
+dinov3,all formats,original,vedb,home decor,10,0.15920358238278687
+dinov3,all formats,original,vedb,furniture,9,0.26858734556425967
+dinov3,all formats,original,vedb,food,9,0.23736845787734107
+dinov3,all formats,original,vedb,vehicle,7,0.1624645813673703
+dinov3,all formats,box,bv,electronic device,21,0.15925136694649067
+dinov3,all formats,box,bv,container,21,0.19313106767856836
+dinov3,all formats,box,bv,clothing,18,0.23706804005725102
+dinov3,all formats,box,bv,tool,18,0.09400401553346915
+dinov3,all formats,box,bv,animal,17,0.5056779905187163
+dinov3,all formats,box,bv,home decor,10,0.14225097948712717
+dinov3,all formats,box,bv,furniture,9,0.3144497671559209
+dinov3,all formats,box,bv,food,9,0.41768985001396675
+dinov3,all formats,box,bv,vehicle,7,0.47015544940266796
+dinov3,all formats,box,vedb,electronic device,21,0.12221465421596411
+dinov3,all formats,box,vedb,container,21,0.16147964970845696
+dinov3,all formats,box,vedb,clothing,18,0.2562172022589868
+dinov3,all formats,box,vedb,tool,18,0.08466395413672556
+dinov3,all formats,box,vedb,animal,17,0.24430627775335156
+dinov3,all formats,box,vedb,home decor,10,0.15419894990804395
+dinov3,all formats,box,vedb,furniture,9,0.25443359833731216
+dinov3,all formats,box,vedb,food,9,0.22457008110413734
+dinov3,all formats,box,vedb,vehicle,7,0.16286248693654737
+dinov3,all formats,masked,bv,electronic device,21,0.20203666492802874
+dinov3,all formats,masked,bv,container,21,0.1993361742416837
+dinov3,all formats,masked,bv,clothing,18,0.24618680361259182
+dinov3,all formats,masked,bv,tool,18,0.13057877796612982
+dinov3,all formats,masked,bv,animal,17,0.5130689570178223
+dinov3,all formats,masked,bv,home decor,10,0.1667432407902124
+dinov3,all formats,masked,bv,furniture,9,0.3233044694840902
+dinov3,all formats,masked,bv,food,9,0.513846775743795
+dinov3,all formats,masked,bv,vehicle,7,0.4751027796299683
+dinov3,all formats,masked,vedb,electronic device,21,0.1743154633325117
+dinov3,all formats,masked,vedb,container,21,0.18465550583420498
+dinov3,all formats,masked,vedb,clothing,18,0.2239050571342387
+dinov3,all formats,masked,vedb,tool,18,0.11516411474237243
+dinov3,all formats,masked,vedb,animal,17,0.3051258751914553
+dinov3,all formats,masked,vedb,home decor,10,0.14442176972906662
+dinov3,all formats,masked,vedb,furniture,9,0.30634830245155065
+dinov3,all formats,masked,vedb,food,9,0.27980708047178515
+dinov3,all formats,masked,vedb,vehicle,7,0.19434222913226307
+dinov3,real objects,original,bv,electronic device,21,0.14176145434978138
+dinov3,real objects,original,bv,container,21,0.16663836216307437
+dinov3,real objects,original,bv,clothing,18,0.24658987710660007
+dinov3,real objects,original,bv,tool,18,0.08529548787686525
+dinov3,real objects,original,bv,home decor,10,0.13696216725959187
+dinov3,real objects,original,bv,furniture,9,0.28790916397961264
+dinov3,real objects,original,bv,food,9,0.44321558420458274
+dinov3,real objects,original,bv,animal,4,0.18692314865907111
+dinov3,real objects,original,vedb,electronic device,21,0.10846362699011336
+dinov3,real objects,original,vedb,container,21,0.14437271664583695
+dinov3,real objects,original,vedb,clothing,18,0.2679355766449961
+dinov3,real objects,original,vedb,tool,18,0.07512150672674012
+dinov3,real objects,original,vedb,home decor,10,0.15547180443611275
+dinov3,real objects,original,vedb,furniture,9,0.25383361888385914
+dinov3,real objects,original,vedb,food,9,0.24187080523802795
+dinov3,real objects,original,vedb,animal,4,0.22942020127976437
+dinov3,real objects,box,bv,electronic device,21,0.14298193564784445
+dinov3,real objects,box,bv,container,21,0.17063572722073428
+dinov3,real objects,box,bv,clothing,18,0.23537578597241915
+dinov3,real objects,box,bv,tool,18,0.08213000822540817
+dinov3,real objects,box,bv,home decor,10,0.13697816197329715
+dinov3,real objects,box,bv,furniture,9,0.28342933309355056
+dinov3,real objects,box,bv,food,9,0.42340659987449925
+dinov3,real objects,box,bv,animal,4,0.20738702256025288
+dinov3,real objects,box,vedb,electronic device,21,0.11190148359437257
+dinov3,real objects,box,vedb,container,21,0.14786486713343383
+dinov3,real objects,box,vedb,clothing,18,0.25871377640640714
+dinov3,real objects,box,vedb,tool,18,0.07597640100176606
+dinov3,real objects,box,vedb,home decor,10,0.15088100208765232
+dinov3,real objects,box,vedb,furniture,9,0.23960063591836545
+dinov3,real objects,box,vedb,food,9,0.22296157141171669
+dinov3,real objects,box,vedb,animal,4,0.27727541130746947
+dinov3,real objects,masked,bv,electronic device,21,0.1900733792817938
+dinov3,real objects,masked,bv,container,21,0.1775283612686832
+dinov3,real objects,masked,bv,clothing,18,0.23863127143128726
+dinov3,real objects,masked,bv,tool,18,0.11905260148424768
+dinov3,real objects,masked,bv,home decor,10,0.1489996546208462
+dinov3,real objects,masked,bv,furniture,9,0.29690981336576505
+dinov3,real objects,masked,bv,food,9,0.5236849671755148
+dinov3,real objects,masked,bv,animal,4,0.27673150435870264
+dinov3,real objects,masked,vedb,electronic device,21,0.17141473764991044
+dinov3,real objects,masked,vedb,container,21,0.1668327118038283
+dinov3,real objects,masked,vedb,clothing,18,0.21839224533525392
+dinov3,real objects,masked,vedb,tool,18,0.10723036551906262
+dinov3,real objects,masked,vedb,home decor,10,0.12751027090879996
+dinov3,real objects,masked,vedb,furniture,9,0.2946057505427352
+dinov3,real objects,masked,vedb,food,9,0.28195087628762805
+dinov3,real objects,masked,vedb,animal,4,0.3455236060098026

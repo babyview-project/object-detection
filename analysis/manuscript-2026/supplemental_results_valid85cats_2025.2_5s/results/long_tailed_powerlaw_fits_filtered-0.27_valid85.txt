@@ -1,0 +1,11 @@
+               distribution semantic_category  n_points    alpha  intercept_log   coef_c   r2_log  rmse_log
+overall_included_categories               all        85 1.845632       1.434618 4.198043 0.683362  1.149229
+           semantic_animals           animals         5 2.343093      -5.109537 0.006039 0.913974  0.408605
+        semantic_body_parts        body_parts        12 2.566724      -1.653316 0.191414 0.897374  0.628139
+          semantic_clothing          clothing        13 1.438319      -2.855011 0.057555 0.624331  0.820504
+        semantic_food_drink        food_drink         2      NaN            NaN      NaN      NaN       NaN
+   semantic_furniture_rooms   furniture_rooms        14 1.781365      -0.732526 0.480693 0.600904  1.082921
+         semantic_household         household        25 1.475269      -0.473793 0.622636 0.750795  0.694755
+           semantic_outside           outside         7 3.040547      -3.806144 0.022234 0.693130  1.282693
+              semantic_toys              toys         5 2.028772      -1.849284 0.157350 0.784097  0.605125
+          semantic_vehicles          vehicles         2      NaN            NaN      NaN      NaN       NaN

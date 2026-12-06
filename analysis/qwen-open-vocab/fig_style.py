@@ -1,5 +1,5 @@
-"""Manuscript figure style for the revision figures: Lato, bold axis labels and legends, one colour per dataset and
-the manuscript's CDI domain colours (shared with analysis/talk-figures/unr-2026/talk_style.py).
+"""Manuscript figure style for the revision figures: Lato, bold axis labels and legends, one color per dataset and
+the manuscript's CDI domain colors (shared with analysis/talk-figures/unr-2026/talk_style.py).
 
   import fig_style as FS; FS.apply()          # before plotting
   FS.DS_COLOR["bv"], FS.DOMAIN_COLOR["animals"], FS.label("vedb")
@@ -16,10 +16,10 @@ FONTS = Path(__file__).resolve().parents[1] / "talk-figures" / "unr-2026" / "fon
 
 INK, MUTED, FAINT, BASELINE = "#222222", "#6a6a6a", "#d9d9d9", "#9e9e9e"
 
-# Dataset colours (2026-11-15, user chose "slate"). First-person datasets saturated (BabyView blue, VEDB rust); curated datasets
-# in three cool slate neutrals (THINGS darkest). Domains own the light, medium-chroma hues, so no dataset colour is close to a domain
-# colour (OKLab ΔE ≥ 15 for every dataset-domain pair under normal vision; checked against the CDI and THINGS-27
-# palettes). "Real objects only" versions keep their dataset's colour and are marked by hatching or open markers.
+# Dataset colors (2026-11-15, user chose "slate"). First-person datasets saturated (BabyView blue, VEDB rust); curated datasets
+# in three cool slate neutrals (THINGS darkest). Domains own the light, medium-chroma hues, so no dataset color is close to a domain
+# color (OKLab ΔE ≥ 15 for every dataset-domain pair under normal vision; checked against the CDI and THINGS-27
+# palettes). "Real objects only" versions keep their dataset's color and are marked by hatching or open markers.
 DS_COLOR = {
     "bv": "#1F5CA8", "bv_real": "#1F5CA8",
     "vedb": "#C2511F", "vedb_real": "#C2511F",
@@ -52,8 +52,9 @@ class _Fallback(dict):
 import os as _os
 if _os.environ.get("QOV_DOMAINS", "cdi") == "things27":   # THINGS high-level categories with >= 5 core categories
     DOMAIN_ORDER = ["animal", "food", "clothing", "furniture", "home decor", "container", "tool", "electronic device",
-                    "office supply", "vehicle", "people", "other"]
+                    "vehicle", "people", "other"]
     # "sports equipment" dropped 2026-11-14: 4 core categories after the 183 -> 182 core change (VEDB adults only)
+    # "office supply" dropped 2026-11-22: 4 categories in the 152-category main set (crowd-validated core)
     DOMAIN_COLOR = {"animal": "#4DB8A8", "food": "#E8A54C", "clothing": "#9B7EC8", "furniture": "#6BAB7A",
                     "home decor": "#D97B9E", "container": "#C9A227", "tool": "#A4C639", "electronic device": "#E87A5F",
                     "office supply": "#80A4C8", "sports equipment": "#B07CC8", "vehicle": "#6BA3D5",
@@ -139,7 +140,7 @@ def bracket(ax, x1, x2, y, text, h=None, fontsize=9):
 
 
 def color_domain_ticks(ticklabels, domains):
-    """Colour tick labels by CDI domain (manuscript colours)."""
+    """Color tick labels by CDI domain (manuscript colors)."""
     for t, d in zip(ticklabels, domains):
         t.set_color(DOMAIN_COLOR.get(d, DOMAIN_COLOR["other"]))
 
@@ -167,7 +168,7 @@ import matplotlib.text as _mtext
 
 
 def _text_rect(t, r):
-    """Oriented rectangle (4 corners, window px) of a text label: unrotated size, rotated about its centre."""
+    """Oriented rectangle (4 corners, window px) of a text label: unrotated size, rotated about its center."""
     bb = _mtext.Text.get_window_extent(t, r); rot = t.get_rotation() % 180   # text only (annotations: no arrow)
     if rot in (0, 90):
         return np.array([[bb.x0, bb.y0], [bb.x1, bb.y0], [bb.x1, bb.y1], [bb.x0, bb.y1]])
@@ -235,3 +236,17 @@ def wrap_label(s, width=9):
     if len(s) > width and " " in s:
         return s.replace(" ", "\n", 1)
     return s
+
+
+# ---- figure data (2026-11-22): every manuscript panel writes the table it plots ---------------------------------------
+def dump(name, df, private=False, index=False):
+    """Write the exact table a panel plots. private=True for rows that are children / sessions (pseudonymous ids) or
+    single boxes: out/private/figure_data[_things27]/; else results/figure_data[_things27]/ (aggregate, safe for git).
+    FIGURE_DATA.md documents every file: unit of analysis, value, error bar, filters, axis limits and baseline."""
+    from pathlib import Path as _P
+    t = "_things27" if _os.environ.get("QOV_DOMAINS", "cdi") == "things27" else ""
+    here = _P(__file__).resolve().parent
+    d = (here / "out" / "private" / f"figure_data{t}") if private else (here / "results" / f"figure_data{t}")
+    d.mkdir(parents=True, exist_ok=True)
+    df.to_csv(d / f"{name}.csv", index=index)
+    return df

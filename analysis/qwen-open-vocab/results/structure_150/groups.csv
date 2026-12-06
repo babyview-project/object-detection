@@ -1,0 +1,301 @@
+grouping,category,group
+THINGS-27 domains,appliance,electronic device
+THINGS-27 domains,apron,clothing
+THINGS-27 domains,backpack,container
+THINGS-27 domains,bag,container
+THINGS-27 domains,ball,other:ball
+THINGS-27 domains,balloon,other:balloon
+THINGS-27 domains,basket,container
+THINGS-27 domains,basketball,other:basketball
+THINGS-27 domains,bear,animal
+THINGS-27 domains,bed,furniture
+THINGS-27 domains,belt,clothing
+THINGS-27 domains,bicycle,vehicle
+THINGS-27 domains,binder,other:binder
+THINGS-27 domains,blanket,home decor
+THINGS-27 domains,board,tool
+THINGS-27 domains,boot,clothing
+THINGS-27 domains,bottle,container
+THINGS-27 domains,box,container
+THINGS-27 domains,bread,food
+THINGS-27 domains,broom,tool
+THINGS-27 domains,bubble,other:bubble
+THINGS-27 domains,bucket,container
+THINGS-27 domains,bus,vehicle
+THINGS-27 domains,cabinet,furniture
+THINGS-27 domains,camera,electronic device
+THINGS-27 domains,can,container
+THINGS-27 domains,cardigan,clothing
+THINGS-27 domains,cat,animal
+THINGS-27 domains,chair,furniture
+THINGS-27 domains,chicken,animal
+THINGS-27 domains,clock,home decor
+THINGS-27 domains,closet,furniture
+THINGS-27 domains,cloth,tool
+THINGS-27 domains,coat,clothing
+THINGS-27 domains,container,container
+THINGS-27 domains,controller,electronic device
+THINGS-27 domains,couch,furniture
+THINGS-27 domains,cow,animal
+THINGS-27 domains,crate,container
+THINGS-27 domains,cucumber,food
+THINGS-27 domains,cup,container
+THINGS-27 domains,curtain,home decor
+THINGS-27 domains,decoration,home decor
+THINGS-27 domains,desk,furniture
+THINGS-27 domains,dishwasher,electronic device
+THINGS-27 domains,dog,animal
+THINGS-27 domains,doormat,home decor
+THINGS-27 domains,dress,clothing
+THINGS-27 domains,drum,other:drum
+THINGS-27 domains,dumbbell,other:dumbbell
+THINGS-27 domains,envelope,other:envelope
+THINGS-27 domains,eraser,other:eraser
+THINGS-27 domains,fan,electronic device
+THINGS-27 domains,filing cabinet,furniture
+THINGS-27 domains,fire truck,vehicle
+THINGS-27 domains,fish,animal
+THINGS-27 domains,frog,animal
+THINGS-27 domains,garment,clothing
+THINGS-27 domains,glass,container
+THINGS-27 domains,glasses,clothing
+THINGS-27 domains,glove,clothing
+THINGS-27 domains,guitar,other:guitar
+THINGS-27 domains,hammer,tool
+THINGS-27 domains,hamper,container
+THINGS-27 domains,hat,clothing
+THINGS-27 domains,heater,electronic device
+THINGS-27 domains,helmet,other:helmet
+THINGS-27 domains,ice cream,food
+THINGS-27 domains,jar,container
+THINGS-27 domains,jeans,clothing
+THINGS-27 domains,jug,container
+THINGS-27 domains,keyboard,electronic device
+THINGS-27 domains,knife,tool
+THINGS-27 domains,ladle,tool
+THINGS-27 domains,laptop,electronic device
+THINGS-27 domains,light,electronic device
+THINGS-27 domains,lion,animal
+THINGS-27 domains,measuring cup,tool
+THINGS-27 domains,microphone,electronic device
+THINGS-27 domains,microwave,electronic device
+THINGS-27 domains,mirror,home decor
+THINGS-27 domains,monkey,animal
+THINGS-27 domains,mop,tool
+THINGS-27 domains,necklace,clothing
+THINGS-27 domains,orange,food
+THINGS-27 domains,oven,electronic device
+THINGS-27 domains,owl,animal
+THINGS-27 domains,paintbrush,tool
+THINGS-27 domains,pan,tool
+THINGS-27 domains,paper towel,tool
+THINGS-27 domains,pen,other:pen
+THINGS-27 domains,penguin,animal
+THINGS-27 domains,phone,electronic device
+THINGS-27 domains,piano,other:piano
+THINGS-27 domains,pig,animal
+THINGS-27 domains,pillow,home decor
+THINGS-27 domains,pitcher,container
+THINGS-27 domains,pizza,food
+THINGS-27 domains,plant,other:plant
+THINGS-27 domains,plate,container
+THINGS-27 domains,pole,other:pole
+THINGS-27 domains,post,other:post
+THINGS-27 domains,pot,container
+THINGS-27 domains,potato,food
+THINGS-27 domains,printer,electronic device
+THINGS-27 domains,purse,clothing
+THINGS-27 domains,rabbit,animal
+THINGS-27 domains,radio,electronic device
+THINGS-27 domains,refrigerator,electronic device
+THINGS-27 domains,remote control,electronic device
+THINGS-27 domains,rug,home decor
+THINGS-27 domains,salt shaker,container
+THINGS-27 domains,sandwich,food
+THINGS-27 domains,scale,tool
+THINGS-27 domains,scarf,clothing
+THINGS-27 domains,sheep,animal
+THINGS-27 domains,shirt,clothing
+THINGS-27 domains,shopping cart,vehicle
+THINGS-27 domains,shower curtain,home decor
+THINGS-27 domains,sign,other:sign
+THINGS-27 domains,sink,furniture
+THINGS-27 domains,skirt,clothing
+THINGS-27 domains,sock,clothing
+THINGS-27 domains,soup,food
+THINGS-27 domains,speaker,electronic device
+THINGS-27 domains,spoon,tool
+THINGS-27 domains,starfish,animal
+THINGS-27 domains,stove,electronic device
+THINGS-27 domains,strainer,tool
+THINGS-27 domains,table,furniture
+THINGS-27 domains,teapot,container
+THINGS-27 domains,teddy bear,other:teddy bear
+THINGS-27 domains,tent,tool
+THINGS-27 domains,tiger,animal
+THINGS-27 domains,towel,home decor
+THINGS-27 domains,tractor,vehicle
+THINGS-27 domains,trash can,container
+THINGS-27 domains,tray,container
+THINGS-27 domains,tricycle,vehicle
+THINGS-27 domains,tripod,tool
+THINGS-27 domains,truck,vehicle
+THINGS-27 domains,turtle,animal
+THINGS-27 domains,umbrella,tool
+THINGS-27 domains,utensil,tool
+THINGS-27 domains,vacuum cleaner,electronic device
+THINGS-27 domains,vegetable,food
+THINGS-27 domains,wallet,container
+THINGS-27 domains,washing machine,electronic device
+THINGS-27 domains,watch,clothing
+THINGS-27 domains,wheel,other:wheel
+BabyView clusters,appliance,appliances
+BabyView clusters,apron,"clothing, bedding + furniture"
+BabyView clusters,backpack,"clothing, bedding + furniture"
+BabyView clusters,bag,"clothing, bedding + furniture"
+BabyView clusters,ball,"kitchen, food + containers"
+BabyView clusters,balloon,"kitchen, food + containers"
+BabyView clusters,basket,appliances
+BabyView clusters,basketball,"kitchen, food + containers"
+BabyView clusters,bear,animals + vehicles
+BabyView clusters,bed,"clothing, bedding + furniture"
+BabyView clusters,belt,accessories
+BabyView clusters,bicycle,animals + vehicles
+BabyView clusters,binder,electronics + office
+BabyView clusters,blanket,"clothing, bedding + furniture"
+BabyView clusters,board,animals + vehicles
+BabyView clusters,boot,"clothing, bedding + furniture"
+BabyView clusters,bottle,"kitchen, food + containers"
+BabyView clusters,box,electronics + office
+BabyView clusters,bread,"kitchen, food + containers"
+BabyView clusters,broom,cleaning tools + poles
+BabyView clusters,bubble,lights + decor
+BabyView clusters,bucket,"kitchen, food + containers"
+BabyView clusters,bus,animals + vehicles
+BabyView clusters,cabinet,appliances
+BabyView clusters,camera,electronics + office
+BabyView clusters,can,"kitchen, food + containers"
+BabyView clusters,cardigan,"clothing, bedding + furniture"
+BabyView clusters,cat,animals + vehicles
+BabyView clusters,chair,"clothing, bedding + furniture"
+BabyView clusters,chicken,animals + vehicles
+BabyView clusters,clock,lights + decor
+BabyView clusters,closet,"clothing, bedding + furniture"
+BabyView clusters,cloth,"clothing, bedding + furniture"
+BabyView clusters,coat,"clothing, bedding + furniture"
+BabyView clusters,container,"kitchen, food + containers"
+BabyView clusters,controller,electronics + office
+BabyView clusters,couch,"clothing, bedding + furniture"
+BabyView clusters,cow,animals + vehicles
+BabyView clusters,crate,appliances
+BabyView clusters,cucumber,"kitchen, food + containers"
+BabyView clusters,cup,"kitchen, food + containers"
+BabyView clusters,curtain,"clothing, bedding + furniture"
+BabyView clusters,decoration,lights + decor
+BabyView clusters,desk,"clothing, bedding + furniture"
+BabyView clusters,dishwasher,appliances
+BabyView clusters,dog,animals + vehicles
+BabyView clusters,doormat,"clothing, bedding + furniture"
+BabyView clusters,dress,"clothing, bedding + furniture"
+BabyView clusters,drum,animals + vehicles
+BabyView clusters,dumbbell,"kitchen, food + containers"
+BabyView clusters,envelope,electronics + office
+BabyView clusters,eraser,electronics + office
+BabyView clusters,fan,lights + decor
+BabyView clusters,filing cabinet,appliances
+BabyView clusters,fire truck,animals + vehicles
+BabyView clusters,fish,animals + vehicles
+BabyView clusters,frog,animals + vehicles
+BabyView clusters,garment,"clothing, bedding + furniture"
+BabyView clusters,glass,"kitchen, food + containers"
+BabyView clusters,glasses,accessories
+BabyView clusters,glove,"clothing, bedding + furniture"
+BabyView clusters,guitar,guitar
+BabyView clusters,hammer,"kitchen, food + containers"
+BabyView clusters,hamper,appliances
+BabyView clusters,hat,accessories
+BabyView clusters,heater,appliances
+BabyView clusters,helmet,accessories
+BabyView clusters,ice cream,"kitchen, food + containers"
+BabyView clusters,jar,"kitchen, food + containers"
+BabyView clusters,jeans,"clothing, bedding + furniture"
+BabyView clusters,jug,"kitchen, food + containers"
+BabyView clusters,keyboard,electronics + office
+BabyView clusters,knife,"kitchen, food + containers"
+BabyView clusters,ladle,"kitchen, food + containers"
+BabyView clusters,laptop,electronics + office
+BabyView clusters,light,lights + decor
+BabyView clusters,lion,animals + vehicles
+BabyView clusters,measuring cup,"kitchen, food + containers"
+BabyView clusters,microphone,"kitchen, food + containers"
+BabyView clusters,microwave,appliances
+BabyView clusters,mirror,"clothing, bedding + furniture"
+BabyView clusters,monkey,animals + vehicles
+BabyView clusters,mop,cleaning tools + poles
+BabyView clusters,necklace,accessories
+BabyView clusters,orange,"kitchen, food + containers"
+BabyView clusters,oven,appliances
+BabyView clusters,owl,animals + vehicles
+BabyView clusters,paintbrush,"kitchen, food + containers"
+BabyView clusters,pan,"kitchen, food + containers"
+BabyView clusters,paper towel,"kitchen, food + containers"
+BabyView clusters,pen,"kitchen, food + containers"
+BabyView clusters,penguin,animals + vehicles
+BabyView clusters,phone,electronics + office
+BabyView clusters,piano,animals + vehicles
+BabyView clusters,pig,animals + vehicles
+BabyView clusters,pillow,"clothing, bedding + furniture"
+BabyView clusters,pitcher,"kitchen, food + containers"
+BabyView clusters,pizza,"kitchen, food + containers"
+BabyView clusters,plant,lights + decor
+BabyView clusters,plate,"kitchen, food + containers"
+BabyView clusters,pole,cleaning tools + poles
+BabyView clusters,post,cleaning tools + poles
+BabyView clusters,pot,"kitchen, food + containers"
+BabyView clusters,potato,"kitchen, food + containers"
+BabyView clusters,printer,appliances
+BabyView clusters,purse,"clothing, bedding + furniture"
+BabyView clusters,rabbit,animals + vehicles
+BabyView clusters,radio,electronics + office
+BabyView clusters,refrigerator,appliances
+BabyView clusters,remote control,electronics + office
+BabyView clusters,rug,"clothing, bedding + furniture"
+BabyView clusters,salt shaker,"kitchen, food + containers"
+BabyView clusters,sandwich,"kitchen, food + containers"
+BabyView clusters,scale,electronics + office
+BabyView clusters,scarf,"clothing, bedding + furniture"
+BabyView clusters,sheep,animals + vehicles
+BabyView clusters,shirt,"clothing, bedding + furniture"
+BabyView clusters,shopping cart,animals + vehicles
+BabyView clusters,shower curtain,"clothing, bedding + furniture"
+BabyView clusters,sign,lights + decor
+BabyView clusters,sink,appliances
+BabyView clusters,skirt,"clothing, bedding + furniture"
+BabyView clusters,sock,"clothing, bedding + furniture"
+BabyView clusters,soup,"kitchen, food + containers"
+BabyView clusters,speaker,electronics + office
+BabyView clusters,spoon,"kitchen, food + containers"
+BabyView clusters,starfish,animals + vehicles
+BabyView clusters,stove,appliances
+BabyView clusters,strainer,"kitchen, food + containers"
+BabyView clusters,table,"clothing, bedding + furniture"
+BabyView clusters,teapot,"kitchen, food + containers"
+BabyView clusters,teddy bear,animals + vehicles
+BabyView clusters,tent,animals + vehicles
+BabyView clusters,tiger,animals + vehicles
+BabyView clusters,towel,"clothing, bedding + furniture"
+BabyView clusters,tractor,animals + vehicles
+BabyView clusters,trash can,appliances
+BabyView clusters,tray,"kitchen, food + containers"
+BabyView clusters,tricycle,animals + vehicles
+BabyView clusters,tripod,"clothing, bedding + furniture"
+BabyView clusters,truck,animals + vehicles
+BabyView clusters,turtle,animals + vehicles
+BabyView clusters,umbrella,animals + vehicles
+BabyView clusters,utensil,"kitchen, food + containers"
+BabyView clusters,vacuum cleaner,cleaning tools + poles
+BabyView clusters,vegetable,"kitchen, food + containers"
+BabyView clusters,wallet,electronics + office
+BabyView clusters,washing machine,appliances
+BabyView clusters,watch,accessories
+BabyView clusters,wheel,"kitchen, food + containers"

@@ -1,0 +1,25 @@
+model,dataset,version,rho_fill,ci_low,ci_high
+dinov3,bv,original,0.082,0.0378,0.1374
+dinov3,bv,box,0.0823,0.0357,0.1379
+dinov3,bv,masked,0.1966,0.138,0.2591
+dinov3,bv,masked - original,0.1146,0.0684,0.1622
+dinov3,vedb,original,0.0447,0.0064,0.0897
+dinov3,vedb,box,0.0501,0.0114,0.0958
+dinov3,vedb,masked,0.1724,0.1145,0.2368
+dinov3,vedb,masked - original,0.1277,0.0768,0.183
+dinov3,lvis,original,0.1109,0.0533,0.1734
+dinov3,lvis,box,0.1118,0.0549,0.1748
+dinov3,lvis,masked,0.2235,0.1565,0.2987
+dinov3,lvis,masked - original,0.1126,0.0664,0.1627
+clip,bv,original,0.0813,0.037,0.135
+clip,bv,box,0.0807,0.0381,0.1326
+clip,bv,masked,0.2109,0.1508,0.2805
+clip,bv,masked - original,0.1296,0.0859,0.1752
+clip,vedb,original,0.0487,0.0095,0.0959
+clip,vedb,box,0.0524,0.0132,0.1014
+clip,vedb,masked,0.1797,0.1205,0.2465
+clip,vedb,masked - original,0.131,0.0846,0.1799
+clip,lvis,original,0.0794,0.0353,0.132
+clip,lvis,box,0.079,0.0341,0.131
+clip,lvis,masked,0.1889,0.1304,0.2532
+clip,lvis,masked - original,0.1095,0.0752,0.1493

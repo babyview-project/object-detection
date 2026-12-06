@@ -40,13 +40,13 @@ from scipy.spatial.distance import pdist, squareform
 HERE = Path.cwd()
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parents[1] / "annotation" / "qwen_pilot"))
 from make_subject_figures import COLORS, ORDER, cluster_within
-import fig_style as FS                      # manuscript style: Lato, bold labels / legends, dataset colours
+import fig_style as FS                      # manuscript style: Lato, bold labels / legends, dataset colors
 FS.apply()
 import variant as V                      # QOV_LABELS=renamed (environment): renamed-label tables and parallel output folders
 print("labels:", V.LABELS)
 XD = V.out_dir(HERE / "out" / "crossdataset")
 import os
-CORE_MODE = os.environ.get("QOV_CATS", "tier1")     # core: every comparison on the 183-category core (164 for real objects)
+CORE_MODE = os.environ.get("QOV_CATS", "tier1")     # core: every comparison on the main set (data/included_categories_qwen_core.txt, 152; 138 real)
 SFX = "_core" if CORE_MODE == "core" else ""
 FIG = V.out_dir(HERE / "figures" / "crossdataset"); FIG = FIG.with_name(FIG.name + SFX); FIG.mkdir(parents=True, exist_ok=True)
 RES = V.out_dir(HERE / "results" / "crossdataset"); RES = RES.with_name(RES.name + SFX); RES.mkdir(parents=True, exist_ok=True)
@@ -88,8 +88,10 @@ md("## 1. Coverage: categories per dataset and shared sets"),
 code("""cov = pd.DataFrame({LABEL[d]: [len(T["clip", d])] for d in DS}, index=["Tier 1 categories with exemplars"])
 display(cov)
 core = [d for d in ("bv", "vedb", "things", "lvis", "imagenet") if d in DS]
-CORE = shared(*core)
-print(f"core set (in every one of {', '.join(LABEL[d] for d in core)}): {len(CORE)} categories")
+CORE_LIST = [l.strip() for l in open(_data / "included_categories_qwen_core.txt") if l.strip()]   # main set (152)
+CORE = [c for c in CORE_LIST if c in set(shared(*core))]
+assert len(CORE) == len(CORE_LIST), sorted(set(CORE_LIST) - set(CORE))
+print(f"main set (crowd-validated core; in every one of {', '.join(LABEL[d] for d in core)}): {len(CORE)} categories")
 print(pd.Series([DOM.get(c) for c in CORE]).value_counts().to_dict())
 M = pd.DataFrame(index=[LABEL[d] for d in DS], columns=[LABEL[d] for d in DS], dtype=float)
 for a in DS:
@@ -150,7 +152,7 @@ code("""for m in ("clip", "dinov3"):
         ds = [DOM.get(c, "other") for c in cs]
         for k in range(1, len(ds)):
             if ds[k] != ds[k - 1]: ax.axhline(k - .5, color="white", lw=.6); ax.axvline(k - .5, color="white", lw=.6)
-        if d == core[0]:                                # domain labels in the manuscript colours
+        if d == core[0]:                                # domain labels in the manuscript colors
             st = [0] + [k for k in range(1, len(ds)) if ds[k] != ds[k - 1]]; en = st[1:] + [len(ds)]
             ax.set_yticks([(a + b - 1) / 2 for a, b in zip(st, en)], [FS.DOMAIN_LABEL.get(ds[a], ds[a]) for a in st], fontsize=8)
             ax.tick_params(axis="y", length=0); FS.color_domain_ticks(ax.get_yticklabels(), [ds[a] for a in st])
@@ -284,12 +286,12 @@ fig.suptitle(f"Domain cluster strength (Δ / SD) by semantic domain, {len(CORE)}
 fig.tight_layout(); fig.savefig(FIG / "cluster_strength_by_domain_core.png", dpi=200, bbox_inches="tight"); plt.show()"""),
 
 md("""## 4c. Real objects only: does the domain clustering survive without toys and pictures?
-Section 4b again with BabyView and VEDB restricted to boxes Qwen labelled `real` (THINGS, LVIS and ImageNet as before),
+Section 4b again with BabyView and VEDB restricted to boxes Qwen labeled `real` (THINGS, LVIS and ImageNet as before),
 on the categories all five share. Also BabyView all formats vs BabyView real on the same categories: the part of each
 domain's clustering that comes from depictions. Same bootstrap (10,000 within-domain draws), BH across domains x
 comparisons within each model and measure."""),
-code("""CORE_R = shared("bv_real", "vedb_real", "things", "lvis", "imagenet")
-CORE_R = [c for c in CORE_R if c in set(T["clip", "bv"].index)]
+code("""CORE_R = [c for c in CORE_REAL_LIST if c in set(shared("bv_real", "vedb_real", "things", "lvis", "imagenet"))]   # main set, real (138)
+assert len(CORE_R) == len(CORE_REAL_LIST), sorted(set(CORE_REAL_LIST) - set(CORE_R))
 semR = np.array([DOM.get(c, "other") for c in CORE_R]); vcR = pd.Series(semR).value_counts()
 DOMS_R = [d for d in ORDER if vcR.get(d, 0) >= 3]
 SETS = ["bv", "bv_real", "vedb_real", "things", "lvis", "imagenet"]
@@ -367,6 +369,8 @@ code("""INTRINSIC = {"picture", "photo", "drawing", "painting", "poster", "stick
              "puzzle piece", "doll", "teddy bear", "lego", "lego block", "stuffed animal", "figurine", "cartoon", "map", "calendar",
              "book", "picture book", "card", "tablet", "phone", "laptop", "computer monitor", "monitor"}
 FMT = pd.read_csv(XD / "format_by_category.csv", index_col=[0, 1]) if (XD / "format_by_category.csv").exists() else None
+if FMT is not None and CORE_MODE == "core":          # main set only
+    FMT = FMT[FMT.index.get_level_values(1).isin(set(CORE))]
 if FMT is None:
     print("format_by_category.csv not built yet (build_format_tables.py after the LVIS / ImageNet probe runs)")
 else:

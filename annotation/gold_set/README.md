@@ -106,7 +106,7 @@ for precision and format; use v2 frames alone for recall and method comparisons.
   YOLOE found count only if RAs add them. The double-coded shared frames give
   inter-rater agreement but do not remove this bias; report it in the comparison.
 - **CVAT label setup**: one label, `object`, with a text attribute `name` and a select
-  attribute `format`. RAs follow naming rules (lowercase, singular, CDI word when it fits);
+  attribute `format`. RAs follow naming rules (lowercase, singular, everyday name; no word list since 2026-10-25);
   names are mapped to CDI / valid129 categories after annotation.
 
 Pre-fill result (2026-10-21, `detect_open_format`, cap 30): merged key 13,282 boxes. By
@@ -140,6 +140,44 @@ side-by-side images of 60 frames, index.html).
 Flash-Lite names 3,505 objects just "toy" (before duplicates are removed), against 625 for B
 and 1,210 for A; the CDI list (which contains "toy") seems to pull A toward the generic word.
 One Flash-Lite frame returned broken JSON twice and counts as empty.
+
+## Qwen full-run sample (2026-10-25: the version RAs annotate)
+
+To compare the gold set directly with the full run, RAs correct a **new 1,000-frame sample of frames the full
+Qwen run already annotated** (temperature 1.0, every 5th 1 fps frame), not the frames above:
+`python sample_frames.py --raters Mira Emma --pool qwen_t1` (same design: 800 random + 200 depiction, sqrt child
+quotas, one frame per video spread over each child's dates, edge and v1-gap rules, 100 shared, same batches),
+restricted to the children whose frames were all annotated when drawn (17: S00220001-S00390001), then
+`python build_cvat_tasks.py --prefill qwen_t1 --zip` -> `out/private/cvat_qwen_t1/`, the run's own records in
+`out/private/prefill/qwen_t1_records.jsonl` (keyed by frame_uid; `source_unit` = run unit id) and the key
+`merged_qwen_t1.csv`. `frames_qwen_t1.csv` holds the sample with weights and the run's `unit_id`.
+- 1,000 frames from 1,000 videos, 17 children (4-120 frames each), 5.7-29.6 months. Mira 552 / Emma 548 frames
+  with the 100 shared.
+- Pre-fill: 12,485 boxes, median 12 per frame (max 30), 3 frames with none, 890 distinct names; formats real
+  10,084 / toy 1,600 / picture 671 / screen 130; 8 loop boxes trimmed.
+- No YOLOE+CLIP boxes in this key yet (it needs a GPU rerun of `prefill_yoloe_clip.py` on these frames after the
+  full run); RAs never see them anyway.
+- Children finish in ID order, so this sample covers the first 17 children only; a top-up from the remaining
+  children can be drawn the same way once the run finishes.
+
+## Qwen pre-fill on the original frames (temperature 0; superseded by the full-run sample above)
+
+The RAs (Mira, Emma) correct **Qwen3.8-27B-FP8** boxes instead of Gemini's, since the full run uses Qwen
+(`../qwen_pilot/`). Same 1,000 frames, same rater assignment and batches, same CVAT setup and RA guide; only the
+pre-fill model changes. `python build_cvat_tasks.py --prefill qwen --zip` writes `out/private/cvat_qwen/`
+and the key `out/private/prefill/merged_qwen.csv` (YOLOE+CLIP merge as above; the `gemini_*` columns hold
+Qwen's values, `prefill_model` says so). `make_overlays.py --prefill qwen` writes `out/private/overlays_qwen/`.
+The Gemini bundles in `out/private/cvat/` are unchanged.
+
+- Qwen output: `qwen3.8-27b-fp8__detect_open_format__p1_gold_v2_frames_cap30.jsonl` (setup B prompt, cap 30,
+  512x910, thinking off), from the Qwen pilot, i.e. **temperature 0**; the full run uses temperature 1.0 (fewer
+  loops). At temperature 0, 25 frames ended in a "marching" loop (same label, same-size boxes stepping across the
+  frame); the 315 loop boxes after the first of each run are trimmed before RAs see them.
+- Pre-fill: 13,087 boxes shown to RAs (Gemini: 11,637), median 13 per frame (Gemini 10), 8 frames with none
+  (Gemini 26), 783 distinct names (Gemini 1,131); formats real 10,502 / toy 1,751 / picture 658 / screen 176.
+  Qwen uses the generic name "toy" more often than Gemini; RAs rename toys to what they represent.
+- Anchoring now favours Qwen (agreement with Qwen is an upper bound); Gemini and YOLOE+CLIP can still be scored
+  against the RA boxes post hoc.
 
 ## CVAT
 

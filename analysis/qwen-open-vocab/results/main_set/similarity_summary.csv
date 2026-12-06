@@ -1,0 +1,4 @@
+measure,value,n
+spearman similarity to lvis vs to things,0.480887150540024,150
+spearman similarity to imagenet vs to things,0.7138717276323392,150
+spearman similarity to vedb vs to things,0.1381128050135562,150

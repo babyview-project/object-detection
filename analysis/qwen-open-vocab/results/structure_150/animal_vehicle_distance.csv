@@ -1,0 +1,7 @@
+dataset,animal_vehicle_distance_percentile
+bv_all,19.2
+bv_real,32.4
+vedb,32.8
+things,30.8
+lvis,39.4
+imagenet,37.9

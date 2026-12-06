@@ -1,0 +1,37 @@
+claim,est,lo,hi,n,unit
+distance big/small,1.6914,1.5353,1.8615,35,children
+distance medium/small,1.6485,1.4798,1.8334,35,children
+distance big/medium,1.0261,0.9424,1.1193,35,children
+area big/small,8.2448,7.1495,9.4987,35,children
+area medium/small,2.2307,1.9186,2.5841,35,children
+area big/medium,3.6961,3.3208,4.1071,35,children
+within 0.5 m small - big,0.0913,0.0649,0.1169,35,children
+area when within 0.5 m big/small,10.0591,9.2888,10.8794,35,children
+"distance m, small",0.8926,0.8166,0.9686,35,"children (mean, 95% CI)"
+"area share, small",0.0104,0.0095,0.0114,35,"children (mean, 95% CI)"
+"share within 0.5 m, small",0.2368,0.2147,0.259,35,"children (mean, 95% CI)"
+"area share when within 0.5 m, small",0.0355,0.0329,0.038,35,"children (mean, 95% CI)"
+"distance m, medium",1.4714,1.3566,1.5862,35,"children (mean, 95% CI)"
+"area share, medium",0.0233,0.0199,0.0267,35,"children (mean, 95% CI)"
+"share within 0.5 m, medium",0.1418,0.1317,0.1519,35,"children (mean, 95% CI)"
+"area share when within 0.5 m, medium",0.1665,0.1506,0.1824,35,"children (mean, 95% CI)"
+"distance m, big",1.5097,1.3933,1.6262,35,"children (mean, 95% CI)"
+"area share, big",0.0861,0.0735,0.0987,35,"children (mean, 95% CI)"
+"share within 0.5 m, big",0.1455,0.124,0.167,35,"children (mean, 95% CI)"
+"area share when within 0.5 m, big",0.3569,0.3342,0.3796,35,"children (mean, 95% CI)"
+vehicle: pooled share depicted,0.8758,0.2936,0.9964,7,boxes (lo/hi = category min/max)
+"vehicle: distance m / area % (all formats, pooled median)",0.9011,2.7412,,38507,boxes
+animal: pooled share depicted,0.8159,0.6437,0.9958,17,boxes (lo/hi = category min/max)
+"animal: distance m / area % (all formats, pooled median)",0.5781,1.7424,,165194,boxes
+"small tertile: distance m / area % (all formats, pooled median)",0.7567,1.0491,,1176456,boxes
+"big tertile: distance m / area % (all formats, pooled median)",1.4942,6.5677,,2219220,boxes
+per child rho: mean (95% CI); n positive = 32,0.2348,0.2224,0.2471,32,"children; t=37.37, p=2.4e-27; categories 43-138"
+per child rho_partial: mean (95% CI); n positive = 32,0.1367,0.1254,0.1481,32,"children; t=23.57, p=2.3e-21; categories 43-138"
+"age: distance, small, % per year",-3.6569,-9.741,2.8372,35,children; p=0.26
+"age: distance, medium, % per year",-2.5247,-6.824,1.973,35,children; p=0.27
+"age: distance, big, % per year",-3.0514,-6.9086,0.9656,35,children; p=0.13
+"age: visual size, small, % per year",-2.128,-9.3996,5.7272,35,children; p=0.59
+"age: visual size, medium, % per year",3.1422,-5.4751,12.545,35,children; p=0.49
+"age: visual size, big, % per year",4.0927,-2.0299,10.5979,35,children; p=0.19
+age split (months): younger range / older range,5.7166,17.2813,36.5996,35,months: min / median / max
+frames with main-set objects / hours at 0.2 Hz,942520.0,1309.0556,,4943338,frames; boxes

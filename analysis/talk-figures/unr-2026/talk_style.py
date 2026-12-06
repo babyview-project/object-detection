@@ -1,5 +1,5 @@
 """Shared look for the UNR talk figures: Lato (as in the deck), the manuscript's CDI domain
-colours, and one colour per dataset used on every slide."""
+colors, and one color per dataset used on every slide."""
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -15,8 +15,8 @@ for f in (HERE / "fonts").glob("*.ttf"):
 
 INK, MUTED, FAINT = "#222222", "#6a6a6a", "#d9d9d9"
 
-# Same dataset colours as qwen-open-vocab/fig_style.py (2026-11-15): first-person datasets saturated and dark, curated
-# datasets in slate neutrals, so no dataset colour is close to a domain colour.
+# Same dataset colors as qwen-open-vocab/fig_style.py (2026-11-15): first-person datasets saturated and dark, curated
+# datasets in slate neutrals, so no dataset color is close to a domain color.
 DS_COLOR = {
     "things": "#29343F",
     "imagenet": "#4E5966",

@@ -18,7 +18,7 @@ import os as _os
 _SFX = "_core" if _os.environ.get("QOV_CATS") == "core" else ""      # QOV_CATS=core: the core-list results
 RES = V.out_dir(HERE / "results" / "controls"); RES = RES.with_name(RES.name + _SFX)
 FIG = V.out_dir(HERE / "figures" / "controls"); FIG = FIG.with_name(FIG.name + _SFX); FIG.mkdir(parents=True, exist_ok=True)
-import fig_style as FS                                   # manuscript style: Lato, bold labels / legends, dataset colours
+import fig_style as FS                                   # manuscript style: Lato, bold labels / legends, dataset colors
 FS.apply()
 COLOR = dict(FS.DS_COLOR)
 LABEL = {"bv": "BabyView", "bv_real": "BabyView, real", "vedb": "VEDB", "vedb_real": "VEDB, real", "things": "THINGS"}

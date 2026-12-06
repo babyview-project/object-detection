@@ -1,0 +1,13 @@
+model,measure,contrast,diff,se,p,p_bh
+dinov3,shift_bg,bv - vedb,-0.0249,0.00505,0.0002,0.0003
+dinov3,shift_bg,bv - lvis,0.00549,0.00577,0.346,0.346
+dinov3,bg_ratio,bv - vedb,-0.11816,0.01096,0.0002,0.0003
+dinov3,bg_ratio,bv - lvis,0.04522,0.0077,0.0002,0.0003
+dinov3,shift_total,bv - vedb,-0.00659,0.00523,0.2058,0.24696
+dinov3,shift_total,bv - lvis,0.02469,0.00609,0.0002,0.0003
+clip,shift_bg,bv - vedb,-0.00607,0.00218,0.0048,0.00576
+clip,shift_bg,bv - lvis,0.03711,0.00225,0.0002,0.0003
+clip,bg_ratio,bv - vedb,-0.12548,0.01434,0.0002,0.0003
+clip,bg_ratio,bv - lvis,0.26833,0.01014,0.0002,0.0003
+clip,shift_total,bv - vedb,0.00066,0.002,0.7426,0.7426
+clip,shift_total,bv - lvis,0.04615,0.00209,0.0002,0.0003

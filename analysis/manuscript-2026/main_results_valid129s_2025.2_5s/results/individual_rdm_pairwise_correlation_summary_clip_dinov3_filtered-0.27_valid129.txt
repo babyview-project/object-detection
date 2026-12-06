@@ -1,0 +1,43 @@
+Individual RDM pairwise correlation summary (CLIP + DINOv3)
+==========================================================
+Threshold: 0.27
+
+Group: all_subjects_clip
+  n_subjects: 8
+  n_subject_pairs: 28
+  avg_spearman_rho: 0.701418
+  std_spearman_rho: 0.055753
+  avg_pearson_r: 0.749591
+  std_pearson_r: 0.052726
+  avg_common_categories: 105.286
+  avg_rdm_pairs: 5572.4
+
+Group: top8_densest_subjects_clip
+  n_subjects: 8
+  n_subject_pairs: 28
+  avg_spearman_rho: 0.701418
+  std_spearman_rho: 0.055753
+  avg_pearson_r: 0.749591
+  std_pearson_r: 0.052726
+  avg_common_categories: 105.286
+  avg_rdm_pairs: 5572.4
+
+Group: all_subjects_dinov3
+  n_subjects: 8
+  n_subject_pairs: 28
+  avg_spearman_rho: 0.659444
+  std_spearman_rho: 0.066201
+  avg_pearson_r: 0.710553
+  std_pearson_r: 0.063184
+  avg_common_categories: 105.286
+  avg_rdm_pairs: 5572.4
+
+Group: top8_densest_subjects_dinov3
+  n_subjects: 8
+  n_subject_pairs: 28
+  avg_spearman_rho: 0.659444
+  std_spearman_rho: 0.066201
+  avg_pearson_r: 0.710553
+  std_pearson_r: 0.063184
+  avg_common_categories: 105.286
+  avg_rdm_pairs: 5572.4

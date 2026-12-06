@@ -1,0 +1,3 @@
+set,table,column,row,kind,a,b
+valid129s,results/main_cdi_bin_bv_vs_things_shuffle_clip_valid129.csv,bv_vs_th_shuffle_p_two_sided,6,p crosses 0.05,0.0619876024795041,0.0215956808638272
+valid85cats,results/top8_vs_things_within_between_dinov3_valid85/top8_vs_things_cluster_merged_long_dinov3_valid85.csv,delta_between_minus_within_subject,30,sign change,0.0941687877369966,-0.0087218535199204

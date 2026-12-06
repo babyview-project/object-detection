@@ -1,6 +1,6 @@
 """Private talk visuals (BabyView / VEDB frames; figures/private/montages/, git-ignored):
 
-  cat_<a>_<b>.jpg    two categories, each a BabyView row above a VEDB row of crops (border colour = visual format)
+  cat_<a>_<b>.jpg    two categories, each a BabyView row above a VEDB row of crops (border color = visual format)
   frames_<cat>.jpg   the same category in the full frame, BabyView vs VEDB, box outlined, boxes near each dataset's
                      median size for that category (typical, not hand-picked)
   glimpse.jpg        random frames from each dataset, one per video
@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 import re
+import zlib
 import numpy as np
 import pandas as pd
 from matplotlib import font_manager
@@ -269,10 +270,16 @@ def size_pairs(data, rng, cats=SIZE_CATS, unit=1250, maxh=470, gap=40):
 
 
 GRID_PAIRS = [("duck", "bird"), ("bus", "truck"), ("car", "tractor"), ("sun", "fire hydrant")]
+# 2026-11-22: every manuscript montage shows main-set categories only (data/included_categories_qwen_core.txt, 152)
+MAIN = [l.strip() for l in open(Q.parents[1] / "data" / "included_categories_qwen_core.txt") if l.strip()]
+GRID_PAIRS_MAIN = [("fish", "dog"), ("bus", "truck"), ("cow", "sheep"), ("bear", "rabbit")]   # Fig. 3E = first pair
+VAR_FORMAT_MAIN = ["dog", "cat", "bear", "fish", "rabbit", "pig", "cow", "lion"]               # Fig. 3D
+VAR_EXEMPLAR_MAIN = ["ball", "cup", "teddy bear", "balloon", "blanket", "bottle", "box", "sock"]
+VAR_VIEWPOINT_MAIN = ["chair", "clock", "couch", "bed", "refrigerator", "piano", "table", "pillow"]
 
 
 def grid5_page(pair, data, rng, n=5, t=150, g=3):
-    """CCN-deck style: per category a 5 x 5 tile grid for BabyView and one for VEDB, category name in its domain colour."""
+    """CCN-deck style: per category a 5 x 5 tile grid for BabyView and one for VEDB, category name in its domain color."""
     dom = pd.read_csv(Q / "out/private/open_renamed/categories.csv", index_col=0).domain.to_dict()
     sys.path.insert(0, str(Q)); import fig_style as FS
     gw = n * t + (n - 1) * g; colgap, left, top = 70, 30, 20
@@ -292,9 +299,11 @@ def grid5_page(pair, data, rng, n=5, t=150, g=3):
 
 
 def _dom_rgb(cat):
-    dom = pd.read_csv(Q / "out/private/open_renamed/categories.csv", index_col=0).domain.to_dict()
+    t27 = "_things27" if os.environ.get("QOV_DOMAINS", "cdi") == "things27" else ""   # the manuscript's domains
+    dom = pd.read_csv(Q / f"out/private/open_renamed{t27}/categories.csv", index_col=0).domain.to_dict()
     sys.path.insert(0, str(Q)); import fig_style as FS
-    h = FS.DOMAIN_COLOR.get(dom.get(cat, "other"), "#8B9A9E")
+    d_ = str(dom.get(cat, "other")); d_ = "other" if d_.startswith("other") else d_
+    h = FS.DOMAIN_COLOR.get(d_, "#8B9A9E")
     return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 
 
@@ -380,7 +389,7 @@ def _tiles(rows, t, key="bv", pad=0.08, n=None, max_bits=30, max_cos=None):
 
 
 def _maxmin(cand, n, atypical=0.25):
-    """Greedy max-min over DINOv3 embeddings. Max-min favours outliers, which are often mislabels or people boxed as
+    """Greedy max-min over DINOv3 embeddings. Max-min favors outliers, which are often mislabels or people boxed as
     objects, so the least typical quarter (lowest cosine to the category mean) is set aside first."""
     E = np.stack([_embed(c[0]) for c in cand]); S = E @ E.T
     order = np.arange(len(cand)) / len(cand)
@@ -410,7 +419,7 @@ def bv_grid7(cats, data, rng, n=7, t=128, prefix="bv7", pool=4):
 
 
 def _panel_page(panels, name, ncol=4, title_px=46):
-    """panels: list of (cat, grid image); laid out ncol per row with category names in domain colours."""
+    """panels: list of (cat, grid image); laid out ncol per row with category names in domain colors."""
     panels = [(c, p_) for c, p_ in panels if p_ is not None]
     gw = max(p_.width for _, p_ in panels); gh = max(p_.height for _, p_ in panels)
     nrow = -(-len(panels) // ncol); W = ncol * gw + (ncol - 1) * 50 + 40; H = nrow * (gh + title_px + 40) + 20
@@ -435,6 +444,25 @@ def var_format(cats, data, rng, n=5, t=110):
         rows = pd.DataFrame(order[: n * n * 4])
         panels.append((cat, _grid(_tiles(rows, t, n=n * n), n, t)))
     _panel_page(panels, "var_format")
+
+
+MORE_DEPICTED = [["mountain", "turtle", "bear", "pony", "cow", "caterpillar", "unicorn", "bee"],
+                 ["octopus", "elephant", "fire truck", "giraffe", "robot", "rainbow", "pig", "monkey"]]
+
+
+def depicted_grids(cats, data, rng, name, n=5, t=110):
+    """Fig. 3D's layout for depictions: per category a 5 x 5 grid of BabyView boxes Qwen calls toy, picture or screen,
+    sampled round-robin over those formats and spread by the same max-min rule as the other pages."""
+    global PAGE
+    PAGE = name; b = data["bv"]; panels = []
+    for cat in cats:
+        gg = b[(b.category == cat) & (b.side >= MIN_SIDE) & (b.fmt != "real")]
+        by = {f: pick(x, n * n, rng) for f, x in gg.groupby("fmt") if len(x) >= 3}
+        order = [by[f].iloc[k] for k in range(n * n) for f in ("toy", "picture", "screen") if f in by and k < len(by[f])]
+        panels.append((cat, _grid(_tiles(pd.DataFrame(order), t, n=n * n), n, t)))
+    _panel_page(panels, name)
+    pd.DataFrame([m for m in MANIFEST if m[0] == PAGE], columns=["page", "dataset", "category", "tile", "video_id", "frame_number"]) \
+        .to_csv(OUT / f"manifest_{name}.csv", index=False)
 
 
 def var_exemplar(cats, data, rng, n=4, t=130):
@@ -518,51 +546,177 @@ def _other_images(other, cat, k, rng, t):
     raise ValueError(other)
 
 
-STRATEGY = {"things": (("basketball", "washing machine", "banana", "fork", "suitcase"), ("car", "bird", "monkey", "plant", "magnet")),
+STRATEGY_OLD = {"things": (("basketball", "washing machine", "banana", "fork", "suitcase"), ("car", "bird", "monkey", "plant", "magnet")),
             "imagenet": (("washing machine", "guitar", "banana", "teapot", "teddy bear"), ("monkey", "bird", "duck", "car", "box")),
             "vedb": (("box", "television", "fork", "pillow", "armchair"), ("duck", "train", "boat", "car", "truck")),
             "lvis": (("basketball", "guitar", "fork", "pot", "rabbit"), ("duck", "bear", "train", "car", "bus"))}
+# main-set picks (2026-11-22; results/main_set/similarity_categorywise.csv): recognizable basic-level categories among the
+# most and least similar (generic names such as decoration, container, utensil left out)
+# 2026-11-24: teapot and rabbit have < 6 crowd-confirmed BabyView crops that pass the screen; replaced by the next
+# recognizable category in the similarity ranking (THINGS: shopping cart, shirt; ImageNet: printer; LVIS: printer).
+# VEDB: drum and hammer have almost no correct VEDB detections (calibration targets, blur): radio and vegetable instead.
+STRATEGY = {"things": (("basketball", "washing machine", "tricycle", "shopping cart", "guitar"), ("monkey", "bear", "shirt", "lion", "bus")),
+            "imagenet": (("guitar", "washing machine", "bucket", "printer", "teddy bear"), ("monkey", "bear", "oven", "potato", "lion")),
+            "vedb": (("box", "pillow", "cabinet", "teddy bear", "sock"), ("radio", "truck", "bus", "tent", "vegetable")),
+            "lvis": (("basketball", "guitar", "pot"), ("bear", "bus", "truck"))}      # main-text Fig. 3: 3 rows (2026-11-24)
 
 
-def strategy_page(data, rng, other="things", cols=5, rows=2, t=84, g=3):
+MIN_EXEMPLARS = {"things": 12, "imagenet": 20, "lvis": 20, "vedb": 20}   # only categories with enough exemplars are shown
+
+
+def n_exemplars(data, other, cat):
+    if other == "things":
+        ids = pd.read_csv(Q / "mapping/map_things.csv").query("category == @cat").id
+        return sum(len(list((THINGS_IMG / c_).glob("*.jpg"))) for c_ in ids)
+    if other == "imagenet":
+        return int(pd.read_csv(Q / "mapping/map_imagenet.csv").query("category == @cat").n_exemplars.sum())
+    if other == "lvis":
+        _other_images("lvis", cat, 0, np.random.default_rng(0), 8)          # loads the crop table
+        L_ = _LVIS["c"]; L_ = L_[(L_.xmax - L_.xmin) >= 48]
+        return int(L_[L_.category_id.isin(set(pd.read_csv(Q / "mapping/map_lvis.csv").query("category == @cat").id))].path.nunique())
+    v_ = data["vedb"]; return int(((v_.category == cat) & (v_.side >= MIN_SIDE)).sum())
+
+
+BV_MIN_SCORE = .75   # similar/dissimilar montages: BabyView tiles are crowd-confirmed true positives (>= 3 of 4 raters)
+CROWD_TILES = OUT / "crowd_tiles"          # square windows of the crowd-confirmed crops, screened before use
+_CROWD = {}
+
+
+def crowd_candidates(min_score=BV_MIN_SCORE):
+    """Crops the crowd study (annotation/crowd_core182, 30 rated per category) judged correct: score = share of raters
+    who did not mark the crop invalid, >= min_score; crops flagged by its nudity screen or face check are dropped."""
+    if "c" not in _CROWD:
+        import make_montage_candidates as MC
+        sc, _ = MC.crowd_scores()
+        f = pd.read_csv(MC.CROWD / "faces.csv"); face = set(f.path[f.face].str.extract(r"([0-9a-f]{12})\.jpg", expand=False))
+        c = pd.read_csv(MC.CROWD / "candidates.csv").merge(sc[["item_id", "category", "score", "nudity_flag"]],
+                                                         on=["item_id", "category"], how="inner")
+        c = c[~c.nudity_flag & ~c.item_id.isin(face) & (c.score >= min_score)].copy()
+        c["fmt"] = c.qwen_format.replace({"photo": "picture", "drawing": "picture"})
+        _CROWD["c"] = c
+    return _CROWD["c"]
+
+
+DEPICTED_SI = ["lion", "fire truck", "cow", "pig", "monkey", "owl", "tiger", "penguin", "frog", "bear", "truck", "fish",
+               "rabbit", "hammer", "drum"]       # SI depictions page: most depicted after Fig. 2B's four, plus spares
+
+
+def export_crowd_tiles(size=420):
+    """Step 1: write the square frame window of every crowd-confirmed crop of the montage categories (same geometry as
+    the other tiles: tile(), pad .08) to CROWD_TILES/<category>/<item>.jpg. Step 2 is screen_crowd_tiles.py (NudeNet
+    and YuNet on each window, since the window shows more of the frame than the rated crop)."""
+    cats = sorted({c for a_, b_ in STRATEGY.values() for c in a_ + b_} | set(DEPICTED_SI))
+    c = crowd_candidates(); c = c[c.category.isin(cats)]
+    for r in c.itertuples():
+        d_ = CROWD_TILES / r.category; d_.mkdir(parents=True, exist_ok=True)
+        tile("bv", r, size=size + 12, pad=0.08).crop((6, 6, size + 6, size + 6)).save(d_ / f"{r.item_id}.jpg", quality=92)
+    print(f"wrote {len(c)} windows -> {CROWD_TILES}; now run screen_crowd_tiles.py")
+
+
+def crowd_true_positive_tiles(cat, k, t, depicted_only=False, with_fmt=False):
+    """k BabyView tiles of `cat`: crowd-confirmed crops (crowd_candidates) whose square window passed the screen
+    (CROWD_TILES/screen.csv: NudeNet tier "low" and no YuNet face). Best score first, one crop per child before any
+    child repeats; near-blank windows dropped."""
+    scr = pd.read_csv(CROWD_TILES / "screen.csv")
+    ok = set(scr.loc[(scr.tier == "low") & ~scr.face, "item_id"])
+    c = crowd_candidates(); c = c[(c.category == cat) & c.item_id.isin(ok)].copy()
+    if depicted_only:
+        c = c[c.fmt != "real"]
+    c["u_rank"] = c.sort_values("score", ascending=False, kind="stable").groupby("unit").cumcount()
+    c = c.sort_values(["u_rank", "score"], ascending=[True, False], kind="stable")
+    out = []
+    for r in c.itertuples():
+        im = Image.open(CROWD_TILES / cat / f"{r.item_id}.jpg").convert("RGB").resize((t, t), Image.LANCZOS)
+        if np.asarray(im.convert("L"), dtype=float).std() < 10:
+            continue
+        out.append((im, r.fmt) if with_fmt else im); MANIFEST.append((PAGE, "bv", cat, len(out) - 1, r.video_id, r.frame_number))
+        if len(out) == k:
+            break
+    assert len(out) == k, f"{cat}: only {len(out)} screened crowd-confirmed BabyView crops"
+    return out
+
+
+def depicted_si_page(n_cat=12, cols=3, rows=2, t=140, g=4, per_row=3):
+    """SI depictions page (2026-11-24): BabyView only. The n_cat categories children see most often as depictions
+    (after the four in Fig. 2B; DEPICTED_SI, in order, skipping any without enough crops), each a cols x rows block of
+    crowd-confirmed depicted crops (crowd_true_positive_tiles); tile border = Qwen's format; % depicted for children."""
+    global PAGE
+    PAGE = "depicted_si"
+    gp = pd.read_csv(Q / "results/crossdataset_renamed/depiction_gap_bv_vs_vedb.csv").set_index("category")
+    k = cols * rows; blocks = []
+    for cat in DEPICTED_SI:
+        try:
+            blocks.append((cat, crowd_true_positive_tiles(cat, k, t - 8, depicted_only=True, with_fmt=True)))
+        except AssertionError:
+            continue
+        if len(blocks) == n_cat:
+            break
+    bw = cols * t + (cols - 1) * g; bh = rows * t + (rows - 1) * g; gx, rowh = 40, bh + 52
+    nrow = -(-len(blocks) // per_row)
+    W = 20 + per_row * bw + (per_row - 1) * gx + 20; H = 20 + nrow * rowh + 60
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    for i, (cat, tl) in enumerate(blocks):
+        r_, c_ = divmod(i, per_row); x0 = 20 + c_ * (bw + gx); y0 = 20 + r_ * rowh
+        d.text((x0, y0), cat, fill=_dom_rgb(cat), font=font(28))
+        d.text((x0 + bw, y0 + 4), f"{gp.bv_depicted[cat]:.0%} depicted", fill=(110, 110, 110), font=font(22), anchor="ra")
+        for q, (im, fmt) in enumerate(tl):
+            x, y = x0 + (q % cols) * (t + g), y0 + 40 + (q // cols) * (t + g)
+            bord = Image.new("RGB", (t, t), FMT.get(fmt, FMT["real"])); bord.paste(im if not MASK_BV else Image.new("RGB", im.size, (150, 150, 150)), (4, 4))
+            img.paste(bord, (x, y))
+    x = 20; yl = H - 44
+    d.text((x, yl), "tile border = Qwen's format:", fill=(80, 80, 80), font=font(24)); x += 330
+    for f in ("toy", "picture", "screen"):
+        d.rectangle((x, yl + 4, x + 24, yl + 28), fill=FMT[f]); d.text((x + 34, yl), f, fill=(60, 60, 60), font=font(24)); x += 150
+    od = OUT / "masked" if MASK_BV else OUT; od.mkdir(exist_ok=True)
+    img.save(od / "depicted_si.jpg", quality=90)
+    print("depicted_si:", [b[0] for b in blocks])
+
+
+def strategy_page(data, rng, other="things", cols=3, rows=2, t=140, g=4):
     """CCN-deck layout (CCN slide 30): similar and dissimilar categories, BabyView vs one comparison dataset (DINOv3
     cosine of the category means, both z-scored over the shared categories); per category a cols x rows block of
-    BabyView crops next to the same of the comparison dataset."""
+    BabyView crops next to the same of the comparison dataset. BabyView tiles: crowd-confirmed true positives only
+    (crowd_true_positive_tiles)."""
     similar, dissimilar = STRATEGY[other]
-    if other == "things":
-        cos = pd.read_csv(Q / "results/open_renamed/open_categorywise_bv_things.csv").query("model == 'dinov3'")
-    else:
-        cos = pd.read_csv(Q / f"results/crossdataset_renamed_core/categorywise_bv_vs_{other}.csv")
+    cos = pd.read_csv(Q / "results/main_set/similarity_categorywise.csv").query("other == @other")   # main_set.py
+    assert all(c in set(cos.category) for c in similar + dissimilar), (other, similar, dissimilar)
     cos = cos.set_index("category").cosine
+    few = {c: n_exemplars(data, other, c) for c in similar + dissimilar}
+    few = {c: n for c, n in few.items() if n < MIN_EXEMPLARS[other]}
+    assert not few, f"{other}: too few exemplars for {few}"
     k = cols * rows
     b = data["bv"]; strip = cols * t + (cols - 1) * g; colw = 2 * strip + 16
     blockh = rows * t + (rows - 1) * g
-    W = 40 + 2 * colw + 70; rowh = blockh + 36; H = 92 + 5 * rowh + 10
+    W = 40 + 2 * colw + 70; rowh = blockh + 44; H = 100 + max(len(similar), len(dissimilar)) * rowh + 10
     img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
     for j, (head, cats, col) in enumerate((("Similar categories", similar, (76, 160, 110)),
                                            ("Dissimilar categories", dissimilar, (140, 110, 200)))):
         x0 = 20 + j * (colw + 70)
-        d.text((x0, 8), head, fill=col, font=font(34))
-        d.text((x0 + strip // 2, 70), "BabyView", fill=DSC["bv"], font=font(18), anchor="mm")
-        d.text((x0 + strip + 16 + strip // 2, 70), OTHER_NAME[other], fill=OTHER_RGB[other], font=font(18), anchor="mm")
+        d.text((x0, 8), head, fill=col, font=font(36))
+        d.text((x0 + strip // 2, 76), "BabyView", fill=DSC["bv"], font=font(24), anchor="mm")
+        d.text((x0 + strip + 16 + strip // 2, 76), OTHER_NAME[other], fill=OTHER_RGB[other], font=font(24), anchor="mm")
         for i, cat in enumerate(cats):
-            y = 92 + i * rowh
-            d.text((x0 + colw // 2, y + 2), f"{cat}, sim = {cos[cat]:.2f}", fill=_dom_rgb(cat), font=font(20), anchor="mt")
-            gg = b[(b.category == cat) & (b.side >= MIN_SIDE)]
-            for q, tl in enumerate(_tiles(pick(gg, k * 5, rng), t, n=k)):
-                img.paste(tl, (x0 + (q % cols) * (t + g), y + 28 + (q // cols) * (t + g)))
-            if other == "vedb":
-                gv = data["vedb"]; gv = gv[(gv.category == cat) & (gv.side >= MIN_SIDE)]
-                oth = _tiles(pick(gv, k * 5, rng), t, key="vedb", n=k)
+            y = 100 + i * rowh
+            d.text((x0 + colw // 2, y + 2), f"{cat}, sim = {cos[cat]:.2f}", fill=_dom_rgb(cat), font=font(26), anchor="mt")
+            for q, tl in enumerate(crowd_true_positive_tiles(cat, k, t)):
+                img.paste(tl if not MASK_BV else Image.new("RGB", tl.size, (150, 150, 150)),
+                          (x0 + (q % cols) * (t + g), y + 36 + (q // cols) * (t + g)))
+            pf = OUT / "picks" / f"strategy_{other}_picks.csv"        # comparison tiles picked by eye (2026-11-24):
+            if pf.exists():                                           # clear, typical exemplars from candidate sheets
+                vp = pd.read_csv(pf).query("category == @cat")
+                assert len(vp) >= k, f"{other}: only {len(vp)} picked tiles for {cat}"
+                oth = [Image.open(OUT / "picks" / f).convert("RGB").resize((t, t), Image.LANCZOS) for f in vp.file.head(k)]
             else:
+                assert other != "vedb", "VEDB tiles must be picked (random Qwen boxes include errors)"
                 oth = _other_images(other, cat, k, rng, t)
             for q, tl in enumerate(oth):
-                img.paste(tl, (x0 + strip + 16 + (q % cols) * (t + g), y + 28 + (q // cols) * (t + g)))
-    img.save(OUT / ("strategy_similar_dissimilar.jpg" if other == "things" else f"strategy_similar_dissimilar_{other}.jpg"), quality=90)
+                img.paste(tl, (x0 + strip + 16 + (q % cols) * (t + g), y + 36 + (q // cols) * (t + g)))
+    od = OUT / "masked" if MASK_BV else OUT; od.mkdir(exist_ok=True)
+    img.save(od / ("strategy_similar_dissimilar.jpg" if other == "things" else f"strategy_similar_dissimilar_{other}.jpg"), quality=90)
 
 
 def pipeline_page(data, rng, video_id="S00320003_2025-05-10_2_recGiSPRvzAcCp0SN", frame_number=0, cat="book", t=92, g=3, name="pipeline_crop_embed_average"):
-    """CCN-deck layout (CCN slide 26): one Qwen-annotated frame (boxes coloured by format, the category's box in yellow)
+    """CCN-deck layout (CCN slide 26): one Qwen-annotated frame (boxes colored by format, the category's box in yellow)
     -> crops of that category (this frame's first, then other children) -> DINOv3 -> one vector per crop, averaged."""
     b = data["bv"]
     fb = b[(b.video_id == video_id) & (b.frame_number == frame_number)]
@@ -638,19 +792,22 @@ def _maxmin_hash(cand, n):
     return sorted(keep)
 
 
-def most_depicted(data, rng, n_cat=8, n_bv=6, n_vedb=3, t=150, min_bv=1000, min_vedb=50, min_dep=.95):
+def most_depicted(data, rng, n_cat=8, n_bv=6, n_vedb=3, t=150, min_bv=1000, min_vedb=50, min_dep=.95, start=0,
+                  name="most_depicted", bv_only=False):
     """Manuscript Fig. 3B: categories BabyView sees almost only as depictions while adults see them real. One row per
     category: among categories >= min_dep depicted in BabyView with >= min_bv BabyView and >= min_vedb VEDB boxes
-    (people left out), the n_cat with the largest BabyView - VEDB gap in % depicted; name in its domain colour, %
+    (people left out), the n_cat with the largest BabyView - VEDB gap in % depicted; name in its domain color, %
     depicted in each dataset, then n_bv BabyView crops of depicted boxes and n_vedb VEDB crops of any format. Tile
     border = Qwen's format. Crops are random draws spread over children and videos (one box per child, then per video,
     before any repeats) and pass the same privacy filters as the
-    other pages (no frame with a person or face; manual exclusion list)."""
+    other pages (no frame with a person or face; manual exclusion list). start skips the top-ranked categories
+    (start=8: the next n_cat after Fig. 3B's), written to <name>.jpg. bv_only drops the VEDB column and the adult
+    figures; the VEDB crops are still drawn (not shown) so the BabyView crops match the two-dataset page."""
     global PAGE
-    PAGE = "most_depicted"
+    PAGE = name
     g = pd.read_csv(Q / "results/crossdataset_renamed/depiction_gap_bv_vs_vedb.csv")
-    g = g[(g.bv_n >= min_bv) & (g.vedb_n >= min_vedb) & (g.domain != "people") & (g.bv_depicted >= min_dep)]
-    g = g.sort_values("gap", ascending=False).head(n_cat)
+    g = g[(g.bv_n >= min_bv) & (g.vedb_n >= min_vedb) & (g.domain != "people") & (g.bv_depicted >= min_dep) & g.category.isin(MAIN)]
+    g = g.sort_values("gap", ascending=False).iloc[start:start + n_cat]
 
     def strip(key, cat, n, depicted_only):
         d = data[key]; d = d[(d.category == cat) & (d.side >= MIN_SIDE)]
@@ -675,28 +832,37 @@ def most_depicted(data, rng, n_cat=8, n_bv=6, n_vedb=3, t=150, min_bv=1000, min_
         return [cand[i][0] for i in keep]
 
     LEFT_W, GAP, G, ROW, HEAD = 330, 34, 4, t + 16, 92
-    W = LEFT_W + n_bv * (t + G) + GAP + n_vedb * (t + G) + 20
+    W = LEFT_W + n_bv * (t + G) + (0 if bv_only else GAP + n_vedb * (t + G)) + 20
     H = HEAD + len(g) * ROW + 70
     img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
     x_bv, x_v = LEFT_W, LEFT_W + n_bv * (t + G) + GAP
     d.text((x_bv, 20), "BabyView (child): depicted examples", fill=DSC["bv"], font=font(30))
-    d.text((x_v, 20), "VEDB (adult)", fill=DSC["vedb"], font=font(30))
+    if not bv_only:
+        d.text((x_v, 20), "VEDB (adult)", fill=DSC["vedb"], font=font(30))
     for k, r in enumerate(g.itertuples()):
         y = HEAD + k * ROW
         d.text((16, y + 18), r.category, fill=_dom_rgb(r.category), font=font(38))
         d.text((16, y + 70), f"child: {r.bv_depicted:.0%} depicted", fill=DSC["bv"], font=font(24))
-        d.text((16, y + 100), f"adult: {r.vedb_depicted:.0%} depicted", fill=DSC["vedb"], font=font(24))
+        if not bv_only:
+            d.text((16, y + 100), f"adult: {r.vedb_depicted:.0%} depicted", fill=DSC["vedb"], font=font(24))
         for j, tl in enumerate(strip("bv", r.category, n_bv, True)):
             img.paste(tl, (x_bv + j * (t + G), y))
-        for j, tl in enumerate(strip("vedb", r.category, n_vedb, False)):
+        vt = strip("vedb", r.category, n_vedb, False)
+        if bv_only:
+            MANIFEST[:] = [m for m in MANIFEST if not (m[0] == PAGE and m[1] == "vedb")]
+            continue
+        for j, tl in enumerate(vt):
             img.paste(tl, (x_v + j * (t + G), y))
-    x = 16; yl = H - 50                                              # format legend (tile border colours)
+    x = 16; yl = H - 50                                              # format legend (tile border colors)
     d.text((x, yl), "tile border = format:", fill=(80, 80, 80), font=font(26)); x += 270
-    for f in ("toy", "picture", "screen", "real"):
+    for f in ("toy", "picture", "screen") + (() if bv_only else ("real",)):
         d.rectangle((x, yl + 4, x + 26, yl + 30), fill=FMT[f]); d.text((x + 36, yl), f, fill=(60, 60, 60), font=font(26)); x += 160
-    img.save(OUT / "most_depicted.jpg", quality=92)
+    img.save(OUT / f"{name}.jpg", quality=92)
     pd.DataFrame([m for m in MANIFEST if m[0] == PAGE], columns=["page", "dataset", "category", "tile", "video_id", "frame_number"]) \
-        .to_csv(OUT / "manifest_most_depicted.csv", index=False)
+        .to_csv(OUT / f"manifest_{name}.csv", index=False)
+
+MASK_BV = bool(os.environ.get("MASK_BV"))                          # layout check: BabyView tiles grayed
+
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--only", nargs="*")
@@ -720,5 +886,33 @@ if __name__ == "__main__":
             grid5_page(p_, data, rng); print("grid", p_, flush=True)
     if not a.only or "size" in a.only:
         size_pairs(data, rng); print("size", flush=True)
+    if a.only and "export_crowd_tiles" in a.only:                     # step 1 of the similar / dissimilar BabyView tiles
+        export_crowd_tiles()
+    if a.only and "depicted_si" in a.only:                            # SI: BabyView depictions by category
+        depicted_si_page()
+    if a.only and "strategy" in a.only:                               # the four similar / dissimilar montages only
+        for o in ("things", "lvis", "imagenet", "vedb"):
+            strategy_page(data, np.random.default_rng([a.seed, zlib.crc32(o.encode())]), other=o); print("strategy", o, flush=True)   # own seed per page
+    if a.only and "manuscript_main" in a.only:                        # every main-set montage of the manuscript
+        for o in ("things", "lvis", "imagenet", "vedb"):
+            strategy_page(data, np.random.default_rng([a.seed, zlib.crc32(o.encode())]), other=o); print("strategy", o, flush=True)   # own seed per page
+        var_format(VAR_FORMAT_MAIN, data, rng); print("var_format", flush=True)
+        var_exemplar(VAR_EXEMPLAR_MAIN, data, rng); print("var_exemplar", flush=True)
+        var_viewpoint(VAR_VIEWPOINT_MAIN, data, rng); print("var_viewpoint", flush=True)
+        for p_ in GRID_PAIRS_MAIN:
+            grid5_page(p_, data, rng); print("grid", p_, flush=True)
+        most_depicted(data, rng); print("most_depicted", flush=True)
+        pd.DataFrame(MANIFEST, columns=["page", "dataset", "category", "tile", "video_id", "frame_number"]) \
+            .to_csv(OUT / "manifest_manuscript_main.csv", index=False)               # for the privacy review
     if a.only and "most_depicted" in a.only:
         most_depicted(data, rng); print("most_depicted", flush=True)
+    if a.only and "most_depicted_more" in a.only:                    # ranks 9-24, two more pages in Fig. 3B's layout
+        for k, st in enumerate((8, 16), 1):
+            most_depicted(data, rng, start=st, name=f"most_depicted_more{k}"); print("most_depicted_more", k, flush=True)
+    if a.only and "depicted_grids" in a.only:                         # ranks 9-24 of Fig. 3B's list, Fig. 3D's layout
+        for k, cats in enumerate(MORE_DEPICTED, 1):
+            depicted_grids(cats, data, rng, f"depicted_grids{k}"); print("depicted_grids", k, flush=True)
+    if a.only and "most_depicted_more_bv" in a.only:                 # same pages, BabyView only (same BabyView crops)
+        for k, st in enumerate((8, 16), 1):
+            most_depicted(data, rng, start=st, name=f"most_depicted_more{k}_bv", bv_only=True)
+            print("most_depicted_more_bv", k, flush=True)

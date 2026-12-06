@@ -60,7 +60,7 @@ MS_RES = MS / "main_results_valid129s_2025.2" / "results"
 VALID129 = [l.strip() for l in open(qd.OD_ROOT / "data" / "included_categories_valid129.txt") if l.strip()]
 DOMAINS = ["furniture_rooms", "household", "toys", "food_drink", "clothing", "body_parts", "animals", "vehicles", "outside", "people"]
 import fig_style as FS; FS.apply()                              # manuscript style: Lato, bold labels and legends
-DOM_COLOR = {d: FS.DOMAIN_COLOR[d] for d in DOMAINS}             # manuscript CDI domain colours
+DOM_COLOR = {d: FS.DOMAIN_COLOR[d] for d in DOMAINS}             # manuscript CDI domain colors
 DOM_OF = o.groupby("cat").domain.first()
 
 BLUE, ORANGE, AQUA, YELLOW, GREY = FS.DS_COLOR["bv"], FS.DS_COLOR["vedb"], FS.DS_COLOR["lvis"], FS.FMT_COLOR["screen"], FS.BASELINE

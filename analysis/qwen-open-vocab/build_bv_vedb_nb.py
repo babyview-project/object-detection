@@ -61,7 +61,7 @@ print("categories:", CORE_MODE)
 DOM = pd.read_csv(V.out_dir(HERE / "out" / "private" / "open") / "categories.csv", index_col=0).domain.to_dict()
 BINS = ["<12 mo", "12-18 mo", "18-24 mo", "24+ mo"]
 GROUPS = BINS + ["all ages"]
-import fig_style as FS                      # manuscript style: Lato, bold labels / legends, dataset colours
+import fig_style as FS                      # manuscript style: Lato, bold labels / legends, dataset colors
 FS.apply()
 C_BV, C_VEDB, C_BASE = FS.DS_COLOR["bv"], FS.DS_COLOR["vedb"], FS.BASELINE
 fr = pd.read_csv(D / "frames.csv.gz", dtype={"unit": str})
@@ -70,6 +70,7 @@ geo = pd.read_csv(D / "geometry.csv.gz")
 S = {m: dict(np.load(D / f"sample_{m}.npz", allow_pickle=True)) for m in ("clip", "dinov3")}
 fr = fr[(fr.dataset == "vedb") | fr.age_bin.isin(BINS)]
 pres = pres[(pres.dataset == "vedb") | pres.age_bin.isin(BINS)]
+pres = pres[pres.category.map(in_core)]   # QOV_CATS=core: category presence on the main set only
 rng0 = np.random.default_rng(0)
 def units(ds, group):
     f = fr[fr.dataset == ds]
@@ -87,7 +88,7 @@ Per frame: objects, distinct categories, people, hands, faces (face / eye / mout
 or screens, median object size (box area / frame area; larger = closer or bigger) and mean vertical position (0 top,
 1 bottom). Averaged per child or session first, then across units; 95% CIs from resampling units."""),
 code("""M1 = {"n_obj": "objects / frame", "n_distinct": "distinct categories / frame", "n_person": "people / frame",
-      "n_hand": "hands / frame", "n_face": "face parts / frame", "dep_share": "share of objects depicted",
+      "dep_share": "share of objects depicted",
       "n_screen": "screen objects / frame", "median_area": "median object size (frame share)", "mean_cy": "mean object height (0 top, 1 bottom)"}
 fr["dep_share"] = fr.n_depicted / fr.n_obj.clip(lower=1)
 def unit_means(f):
@@ -138,7 +139,7 @@ import statsmodels.formula.api as smf
 from statsmodels.tools.sm_exceptions import ConvergenceWarning
 fb = fr[fr.dataset == "bv"].copy()
 fb["month"] = np.floor(fb.age_months)
-MW = ["n_obj", "n_distinct", "n_person", "n_hand", "n_face", "n_screen", "dep_share", "median_area", "mean_cy"]
+MW = ["n_obj", "n_distinct", "n_person", "n_screen", "dep_share", "median_area", "mean_cy"]
 cmo = fb.groupby(["unit", "month"]).agg(frames=("n_obj", "size"), **{m: (m, "mean") for m in MW}).reset_index()
 cmo = cmo[cmo.frames >= 200].copy()
 mu = cmo.groupby("unit").month.transform("mean")

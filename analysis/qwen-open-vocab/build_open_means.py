@@ -159,7 +159,8 @@ def main():
     fr = sub.groupby(["subject", "cat"]).frame.nunique().rename("frames_all").to_frame()
     fr["frames_real"] = sub[sub.format == "real"].groupby(["subject", "cat"]).frame.nunique()
     fr.fillna(0).astype(int).to_csv(OUT / "frames_by_child.csv")
-    ix.groupby("subject").frame.nunique().rename("frames").to_csv(OUT / "frames_total.csv")
+    ix.groupby("subject").frame.nunique().rename("frames").to_csv(OUT / "frames_total.csv")   # frames with a box;
+    # build_frames_total.py replaces it with ALL sampled frames (the prevalence denominator) -- rerun it after this script
     del ix, sub
 
     subjects = sorted(fr.index.get_level_values(0).unique())

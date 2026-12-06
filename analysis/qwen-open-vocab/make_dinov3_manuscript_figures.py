@@ -42,6 +42,7 @@ def save(fig, name):
 
 # ---- Fig. 4A: dataset x dataset RDM agreement ------------------------------------------------------------------------
 pr = pd.read_csv(XD / "pairwise_rdm_correlations.csv"); pr = pr[pr.model == M]
+FS.dump("fig5b_rdm_agreement", pr)
 DS = ["bv", "bv_real", "vedb", "vedb_real", "things", "lvis", "imagenet"]
 mat = pd.DataFrame(np.eye(len(DS)), index=DS, columns=DS)
 for r in pr.itertuples():

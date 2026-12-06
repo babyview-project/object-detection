@@ -1,0 +1,11 @@
+category,trimmed_q_count_frames,precision,cdi_semantic
+lamp,51856,0.7833,household
+cup,38879,0.8,household
+chair,35249,0.9133,furniture_rooms
+toy,34253,0.9833,toys
+table,33140,0.8833,furniture_rooms
+bottle,29071,0.8133,household
+bowl,27258,0.8333,household
+pillow,24673,0.82,household
+couch,24582,0.9267,furniture_rooms
+hand,20844,0.9433,body_parts

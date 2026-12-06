@@ -145,7 +145,7 @@ axs[0].set_title(f"{len(CATS)} open categories, all children pooled", loc="left"
 top = prev["all"].sort_values(ascending=False).head(40)
 axs[1].bar(range(40), top.values, color=[COLORS.get(DOM.get(c), COLORS["other"]) for c in top.index])
 axs[1].set_xticks(range(40), top.index, rotation=70, ha="right", fontsize=8); axs[1].set_ylabel("frame prevalence")
-axs[1].set_title("Top 40 open categories (coloured by domain)", loc="left", fontsize=11)
+axs[1].set_title("Top 40 open categories (colored by domain)", loc="left", fontsize=11)
 fig.tight_layout(); fig.savefig(FIG / "open_long_tail.png", dpi=200, bbox_inches="tight"); plt.show()
 pc = []
 for s in SUBJ:

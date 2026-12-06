@@ -51,7 +51,9 @@ rows = []
 for m in ("dinov3", "clip"):
     z = np.load(XD / f"tables_{m}.npz", allow_pickle=True)
     T = {k: pd.DataFrame(z[f"{k}__means"], index=list(z[f"{k}__categories"])) for k in EGO + CUR}
-    CORE = sorted(set.intersection(*[set(T[k].index) for k in EGO + CUR]))
+    MAIN = {l.strip() for l in open(HERE.parents[1] / "data" / "included_categories_qwen_core.txt") if l.strip()}   # main set (152)
+    CORE = sorted(set.intersection(MAIN, *[set(T[k].index) for k in EGO + CUR]))
+    assert len(CORE) == len(MAIN), sorted(MAIN - set(CORE))
     Ds = {k: rdm(T[k], CORE) for k in T}
     pt = {k: cluster(D, CORE) for k, D in Ds.items()}
     B = draws(CORE)
@@ -96,7 +98,9 @@ rows = []
 for m in ("dinov3", "clip"):
     z = np.load(XD / f"tables_{m}.npz", allow_pickle=True)
     T = {k: pd.DataFrame(z[f"{k}__means"], index=list(z[f"{k}__categories"])) for k in EGO + CUR}
-    CORE = sorted(set.intersection(*[set(T[k].index) for k in EGO + CUR]))
+    MAIN = {l.strip() for l in open(HERE.parents[1] / "data" / "included_categories_qwen_core.txt") if l.strip()}   # main set (152)
+    CORE = sorted(set.intersection(MAIN, *[set(T[k].index) for k in EGO + CUR]))
+    assert len(CORE) == len(MAIN), sorted(MAIN - set(CORE))
     sem0 = np.array([DOM.get(c, "other") for c in CORE]); vc = pd.Series(sem0).value_counts()
     DOMS = [d for d in ORDER if vc.get(d, 0) >= 3]
     B = draws(CORE, 10000, seed=3)

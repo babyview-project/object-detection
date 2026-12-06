@@ -1,0 +1,9 @@
+# Subset of things_bv_overlap_categories_exclude_zero_precisions.txt excluded from
+# bucket-assignment filtering / annotation sampling.
+#
+# Writing implements + horse (explicit).
+crayon
+knife
+pencil
+pen
+horse

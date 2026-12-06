@@ -19,6 +19,10 @@ Frame sets (--frames):
   depiction   80 frames with human format tags (gemini_pilot/out/private/depiction_frames.csv)
   gold_v2     1,000 gold set v2 frames (gold_set/out/private/gold_v2_frames.csv)
   fullrun500  the 500-frame batch pilot of the full Gemini run
+  vedb        VEDB 1612: every 5th 1 fps frame of 717 sessions (build_vedb_manifest.py -> out/private/vedb_manifest.csv)
+  vedb_pilot500  500 VEDB frames, one from each of 500 random sessions (frame-size pilot)
+  fullrun     the full run: every 5th 1 fps frame of 2025.2 BV-main (gemini_full_run manifest, S00270001
+              excluded), minus frames already done in subject runs (subj_*_t1_pp0)
 
 Sampling (--sampling): greedy = temperature 0 (as Gemini); qwen = Qwen's recommended
 non-thinking settings (temperature 0.7, top_p 0.8, top_k 20, presence_penalty 1.5).
@@ -50,7 +54,9 @@ import run_gold_pilot as gp  # noqa: E402  (prompts, vocabulary, frame lists)
 MODEL_DIR = os.environ.get("QWEN_MODEL", "Qwen/Qwen3.8-27B-FP8")
 MODEL_TAG = "qwen3.8-27b-fp8"
 OUT = PILOT / "out" / "private"
-MAX_PX = 910
+MAX_PX = 910            # long side (--max-px; 0 = no resize)
+MAX_PIXELS = 0          # --pixels N: resize to about N pixels instead (BabyView 512 x 910 = 465,920)
+BV_PIXELS = 512 * 910
 GEMINI_BOX_LINES = [
     '- "box_2d": [ymin, xmin, ymax, xmax] normalized to 0-1000.',
     '"box_2d", [ymin, xmin, ymax, xmax] normalized to 0-1000.',
@@ -82,6 +88,21 @@ def frame_set(name: str) -> pd.DataFrame:
         m["frame_id"] = m.frame.astype(str).str.zfill(5)
         m["category"] = ""
         return m[["unit_id", "video", "frame_id", "frame_path", "category"]].reset_index(drop=True)
+    if name == "fullrun":                            # every 5th 1 fps frame of 2025.2 BV-main (full-run manifest),
+        m = pd.read_csv(HERE.parent / "gemini_full_run" / "out" / "private" / "manifest.csv")   # minus finished subject runs
+        done = set()
+        for p in OUT.glob(f"{MODEL_TAG}__detect_open_format__p1_subj_*_t1_pp0.jsonl"):
+            done |= {json.loads(l)["unit_id"] for l in open(p) if json.loads(l)["error"] is None}
+        m = m[~m.unit_id.isin(done)].rename(columns={"video_id": "video"})
+        m["frame_id"] = m.frame.astype(str).str.zfill(5)
+        m["category"] = ""
+        return m[["unit_id", "video", "frame_id", "frame_path", "category"]].sort_values("unit_id").reset_index(drop=True)
+    if name in ("vedb", "vedb_pilot500"):           # VEDB 1612: every 5th 1 fps frame (build_vedb_manifest.py)
+        m = pd.read_csv(HERE / "out" / "private" / ("vedb_manifest.csv" if name == "vedb" else "vedb_pilot500.csv"))
+        m = m.rename(columns={"video_id": "video"})
+        m["frame_id"] = m.frame.astype(str).str.zfill(8)
+        m["category"] = ""
+        return m[["unit_id", "video", "frame_id", "frame_path", "category"]].sort_values("unit_id").reset_index(drop=True)
     if name.startswith("subject:"):                  # every 5th 1 fps frame of one child (full-run manifest)
         subj = name.split(":", 1)[1]
         m = pd.read_csv(HERE.parent / "gemini_full_run" / "out" / "private" / "manifest.csv")
@@ -92,9 +113,18 @@ def frame_set(name: str) -> pd.DataFrame:
     raise SystemExit(f"unknown frame set {name}")
 
 
-def prompt_for(task: str, labels: list[str], box_prompt: str, max_obj: int) -> str:
+# --prompt-variant specific: one extra sentence against generic labels (setup B only)
+SPECIFIC = (' Be specific: name the kind of thing, not a general word (e.g. "dog", not "animal"; for a toy, what it '
+            'represents, such as "car" or "giraffe", or the kind of toy, such as "block", "puzzle", "rattle" or "doll"). '
+            'Use a general word like "toy" or "animal" only if you cannot tell what it is.')
+
+
+def prompt_for(task: str, labels: list[str], box_prompt: str, max_obj: int, variant: str = "") -> str:
     gp.MAX_OBJ = max_obj
     p = gp.prompt_for(task, None, labels)
+    if variant == "specific":
+        assert task == "detect_open_format"
+        p = p.rstrip() + SPECIFIC
     if box_prompt == "native":
         n = 0
         for g, q in zip(GEMINI_BOX_LINES, NATIVE_BOX_LINES):
@@ -133,11 +163,15 @@ def to_gemini(text: str, box_prompt: str) -> str:
 def data_url(path: str) -> str:
     raw = open(path, "rb").read()
     im = Image.open(io.BytesIO(raw))
-    if max(im.size) > MAX_PX:
+    s = 1.0
+    if MAX_PIXELS:
+        s = min(1.0, (MAX_PIXELS / (im.width * im.height)) ** 0.5)
+    elif MAX_PX and max(im.size) > MAX_PX:
         s = MAX_PX / max(im.size)
+    if s < 1.0:
         im = im.convert("RGB").resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
         buf = io.BytesIO()
-        im.save(buf, format="JPEG", quality=85)
+        im.save(buf, format="JPEG", quality=95)   # resized frames only; BabyView frames go in as their original files
         raw = buf.getvalue()
     return "data:image/jpeg;base64," + base64.b64encode(raw).decode()
 
@@ -178,7 +212,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--task", choices=["detect", "detect_open_format"], required=True)
     ap.add_argument("--frames", required=True,
-                    help="gold | montage72 | depiction | gold_v2 | fullrun500 | subject:<id> (e.g. subject:S00320001)")
+                    help="gold | montage72 | depiction | gold_v2 | fullrun500 | fullrun | vedb | vedb_pilot500 | subject:<id>")
     ap.add_argument("--sampling", choices=list(SAMPLING), default="greedy")
     ap.add_argument("--box-prompt", choices=["native", "gemini"], default="native")
     ap.add_argument("--temperature", type=float, help="override --sampling: temperature")
@@ -195,28 +229,39 @@ def main():
     ap.add_argument("--gpu-mem", type=float, default=0.90)
     ap.add_argument("--max-num-seqs", type=int, default=32)
     ap.add_argument("--enforce-eager", action="store_true")
+    ap.add_argument("--max-px", type=int, default=910, help="resize so the long side is at most this (0 = native size)")
+    ap.add_argument("--pixels", default="", help="resize to about this many pixels instead of --max-px; 'bv' = a BabyView "
+                                                 "frame (512 x 910)")
+    ap.add_argument("--prompt-variant", choices=["", "specific"], default="",
+                    help="specific: setup B plus one sentence asking for specific names instead of toy / animal (file tag _pv-specific)")
     ap.add_argument("--dry-run", action="store_true", help="no model: print the prompt, schema and one request")
     ap.add_argument("--shard", default="", help="K/N: run every N-th remaining frame from K, into <out>.shardK-of-N "
                                                  "(merge with --merge-shards N afterwards)")
     ap.add_argument("--merge-shards", type=int, default=0, help="append <out>.shard*-of-N files to <out> and exit")
     args = ap.parse_args()
+    global MAX_PX, MAX_PIXELS
+    MAX_PX = args.max_px
+    MAX_PIXELS = BV_PIXELS if args.pixels == "bv" else int(args.pixels or 0)
     max_obj = args.max_obj or (30 if args.task == "detect_open_format" else 25)
     labels, _ = gp.load_vocab()
-    prompt = prompt_for(args.task, labels, args.box_prompt, max_obj)
+    prompt = prompt_for(args.task, labels, args.box_prompt, max_obj, args.prompt_variant)
     sch = schema(args.task, args.box_prompt, max_obj)
     frames = frame_set(args.frames)
     if args.limit:
         frames = frames.head(args.limit)
     # file names follow the Gemini runs on the same frames, so the pilot scorers pick them up
     base = {"gold": "", "montage72": "_montage72", "depiction": "_depiction_frames",
-            "gold_v2": "_gold_v2_frames_cap30", "fullrun500": "_fullrun500"}.get(args.frames)
+            "gold_v2": "_gold_v2_frames_cap30", "fullrun500": "_fullrun500", "fullrun": "_fullrun2025.2",
+            "vedb": "_vedb1612", "vedb_pilot500": "_vedb_pilot500"}.get(args.frames)
     if base is None:
         base = "_subj_" + args.frames.split(":", 1)[1]
     custom = args.temperature is not None or args.presence_penalty is not None
     samp_tag = (f"_t{args.temperature if args.temperature is not None else 0:g}"
                 f"_pp{args.presence_penalty or 0:g}") if custom else ("" if args.sampling == "greedy" else f"_{args.sampling}")
     tag = base + samp_tag \
-        + ("" if args.box_prompt == "native" else "_geminibox") + (f"_lim{args.limit}" if args.limit else "")
+        + ("" if args.box_prompt == "native" else "_geminibox") + (f"_pv-{args.prompt_variant}" if args.prompt_variant else "") \
+        + (f"_pix{args.pixels}" if args.pixels else "" if args.max_px == 910 else f"_px{args.max_px}") \
+        + (f"_lim{args.limit}" if args.limit else "")
     out = OUT / f"{MODEL_TAG}__{args.task}__p1{tag}.jsonl"
     if args.merge_shards:
         parts = sorted(out.parent.glob(f"{out.name}.shard*-of-{args.merge_shards}"))
@@ -231,11 +276,11 @@ def main():
     for p in [out, *out.parent.glob(f"{out.name}.shard*")]:   # main file and any shard files count as done
         if p.exists() and not p.name.endswith(".merged"):
             done |= {json.loads(l)["unit_id"] for l in open(p) if json.loads(l)["error"] is None}
-    todo = frames[~frames.unit_id.isin(done)].reset_index(drop=True)
-    if args.shard:
+    if args.shard:                       # fixed split of the full frame list: shards may start at different times
         k, n = map(int, args.shard.split("/"))
-        todo = todo[todo.index % n == k].reset_index(drop=True)
+        frames = frames[frames.index % n == k].reset_index(drop=True)
         out = out.with_name(f"{out.name}.shard{k}-of-{n}")
+    todo = frames[~frames.unit_id.isin(done)].reset_index(drop=True)
     print(f"{out.name}: {len(frames)} frames | {len(done)} done | {len(todo)} to do", flush=True)
 
     if args.dry_run:
@@ -255,7 +300,7 @@ def main():
             "sampling": args.sampling if not (args.temperature is not None or args.presence_penalty is not None)
             else f"t{args.temperature or 0:g}_pp{args.presence_penalty or 0:g}", "mtp": args.mtp,
             "box_prompt": args.box_prompt, "thinking": "off", "max_obj": max_obj,
-            "max_px": MAX_PX}
+            "max_px": MAX_PX, "max_pixels": MAX_PIXELS}
     t_all = time.time()
     for i in range(0, len(todo), args.batch):
         chunk = todo.iloc[i:i + args.batch]

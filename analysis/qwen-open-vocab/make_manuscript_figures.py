@@ -49,13 +49,93 @@ NAMES = {"a01_scorecard": "fig1b_validation", "a03_format_confusion": "fig1c_for
 _orig_save = ts.save
 
 
+# SI Fig. A13 stacks three separately saved parts (figS_domain_clustering_values from fig4_structure.py, fig6b, fig6c),
+# each scaled to the same width in LaTeX. Their plot frames share these left/right edges as fractions of the figure width
+# (0.95 in and 6.95 in of a 7.0 in figure); the parts are saved uncropped so the fractions survive.
+A13_EDGES = (0.95 / 7.0, 6.95 / 7.0)
+
+
+def _a13_layout(fig, ax, bottom_in, top_in, height_in=None, title_in=0.06):
+    """Place `ax` with the A13 edges (bottom/top margins in inches) and move its left title to the figure's left margin
+    (it would overrun the right edge if it started at the plot frame)."""
+    if height_in:
+        fig.set_size_inches(fig.get_figwidth(), height_in)
+    W, H = fig.get_size_inches(); l, r = A13_EDGES
+    ax.set_position([l, bottom_in / H, r - l, (H - top_in - bottom_in) / H])
+    t = ax._left_title
+    if t.get_text():
+        fig.text(0.1 / W, 1 - title_in / H, t.get_text(), ha="left", va="top", fontsize=t.get_fontsize(),
+                 fontweight=t.get_fontweight(), color=t.get_color())
+        t.set_text("")
+
+
+def _print_style(fig, ax, h_in, bottom_in, top_in):
+    """Redraw a talk-styled figure at print size like A13a (fig4_structure.si_domain_bars): 7.0 in wide, A13 edges,
+    tick labels 6.5 pt, axis labels 7 pt, annotations (stars) 6.5 pt, thin lines; the title is dropped (the caption
+    carries it) so nothing sits outside the plot edges."""
+    import matplotlib.lines as mlines
+    import matplotlib.collections as mcoll
+    import matplotlib.patches as mpatches
+    fig.set_size_inches(7.0, h_in)
+    ax.set_title(""); ax._left_title.set_text("")
+    for lab in ax.get_xticklabels():
+        lab.set_fontsize(7); lab.set_fontweight("bold")
+    for lab in ax.get_yticklabels():
+        lab.set_fontsize(6.5); lab.set_fontweight("normal")
+    ax.yaxis.label.set_fontsize(7); ax.yaxis.label.set_fontweight("normal"); ax.yaxis.labelpad = 2
+    for tx in ax.texts:
+        tx.set_fontsize(6.5)
+    ax.tick_params(length=2, width=0.6, pad=1)
+    for s in ax.spines.values():
+        s.set_linewidth(0.6)
+    for a in ax.get_children():
+        if isinstance(a, mlines.Line2D):
+            a.set_linewidth(min(a.get_linewidth(), 0.8)); m = a.get_marker()
+            if m == "_":                                   # error-bar caps
+                a.set_markersize(3); a.set_markeredgewidth(0.7)
+            elif m not in (None, "None", "", " "):
+                a.set_markersize(4); a.set_markeredgewidth(0.4)
+        elif isinstance(a, mcoll.LineCollection):
+            a.set_linewidth(0.7)
+        elif isinstance(a, mpatches.Rectangle) and a.get_hatch():
+            a.set_linewidth(0.8)
+    W, H = fig.get_size_inches(); l, r = A13_EDGES
+    ax.set_position([l, bottom_in / H, r - l, (H - top_in - bottom_in) / H])
+
+
+def _layout_fig6b(fig):
+    """SI A13b: print size, legend in one row above the plot, A13 edges."""
+    ax = fig.axes[0]; old = ax.get_legend(); h, lab = ax.get_legend_handles_labels(); old.remove()
+    _print_style(fig, ax, h_in=2.55, bottom_in=0.62, top_in=0.30)
+    W, H = fig.get_size_inches()
+    fig.legend(h, lab, loc="upper left", bbox_to_anchor=(A13_EDGES[0], 1 - 0.04 / H), ncol=4, frameon=False,
+               fontsize=6.8, borderaxespad=0, columnspacing=1.2, handletextpad=0.3)
+
+
+def _layout_fig6c(fig):
+    """SI A10B (real objects only per domain): print size, legend in one row above the plot, A13 edges."""
+    ax = fig.axes[0]; old = ax.get_legend(); h, lab = ax.get_legend_handles_labels(); old.remove()
+    _print_style(fig, ax, h_in=2.30, bottom_in=0.62, top_in=0.30)
+    W, H = fig.get_size_inches()
+    fig.legend(h, lab, loc="upper left", bbox_to_anchor=(A13_EDGES[0], 1 - 0.04 / H), ncol=6, frameon=False,
+               fontsize=6.8, borderaxespad=0, columnspacing=1.0, handletextpad=0.3, handlelength=1.4)
+
+
+# figures placed by hand after bolden() (whose tight_layout would undo it) and saved without the tight crop
+FIXED_LAYOUT = {"fig6b_cluster_by_domain": _layout_fig6b, "fig6c_real_only_by_domain": _layout_fig6c}
+
+
 def save(fig, name, private=False, scale=ts.TEXT_SCALE):
-    """Talk styling (Lato, bold), written to figures/manuscript/ under the manuscript name."""
+    """Talk styling (Lato, bold), written to figures/manuscript/ under the manuscript name. Figures in FIXED_LAYOUT are
+    laid out by their function and saved uncropped (no bbox_inches='tight')."""
     name = NAMES.get(name, name)
     ts.bolden(fig, scale)
+    fixed = FIXED_LAYOUT.get(name)
+    if fixed:
+        fixed(fig)
     FS.text_overlaps(fig, name)
     for ext in ("png", "pdf"):
-        fig.savefig(OUT / f"{name}.{ext}", bbox_inches="tight", pad_inches=0.08, dpi=200)
+        fig.savefig(OUT / f"{name}.{ext}", dpi=200, **({} if fixed else dict(bbox_inches="tight", pad_inches=0.08)))
     plt.close(fig)
     if DRAFT.exists():
         for ext in ("png", "pdf"):                         # PDF keeps text editable (pdf.fonttype 42)
@@ -79,11 +159,13 @@ def long_tail(key="bv", n_top=60, per_domain=10):
     first and last domain panels, row 2 (5 domains) and row 3 (4 domains) both fill the width. Domain legend (3 x 3) in
     the top panel's empty upper right."""
     root = PRIV / (f"open_renamed{_T}" if key == "bv" else f"open_vedb_renamed{_T}")
-    tier1 = [l.strip() for l in open(ts.ANALYSIS.parent / "data" / "included_categories_qwen_open_tier1.txt") if l.strip()]
-    prev = Q.prevalence(root).reindex(tier1).dropna()
+    prev = Q.prevalence(root)                                   # main set (152)
     dom = pd.Series({c: DOM.get(c, "other") for c in prev.index})
     prev = prev[(prev > 0) & dom.isin(Q.CCN_DOMS)].sort_values(ascending=False); dom = dom[prev.index]
     n_frames = pd.read_csv(root / "frames_total.csv").frames.sum()
+    FS.dump("fig2a_long_tail" if key == "bv" else "figS_long_tail_vedb",
+            pd.DataFrame({"category": prev.index, "domain": dom.values, "prevalence": prev.values, "rank": np.arange(1, len(prev) + 1),
+                          "frames_total": n_frames, "in_top_panel": np.arange(len(prev)) < n_top}))
     fig = plt.figure(figsize=(ts.SLIDE_W, ts.SLIDE_H * 1.08))
     gs = fig.add_gridspec(3, 20, height_ratios=[1.15, 1, 1], hspace=0.95, wspace=0.0,
                           left=0.085, right=0.985, top=0.94, bottom=0.095)
@@ -132,6 +214,8 @@ def fig2e_frequency_ratio(n_side=15):
                                     ("category_frequency_ratio_home_se.csv", "home-scene frames"))):
         t = pd.read_csv(R / f, index_col=0).sort_values("log2_ratio")
         s = pd.concat([t.head(n_side), t.tail(n_side)]); y = np.arange(len(s))
+        FS.dump(f"fig2e_frequency_ratio_{'all' if f == 'category_frequency_ratio_se.csv' else 'home'}",
+                s.assign(n_categories_ranked=len(t)), index=True)
         col = [C["bv"] if v > 0 else C["vedb"] for v in s.log2_ratio]
         ax.errorbar(s.log2_ratio, y, xerr=s.se, fmt="none", ecolor=ts.MUTED, capsize=2, lw=1)
         ax.scatter(s.log2_ratio, y, c=col, s=26, zorder=3)
@@ -151,6 +235,7 @@ def fig3a_formats_by_domain():
     allu = US.per_unit(); allu = allu[allu.dataset == "bv"]
     doms = [d for d in FS.DOMAIN_ORDER if d in set(u.domain) and (u.domain == d).sum() >= 10]
     F = ["toy", "picture", "screen"]
+    FS.dump("fig3a_formats_by_domain", u[u.domain.isin(doms)], private=True)
     fig, axs = plt.subplots(1, 3, figsize=(ts.SLIDE_W, ts.SLIDE_H), sharey=True)
     y = np.arange(len(doms))[::-1]
     for ax, f in zip(axs, F):
@@ -177,7 +262,9 @@ def fig5a_rdms():
     order = Q._rdm_order(T); n = len(order); iu = np.triu_indices(n, 1)
     keys = ["bv", "vedb", "lvis", "things", "imagenet"]
     R = {k: Q.rdm(T[k], order) for k in keys}
-    doms = [DOM[c] for c in order]
+    doms = [Q.DDOM[c] for c in order]
+    FS.dump("fig5a_rdms", pd.DataFrame([dict(dataset=k, category_a=order[i], category_b=order[j], domain_a=doms[i], domain_b=doms[j],
+                                             cosine_distance=R[k][i, j]) for k in keys for i, j in zip(*iu)]))
     starts = [0] + [i for i in range(1, n) if doms[i] != doms[i - 1]]; ends = starts[1:] + [n]
     fig = plt.figure(figsize=(15, 3.9))
     w = 0.158; x0 = 0.115
@@ -218,6 +305,7 @@ def fig6c_real_only():
     ks = ["things", "imagenet", "lvis", "vedb_real", "bv_real", "bv"]; w = 0.135
     off = {k: (j - 2.5) * w for j, k in enumerate(ks)}
     lab = dict(L, vedb_real="VEDB, real objects", bv_real="BabyView, real objects")
+    FS.dump("fig6c_real_only_by_domain", dr[dr.domain.isin(doms) & dr.dataset.isin(ks)])
     fig, ax = plt.subplots(figsize=(ts.SLIDE_W, ts.SLIDE_H))
     for k in ks:
         s = dr[dr.dataset == k].set_index("domain").reindex(doms); x = np.arange(len(doms)) + off[k]
@@ -235,9 +323,47 @@ def fig6c_real_only():
     for tk, d in zip(ax.get_xticklabels(), doms):
         tk.set_color(DC[d]); tk.set_fontweight("bold")
     ax.set_ylabel("domain clustering (Δ / SD)"); ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0), fontsize=10); ax.set_ylim(0, 5.2)
-    ax.set_title(f"Real objects only (164 categories; ± 1 SE). Stars: BabyView real vs each dataset (on hatched bars: all formats\n"
+    ax.set_title(f"Real objects only ({sum(1 for l in open(ts.ANALYSIS.parent / 'data' / 'included_categories_qwen_core_real.txt') if l.strip())} categories; ± 1 SE). Stars: BabyView real vs each dataset (on hatched bars: all formats\n"
                  "vs real), BH across domains × comparisons (* q < .05, ** < .01, *** < .001)", loc="left", fontsize=10.5)
     fig.tight_layout(); save(fig, "fig6c_real_only_by_domain")
+
+
+# ---- Fig. 5B (2026-11-22): domain clustering, BabyView compared with each dataset ---------------------------------------
+def fig6a_bv_vs_each():
+    """Domain clustering (Δ/SD) per dataset on the main set, ±1 SE (within-domain category bootstrap, 10,000 draws shared by
+    all datasets). BabyView is compared with each dataset on its own (VEDB, THINGS, LVIS, ImageNet): the number above
+    each dataset is BabyView minus that dataset, with the BH-corrected bootstrap test across the four comparisons
+    (crossdataset_analysis: cluster_strength_differences_core.csv). No pooling of datasets."""
+    X = RES_ / f"crossdataset_renamed{_T}_core"
+    cs = pd.read_csv(X / "cluster_strength_core.csv"); cs = cs[cs.model == "dinov3"].set_index("dataset")
+    df = pd.read_csv(X / "cluster_strength_differences_core.csv")
+    df = df[(df.model == "dinov3") & (df.measure == "delta_sd")].set_index("pair")
+    order = [("bv", "BabyView\n(child)"), ("vedb", "VEDB\n(adult)"), ("things", "THINGS"), ("lvis", "LVIS"), ("imagenet", "ImageNet")]
+    FS.dump("fig5b_cluster_bv_vs_each", cs.loc[[k for k, _ in order], ["n", "delta_sd", "delta_sd_se"]].reset_index()
+            .merge(df.reset_index().assign(dataset=lambda d: d.pair.str.replace("bv - ", "", regex=False))
+                   [["dataset", "diff", "ci_low", "ci_high", "p_boot", "q_bh"]], on="dataset", how="left"))
+    x = np.array([0, 1.25, 2.25, 3.25, 4.25])
+    fig, ax = plt.subplots(figsize=(ts.SLIDE_W * 0.7, ts.SLIDE_H))
+    v = np.array([cs.loc[k, "delta_sd"] for k, _ in order]); se = np.array([cs.loc[k, "delta_sd_se"] for k, _ in order])
+    ax.axhline(v[0], color=C["bv"], lw=1, ls="--", alpha=.6, zorder=1)
+    for xi, (k, _), vi, si in zip(x, order, v, se):
+        ax.errorbar(xi, vi, yerr=si, fmt="o", ms=12 if k == "bv" else 10, color=ts.DS_COLOR[k], mec="white", mew=1.2,
+                    capsize=5, lw=2, zorder=3)
+        ax.text(xi + .14, vi, f"{vi:.2f}", va="center", ha="left", fontsize=11, color=ts.INK, zorder=4,
+                bbox=dict(facecolor="white", edgecolor="none", pad=1))
+    top = (v + se).max(); lo = (v - se).min(); rng = top - lo
+    for xi, (k, _) in zip(x[1:], order[1:]):
+        r = df.loc[f"bv - {k}"]; st = FS.stars(r.q_bh, "n.s.")
+        ax.text(xi, top + rng * .16, f"{r['diff']:+.2f}\n{st}", ha="center", va="bottom", fontsize=11,
+                fontweight="bold" if st != "n.s." else "normal", color=ts.INK if st != "n.s." else ts.MUTED)
+    ax.text(x[0], top + rng * .16, "BabyView\nminus:", ha="center", va="bottom", fontsize=10, color=ts.MUTED)
+    ax.set_xticks(x, [l for _, l in order]); ax.set_xlim(-.6, 4.8)
+    ax.set_ylim(max(0, lo - rng * .3), top + rng * .62)
+    ax.set_ylabel("domain clustering (Δ / SD)")
+    ax.set_title(f"{int(cs.loc['bv', 'n'])} categories; ± 1 SE (categories resampled within domains)", loc="left", fontsize=10,
+                 color=ts.MUTED)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout(); save(fig, "fig5b_cluster_bv_vs_each")
 
 
 # ---- Fig. 7B-C: all 35 children -------------------------------------------------------------------------------------
@@ -332,7 +458,7 @@ def fig7_children(min_n=20, n_boot=10000, min_shared=20):
 
 def fig7a_all_children(min_n=20, ncol=7):
     """Every child's RDM on the core categories with >= min_n of the child's boxes, BabyView's pooled order, percentile
-    colour within each RDM; ordered by number of annotated frames."""
+    color within each RDM; ordered by number of annotated frames."""
     T = Q.tables(); order = Q._rdm_order(T)
     z = np.load(PRIV / f"open_renamed{_T}/sums_dinov3.npz", allow_pickle=True)
     subj, cats = list(z["subjects"]), list(z["categories"]); S, N = z["sum_all"], z["n_all"]
@@ -346,7 +472,7 @@ def fig7a_all_children(min_n=20, ncol=7):
         i = subj.index(sb)
         cs = [c for c in order if c in cats and N[i, cats.index(c)] >= min_n]
         M = pd.DataFrame(S[i, [cats.index(c) for c in cs]] / N[i, [cats.index(c) for c in cs], None], index=cs)
-        doms = [DOM[c] for c in cs]; starts = [0] + [q for q in range(1, len(cs)) if doms[q] != doms[q - 1]]
+        doms = [Q.DDOM[c] for c in cs]; starts = [0] + [q for q in range(1, len(cs)) if doms[q] != doms[q - 1]]
         ax.axis("on"); ax.imshow(Q._pct(Q.rdm(M, cs)), cmap="viridis", vmin=0, vmax=1, interpolation="nearest")
         Q._blocks(ax, starts, lw=0.35)
         f = ft[sb]
@@ -407,24 +533,38 @@ MONT = TALK / "figures" / "private" / "montages"
 # talk montage -> manuscript panel. These show family homes (BabyView frames), so they are copied ONLY into the
 # git-ignored manuscript draft folder, never into figures/manuscript/. Made by talk-figures/unr-2026/make_talk_montages.py.
 MONTAGES = {"pipeline_crop_embed_average": "fig1a_pipeline_example", "most_depicted": "fig3b_most_depicted",
-            "var_format": "fig3d_animals_by_format", "grid_duck_bird": "fig3e_duck_bird_child_adult",
+            "var_format": "fig3d_animals_by_format", "grid_fish_dog": "fig3e_fish_dog_child_adult",   # main set (2026-11-22)
             "strategy_similar_dissimilar": "fig4b_similar_dissimilar_things",
             "strategy_similar_dissimilar_imagenet": "figS_similar_dissimilar_imagenet",
             "strategy_similar_dissimilar_vedb": "figS_similar_dissimilar_vedb",
             "strategy_similar_dissimilar_lvis": "figS_similar_dissimilar_lvis",
             "var_exemplar": "figS_variation_exemplars", "var_viewpoint": "figS_variation_viewpoints",
-            "grid_bus_truck": "figS_bus_truck_child_adult", "grid_car_tractor": "figS_car_tractor_child_adult",
-            "grid_sun_fire_hydrant": "figS_sun_fire_hydrant_child_adult",
-            "frames_chair": "figS_frames_chair", "frames_table": "figS_frames_table"}
+            "grid_bus_truck": "figS_bus_truck_child_adult", "grid_cow_sheep": "figS_cow_sheep_child_adult",
+            "grid_bear_rabbit": "figS_bear_rabbit_child_adult",
+            "frames_chair": "figS_frames_chair", "frames_table": "figS_frames_table",
+            "depicted_si": "figS_depicted_by_category"}             # SI: BabyView depictions, crowd-confirmed (2026-11-24)
+
+
+# hand-picked versions (make_picked_montages.py; crowd-valid BabyView crops) replace the random ones once they exist
+PICKED = {"fig4b_similar_dissimilar_things": "similar_dissimilar_things", "figS_similar_dissimilar_imagenet": "similar_dissimilar_imagenet",
+          "figS_similar_dissimilar_vedb": "similar_dissimilar_vedb", "figS_similar_dissimilar_lvis": "similar_dissimilar_lvis",
+          "fig3d_animals_by_format": "fig3d_animals_by_format", "fig3b_most_depicted": "fig3b_most_depicted",
+          "fig3e_fish_dog_child_adult": "grid_fish_dog", "figS_bus_truck_child_adult": "grid_bus_truck",
+          "figS_cow_sheep_child_adult": "grid_cow_sheep", "figS_bear_rabbit_child_adult": "grid_bear_rabbit"}
 
 
 def montages():
-    """Copy the talk's exemplar montages (private) into the manuscript draft's figures folder."""
+    """Copy the exemplar montages (private) into the manuscript draft's figures folder: the hand-picked version when it
+    exists, else the earlier random one; missing montages are listed, not fatal."""
     if not DRAFT.exists():
         return
     for src, dst in MONTAGES.items():
-        shutil.copy(MONT / f"{src}.jpg", DRAFT / f"{dst}.jpg")
-        print("montage", dst)
+        pk = MONT / f"{PICKED.get(dst, '-')}_picked.jpg"
+        f = pk if pk.exists() else MONT / f"{src}.jpg"
+        if not f.exists():
+            print("montage missing (make the picks):", dst); continue
+        shutil.copy(f, DRAFT / f"{dst}.jpg")
+        print("montage", dst, "(hand-picked)" if f == pk else "(random, not yet hand-picked)")
 
 
 def copy_in():
@@ -441,16 +581,22 @@ def copy_in():
         print("copied", dst)
 
 
+def _vedb_long_tail():
+    """SI VEDB long tail, drawn in the Fig. 2A layout (make_main_figures.py); replaces long_tail("vedb")."""
+    import make_main_figures as MM
+    MM.style(); MM.fig2_frequency(ds="vedb")
+
+
 if __name__ == "__main__":
     ts.setup()
     only = sys.argv[1:]
     steps = {
-        "validation": lambda: (A.a01_scorecard(), A.a02_category_pr(), A.a03_format_confusion()),
-        "long_tail": lambda: (long_tail("bv"), long_tail("vedb"), Q.q03_rank_frequency(), Q.q16_frequency_imagenet(), Q.q04_scatter(), fig2e_frequency_ratio()),
+        "validation": lambda: (A.a01_scorecard(), A.a02_category_pr(by_domain=False), A.a03_format_confusion()),
+        "long_tail": lambda: (long_tail("bv"), _vedb_long_tail(), Q.q03_rank_frequency(), Q.q16_frequency_imagenet(), Q.q04_scatter(), fig2e_frequency_ratio()),
         "formats": lambda: (fig3a_formats_by_domain(), Q.q14_depicted_categories(), Q.q05_formats()),
         "similarity": Q.q13_similarity,
         "rdms": fig5a_rdms,
-        "clustering": lambda: (Q.q08e_ego_vs_curated("dinov3"), Q.q09b_bv_vs_each_by_domain("dinov3"), Q.q09e_ego_vs_curated_by_domain("dinov3"), fig6c_real_only()),
+        "clustering": lambda: (fig6a_bv_vs_each(), Q.q09b_bv_vs_each_by_domain("dinov3"), fig6c_real_only()),
         "children": lambda: (fig7a_all_children(), fig7_children()),
         "age": Q.q06_size,
         "copy": copy_in,

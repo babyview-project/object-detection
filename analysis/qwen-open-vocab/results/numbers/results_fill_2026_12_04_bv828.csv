@@ -1,0 +1,11 @@
+key,value
+n,828.0
+mostly_depicted,221.0
+dep_gt_90,134.0
+vedb_lt30,211.0
+vedb_zero,211.0
+curated_none,225.0
+mostly_dep_and_vedb_lt30,102.0
+share_dep_among_vedb_lt30,0.4834123222748815
+share_dep_among_vedb_ge30,0.192868719611021
+pooled_dep_share,0.1398491651810886

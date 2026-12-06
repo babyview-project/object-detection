@@ -170,7 +170,7 @@ for j, c in enumerate(top):
     ax.scatter(np.full(len(BIG), j) + rng.uniform(-.2, .2, len(BIG)), PB.loc[c].values, s=10, color=FS.BASELINE, zorder=2)
     ax.scatter(j, pooled_big[c], s=40, color=COLORS.get(o[o.cat == c].domain.iloc[0], COLORS["other"]), zorder=3, edgecolor="white")
 ax.set_xticks(range(len(top)), top, rotation=60, ha="right", fontsize=8); ax.set_ylabel("share of frames")
-ax.set_title("Top 40 categories: pooled (coloured by domain) and each child (grey)", loc="left", fontsize=11, color=INK)
+ax.set_title("Top 40 categories: pooled (colored by domain) and each child (gray)", loc="left", fontsize=11, color=INK)
 fig.tight_layout(); save(fig, "top40_categories_by_child"); plt.show()"""),
 
 md("""### 2d. How similar are children's category distributions?

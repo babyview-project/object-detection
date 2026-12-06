@@ -7,10 +7,10 @@ air conditioner,False,furniture_rooms,electronic device,exact,air_conditioner,el
 air fryer,False,furniture_rooms,,none,no WordNet sense,other,other:air fryer
 air purifier,False,furniture_rooms,electronic device,wordnet,purifier.n.01 -> apparatus.n.01 (3/4 labeled THINGS concepts),electronic device,electronic device
 air vent,False,furniture_rooms,,hand (provisional),"vent.n.01 -> artifact.n.01: no majority ([('clothing', 116), ('tool', 114)])",other,other:air vent
-airplane,True,vehicles,vehicle,exact,airplane,vehicle,vehicle
+airplane,False,vehicles,vehicle,exact,airplane,vehicle,vehicle
 alligator,False,animals,animal,exact,alligator,animal,animal
 ambulance,False,vehicles,vehicle,exact,ambulance,vehicle,vehicle
-apple,True,food_drink,food,exact,apple,food,food
+apple,False,food_drink,food,exact,apple,food,food
 appliance,True,household,electronic device,hand (provisional),"{'electronic device': 7, 'tool': 1}",electronic device,electronic device
 apricot,False,food_drink,food,wordnet,apricot.n.02 -> edible_fruit.n.01 (31/31 labeled THINGS concepts),food,food
 apron,True,clothing,clothing,exact,apron,clothing,clothing
@@ -25,16 +25,16 @@ baby activity center,False,other,,none,no WordNet sense,other,other:baby activit
 baby playpen,False,other,container,wordnet,playpen.n.01 -> enclosure.n.01 (5/5 labeled THINGS concepts),container,container
 baby seat,False,other,furniture,wordnet,seat.n.03 -> seat.n.03 (12/13 labeled THINGS concepts),furniture,furniture
 baby swing,False,other,part of car,wordnet,swing.n.02 -> mechanical_device.n.01 (4/8 labeled THINGS concepts),other,other:baby swing
-backpack,True,clothing,container,exact,backpack,container,container
+backpack,True,clothing,container,domain review (final),backpack,container,container
 backsplash,False,furniture_rooms,,none,no WordNet sense,other,other:backsplash
 bag,True,household,container,exact,bag,container,container
 bagel,False,other,food,exact,bagel,food,food
 balcony,False,furniture_rooms,,none,"balcony.n.02 -> structure.n.01: no majority ([('container', 10), ('home decor', 4)])",other,other:balcony
-ball,True,toys,toy,exact,ball,other,other:ball
+ball,True,toys,toy,domain review (final),ball,other,other:ball
 ball pit,False,toys,,none,no WordNet sense,other,other:ball pit
-balloon,True,toys,toy,exact,balloon,other,other:balloon
-banana,True,food_drink,food,exact,banana,food,food
-banana peel,False,food_drink,office supply,wordnet,banana_peel.n.01 -> material.n.01 (3/6 labeled THINGS concepts),office supply,office supply
+balloon,True,toys,toy,domain review (final),balloon,other,other:balloon
+banana,False,food_drink,food,exact,banana,food,food
+banana peel,False,food_drink,office supply,wordnet,banana_peel.n.01 -> material.n.01 (3/6 labeled THINGS concepts),other,other:banana peel
 band,False,clothing,home decor,wordnet,band.n.11 -> shape.n.02 (2/3 labeled THINGS concepts),home decor,home decor
 banner,False,other,home decor,wordnet,banner.n.01 -> decoration.n.01 (5/10 labeled THINGS concepts),home decor,home decor
 barn,False,outside,,none,"barn.n.01 -> structure.n.01: no majority ([('container', 10), ('home decor', 4)])",other,other:barn
@@ -44,11 +44,11 @@ baseball bat,False,toys,sports equipment,exact,baseball_bat,other,other:baseball
 baseboard,False,furniture_rooms,,hand (provisional),baseboard.n.01 -> decoration.n.01 (5/10 labeled THINGS concepts),other,other:baseboard
 basin,False,household,home decor,mapped,"{'home decor': 1, 'container': 1}",home decor,home decor
 basket,True,household,container,exact,basket,container,container
-basketball,True,toys,sports equipment,exact,basketball,other,other:basketball
+basketball,True,toys,sports equipment,domain review (final),basketball,other,other:basketball
 bassinet,False,furniture_rooms,furniture,exact,bassinet,furniture,furniture
 bat,False,toys,sports equipment,exact,bat2,other,other:bat
 bathrobe,False,clothing,clothing,exact,bathrobe,clothing,clothing
-bathtub,True,furniture_rooms,container,exact,bathtub,container,container
+bathtub,False,furniture_rooms,container,exact,bathtub,container,container
 bead,False,toys,clothing,wordnet,bead.n.01 -> jewelry.n.01 (4/4 labeled THINGS concepts),clothing,clothing
 bead maze,False,toys,,none,no WordNet sense,other,other:bead maze
 beam,False,furniture_rooms,furniture,wordnet,beam.n.02 -> support.n.10 (3/6 labeled THINGS concepts),furniture,furniture
@@ -64,12 +64,12 @@ bedspread,False,household,medical equipment,wordnet,bedspread.n.01 -> cloth_cove
 bee,False,animals,insect,exact,bee,other,other:bee
 bell,False,household,musical instrument,exact,bell,other,other:bell
 belt,True,clothing,clothing,exact,belt,clothing,clothing
-bench,True,furniture_rooms,furniture,exact,bench,furniture,furniture
+bench,False,furniture_rooms,furniture,exact,bench,furniture,furniture
 bib,False,clothing,clothing,wordnet,bib.n.02 -> commodity.n.01 (85/110 labeled THINGS concepts),clothing,clothing
 bicycle,True,vehicles,vehicle,exact,bike,vehicle,vehicle
 bin,False,household,container,exact,bin,container,container
-binder,True,household,office supply,exact,binder,office supply,office supply
-bird,True,animals,animal,exact,bird,animal,animal
+binder,True,household,office supply,exact,binder,other,other:binder
+bird,False,animals,animal,exact,bird,animal,animal
 biscuit,False,food_drink,food,name,biscuit,food,food
 blackboard,False,household,sports equipment,wordnet,blackboard.n.01 -> sheet.n.06 (6/7 labeled THINGS concepts),other,other:blackboard
 blanket,True,household,home decor,hand (provisional),blanket.n.01 -> cloth_covering.n.01 (4/4 labeled THINGS concepts),home decor,home decor
@@ -78,10 +78,10 @@ blinds,False,furniture_rooms,home decor,hand (provisional),no WordNet sense,home
 block,False,toys,toy,hand (provisional),{'tool': 1},other,other:block
 blouse,False,clothing,clothing,exact,blouse,clothing,clothing
 blueberry,False,food_drink,food,exact,blueberry,food,food
-board,True,household,,hand (provisional),{'sports equipment': 3},other,other:board
+board,True,household,tool,domain review (final),{'sports equipment': 3},tool,tool
 board game,False,toys,drink,wordnet,board_game.n.01 -> abstraction.n.06 (18/33 labeled THINGS concepts),other,other:board game
-boat,True,vehicles,vehicle,exact,boat,vehicle,vehicle
-book,False,household,office supply,hand (provisional),book.n.02 -> creation.n.02 (5/6 labeled THINGS concepts),office supply,office supply
+boat,False,vehicles,vehicle,exact,boat,vehicle,vehicle
+book,False,household,office supply,hand (provisional),book.n.02 -> creation.n.02 (5/6 labeled THINGS concepts),other,other:book
 bookshelf,False,furniture_rooms,furniture,exact,bookshelf,furniture,furniture
 boot,True,clothing,clothing,exact,boot,clothing,clothing
 bottle,True,household,container,exact,bottle,container,container
@@ -100,7 +100,7 @@ broom,True,household,tool,exact,broom,tool,tool
 brush,False,household,tool,exact,brush,tool,tool
 bubble,True,toys,,hand (provisional),bubble.n.01 -> shape.n.02 (2/3 labeled THINGS concepts),other,other:bubble
 bucket,True,household,container,exact,bucket,container,container
-building,True,outside,,hand (provisional),{'container': 2},other,other:building
+building,False,outside,,hand (provisional),{'container': 2},other,other:building
 bunny,False,animals,,none,no WordNet sense,other,other:bunny
 burner,False,furniture_rooms,electronic device,exact,burner,electronic device,electronic device
 bus,True,vehicles,vehicle,exact,bus,vehicle,vehicle
@@ -117,17 +117,17 @@ calculator,False,household,electronic device,wordnet,calculator.n.02 -> machine.
 calendar,False,household,drink,wordnet,calendar.n.03 -> abstraction.n.06 (18/33 labeled THINGS concepts),other,other:calendar
 camera,True,household,electronic device,name,camera2,electronic device,electronic device
 can,True,household,container,exact,can,container,container
-candle,True,household,home decor,exact,candle,home decor,home decor
+candle,False,household,home decor,exact,candle,home decor,home decor
 candle holder,False,household,home decor,exact,candlestick,home decor,home decor
 candy,False,food_drink,food,exact,candy,food,food
 canister,False,household,container,exact,canister,container,container
 canopy,False,other,,none,"canopy.n.03 -> protective_covering.n.01: no majority ([('home decor', 4), ('part of car', 3)])",other,other:canopy
-cap,True,clothing,clothing,hand (provisional),cap.n.01 -> headdress.n.01 (10/12 labeled THINGS concepts),clothing,clothing
-car,True,vehicles,vehicle,exact,car,vehicle,vehicle
+cap,False,clothing,clothing,hand (provisional),cap.n.01 -> headdress.n.01 (10/12 labeled THINGS concepts),clothing,clothing
+car,False,vehicles,vehicle,exact,car,vehicle,vehicle
 car seat,False,vehicles,part of car,exact,car_seat,other,other:car seat
 car window,False,other,,none,"car_window.n.01 -> artifact.n.01: no majority ([('clothing', 116), ('tool', 114)])",other,other:car window
-card,False,household,office supply,hand (provisional),card.n.04 -> paper.n.01 (2/3 labeled THINGS concepts),office supply,office supply
-cardboard,False,household,office supply,wordnet,cardboard.n.01 -> paper.n.01 (2/3 labeled THINGS concepts),office supply,office supply
+card,False,household,office supply,hand (provisional),card.n.04 -> material.n.01 (3/6 labeled THINGS concepts),other,other:card
+cardboard,False,household,office supply,wordnet,cardboard.n.01 -> material.n.01 (3/6 labeled THINGS concepts),other,other:cardboard
 cardigan,True,clothing,clothing,exact,cardigan,clothing,clothing
 carrot,False,food_drink,food,hand (provisional),carrot.n.01 -> plant_organ.n.01 (49/50 labeled THINGS concepts),food,food
 cart,False,household,vehicle,name,cart,vehicle,vehicle
@@ -158,12 +158,12 @@ chimney,False,furniture_rooms,,none,"chimney.n.01 -> conduit.n.01: no majority (
 chopstick,False,household,tool,exact,chopsticks,tool,tool
 christmas ornament,False,other,home decor,wordnet,decoration.n.01 -> decoration.n.01 (5/10 labeled THINGS concepts),home decor,home decor
 circle,False,other,home decor,wordnet,circle.n.03 -> shape.n.02 (2/3 labeled THINGS concepts),home decor,home decor
-clay,False,toys,office supply,wordnet,clay.n.01 -> material.n.01 (3/6 labeled THINGS concepts),office supply,office supply
-clip,True,household,office supply,hand (provisional),{'office supply': 1},office supply,office supply
+clay,False,toys,office supply,wordnet,clay.n.01 -> material.n.01 (3/6 labeled THINGS concepts),other,other:clay
+clip,False,household,office supply,hand (provisional),{'office supply': 1},other,other:clip
 clock,True,household,home decor,hand (provisional),{'home decor': 1},home decor,home decor
 clog,False,other,clothing,wordnet,clog.n.01 -> footwear.n.02 (7/8 labeled THINGS concepts),clothing,clothing
 closet,True,furniture_rooms,furniture,exact,closet,furniture,furniture
-cloth,True,household,,hand (provisional),"{'clothing': 3, 'tool': 1, 'medical equipment': 1}",other,other:cloth
+cloth,True,household,tool,domain review (final),"{'clothing': 3, 'tool': 1, 'medical equipment': 1}",tool,tool
 clothes,False,clothing,clothing,exact,clothes,clothing,clothing
 clothes rack,False,furniture_rooms,furniture,wordnet,rack.n.05 -> support.n.10 (3/6 labeled THINGS concepts),furniture,furniture
 clothespin,False,household,,none,"clothespin.n.01 -> fastener.n.02: no majority ([('clothing', 4), ('office supply', 4)])",other,other:clothespin
@@ -173,7 +173,7 @@ coaster,False,household,home decor,exact,coaster,home decor,home decor
 coat,True,clothing,clothing,exact,coat,clothing,clothing
 coat rack,False,furniture_rooms,furniture,exact,coat_rack,furniture,furniture
 coffee machine,False,furniture_rooms,electronic device,wordnet,machine.n.01 -> machine.n.01 (13/21 labeled THINGS concepts),electronic device,electronic device
-coffee maker,True,household,electronic device,exact,coffeemaker,electronic device,electronic device
+coffee maker,False,household,electronic device,exact,coffeemaker,electronic device,electronic device
 coffee pot,False,household,container,exact,coffee_pot,container,container
 coin,False,other,food,wordnet,coin.n.01 -> measure.n.02 (2/3 labeled THINGS concepts),food,food
 colander,False,household,tool,wordnet,colander.n.01 -> filter.n.01 (2/3 labeled THINGS concepts),tool,tool
@@ -183,7 +183,7 @@ comb,False,household,,none,"comb.n.01 -> device.n.01: no majority ([('electronic
 comforter,False,household,medical equipment,wordnet,quilt.n.01 -> cloth_covering.n.01 (4/4 labeled THINGS concepts),other,other:comforter
 computer,False,household,electronic device,exact,computer,electronic device,electronic device
 computer monitor,False,household,electronic device,hand (provisional),computer_monitor.n.01 -> electronic_device.n.01 (4/5 labeled THINGS concepts),electronic device,electronic device
-computer mouse,True,household,electronic device,exact,mouse2,electronic device,electronic device
+computer mouse,False,household,electronic device,exact,mouse2,electronic device,electronic device
 computer screen,False,household,electronic device,exact,computer_screen,electronic device,electronic device
 concrete,False,other,,none,no WordNet sense,other,other:concrete
 concrete slab,False,other,,none,"slab.n.01 -> artifact.n.01: no majority ([('clothing', 116), ('tool', 114)])",other,other:concrete slab
@@ -203,7 +203,7 @@ countertop,False,furniture_rooms,furniture,hand (provisional),countertop.n.01 ->
 cover,False,household,clothing,wordnet,screen.n.04 -> covering.n.02 (94/114 labeled THINGS concepts),clothing,clothing
 cow,True,animals,animal,name,cow,animal,animal
 crab,False,animals,animal,exact,crab,animal,animal
-cracker,True,food_drink,food,exact,cracker,food,food
+cracker,False,food_drink,food,exact,cracker,food,food
 cradle,False,furniture_rooms,furniture,wordnet,cradle.n.01 -> furniture.n.01 (28/31 labeled THINGS concepts),furniture,furniture
 craft,False,toys,,none,no WordNet sense,other,other:craft
 crane,False,vehicles,,none,"crane.n.04 -> device.n.01: no majority ([('electronic device', 36), ('musical instrument', 33)])",other,other:crane
@@ -234,7 +234,7 @@ disc,False,toys,home decor,wordnet,disk.n.01 -> shape.n.02 (2/3 labeled THINGS c
 dish,False,household,container,hand (provisional),{'container': 1},container,container
 dish brush,False,household,tool,wordnet,brush.n.02 -> implement.n.01 (71/97 labeled THINGS concepts),tool,tool
 dish rack,False,household,tool,hand (provisional),dish_rack.n.01 -> rack.n.01 (2/3 labeled THINGS concepts),tool,tool
-dish soap,False,household,office supply,wordnet,soap.n.01 -> material.n.01 (3/6 labeled THINGS concepts),office supply,office supply
+dish soap,False,household,office supply,wordnet,soap.n.01 -> material.n.01 (3/6 labeled THINGS concepts),other,other:dish soap
 dishwasher,True,furniture_rooms,electronic device,exact,dishwasher,electronic device,electronic device
 display case,False,household,container,wordnet,case.n.20 -> container.n.01 (83/127 labeled THINGS concepts),container,container
 dog,True,animals,animal,exact,dog,animal,animal
@@ -257,11 +257,11 @@ drawing,False,household,home decor,hand (provisional),drawing.n.02 -> representa
 dress,True,clothing,clothing,exact,dress,clothing,clothing
 dresser,False,furniture_rooms,furniture,exact,dresser,furniture,furniture
 drill,False,household,electronic device,exact,drill,electronic device,electronic device
-drum,True,toys,musical instrument,exact,drum,other,other:drum
+drum,True,toys,musical instrument,domain review (final),drum,other,other:drum
 dryer,False,furniture_rooms,electronic device,exact,dryer,electronic device,electronic device
 drying rack,False,household,furniture,wordnet,rack.n.01 -> rack.n.01 (2/3 labeled THINGS concepts),furniture,furniture
-duck,True,animals,animal,exact,duck,animal,animal
-dumbbell,True,household,sports equipment,exact,dumbbell,other,other:dumbbell
+duck,False,animals,animal,exact,duck,animal,animal
+dumbbell,True,household,sports equipment,domain review (final),dumbbell,other,other:dumbbell
 dustpan,False,household,tool,exact,dustpan,tool,tool
 duvet,False,household,medical equipment,wordnet,eiderdown.n.01 -> cloth_covering.n.01 (4/4 labeled THINGS concepts),other,other:duvet
 ear,False,body_parts,body part,exact,ear,other,other:ear
@@ -270,11 +270,11 @@ easel,False,household,furniture,wordnet,easel.n.01 -> support.n.10 (3/6 labeled 
 egg,False,food_drink,food,exact,egg,food,food
 egg carton,False,household,container,wordnet,carton.n.02 -> box.n.01 (9/9 labeled THINGS concepts),container,container
 eggplant,False,food_drink,food,exact,eggplant,food,food
-elephant,True,animals,animal,exact,elephant,animal,animal
+elephant,False,animals,animal,exact,elephant,animal,animal
 elmo,False,other,,none,no WordNet sense,other,other:elmo
 entertainment center,False,other,furniture,wordnet,entertainment_center.n.01 -> furniture.n.01 (28/31 labeled THINGS concepts),furniture,furniture
-envelope,True,household,office supply,exact,envelope,office supply,office supply
-eraser,True,household,office supply,exact,eraser,office supply,office supply
+envelope,True,household,office supply,exact,envelope,other,other:envelope
+eraser,True,household,office supply,exact,eraser,other,other:eraser
 excavator,False,vehicles,electronic device,wordnet,power_shovel.n.01 -> machine.n.01 (13/21 labeled THINGS concepts),electronic device,electronic device
 exercise ball,False,toys,toy,wordnet,ball.n.06 -> plaything.n.01 (20/20 labeled THINGS concepts),other,other:exercise ball
 exercise bike,False,household,,none,"exercise_bike.n.01 -> device.n.01: no majority ([('electronic device', 36), ('musical instrument', 33)])",other,other:exercise bike
@@ -311,7 +311,7 @@ fork,False,household,tool,exact,fork,tool,tool
 fox,False,animals,animal,exact,fox,animal,animal
 frame,False,household,home decor,exact,frame,home decor,home decor
 frog,True,animals,animal,exact,frog,animal,animal
-fruit,True,food_drink,food,exact,fruit,food,food
+fruit,False,food_drink,food,exact,fruit,food,food
 frying pan,False,household,tool,hand (provisional),frying_pan.n.01 -> cooking_utensil.n.01 (7/8 labeled THINGS concepts),tool,tool
 game,False,toys,electronic device,mapped,{'electronic device': 1},electronic device,electronic device
 game console,False,toys,,none,no WordNet sense,other,other:game console
@@ -334,22 +334,22 @@ glasses,True,household,clothing,exact,glasses,clothing,clothing
 globe,False,household,home decor,exact,globe,home decor,home decor
 glove,True,clothing,clothing,exact,"baseball_glove,glove",clothing,clothing
 goal,False,outside,sports equipment,wordnet,goal.n.03 -> game_equipment.n.01 (9/10 labeled THINGS concepts),other,other:goal
-goat,True,animals,animal,exact,goat,animal,animal
+goat,False,animals,animal,exact,goat,animal,animal
 grape,False,food_drink,food,exact,grape,food,food
 grass,False,outside,plant,exact,grass,other,other:grass
 grater,False,household,tool,exact,grater,tool,tool
-gravel,False,other,office supply,wordnet,gravel.n.01 -> material.n.01 (3/6 labeled THINGS concepts),office supply,office supply
+gravel,False,other,office supply,wordnet,gravel.n.01 -> material.n.01 (3/6 labeled THINGS concepts),other,other:gravel
 grill,False,outside,,none,"grill.n.02 -> framework.n.03: no majority ([('furniture', 2), ('home decor', 1)])",other,other:grill
-guitar,True,household,musical instrument,exact,guitar,other,other:guitar
-gun,True,toys,weapon,exact,gun,other,other:gun
+guitar,True,household,musical instrument,domain review (final),guitar,other,other:guitar
+gun,False,toys,weapon,domain review (final),gun,other,other:gun
 gym,False,toys,,none,no WordNet sense,other,other:gym
 hair,False,body_parts,body part,exact,hair,other,other:hair
 hair bun,False,body_parts,,none,no WordNet sense,other,other:hair bun
 hair clip,False,clothing,,none,"clip.n.03 -> fastener.n.02: no majority ([('clothing', 4), ('office supply', 4)])",other,other:hair clip
-hair dryer,True,household,electronic device,exact,hairdryer,electronic device,electronic device
+hair dryer,False,household,electronic device,exact,hairdryer,electronic device,electronic device
 hair tie,False,clothing,,none,"tie.n.09 -> line.n.18: no majority ([('sports equipment', 1), ('clothing', 1)])",other,other:hair tie
 hairbrush,False,household,tool,wordnet,hairbrush.n.01 -> implement.n.01 (71/97 labeled THINGS concepts),tool,tool
-hammer,True,household,weapon,exact,hammer,other,other:hammer
+hammer,True,household,tool,domain review (final),hammer,tool,tool
 hamper,True,household,container,hand (provisional),hamper.n.02 -> container.n.01 (83/127 labeled THINGS concepts),container,container
 hand,False,body_parts,body part,exact,hand,other,other:hand
 handle,False,household,,hand (provisional),handle.n.01 -> part.n.02 (3/5 labeled THINGS concepts),other,other:handle
@@ -362,10 +362,10 @@ headband,False,clothing,clothing,exact,headband,clothing,clothing
 headboard,False,furniture_rooms,sports equipment,wordnet,headboard.n.01 -> sheet.n.06 (6/7 labeled THINGS concepts),other,other:headboard
 headphones,False,household,part of car,wordnet,earphone.n.01 -> electrical_device.n.01 (2/3 labeled THINGS concepts),other,other:headphones
 heart,False,other,home decor,wordnet,heart.n.07 -> shape.n.02 (2/3 labeled THINGS concepts),home decor,home decor
-heater,True,furniture_rooms,electronic device,hand (provisional),"{'electronic device': 1, 'container': 1}",electronic device,electronic device
+heater,True,furniture_rooms,electronic device,domain review (final),"{'electronic device': 1, 'container': 1}",electronic device,electronic device
 hedge,False,outside,plant,exact,hedge,other,other:hedge
 helicopter,False,vehicles,vehicle,exact,helicopter,vehicle,vehicle
-helmet,True,clothing,sports equipment,exact,helmet,other,other:helmet
+helmet,True,clothing,sports equipment,domain review (final),helmet,other,other:helmet
 hinge,False,household,,none,"hinge.n.01 -> instrumentality.n.03: no majority ([('tool', 104), ('container', 91)])",other,other:hinge
 hippo,False,animals,,none,no WordNet sense,other,other:hippo
 hood,False,clothing,clothing,wordnet,hood.n.08 -> headdress.n.01 (10/12 labeled THINGS concepts),clothing,clothing
@@ -388,12 +388,12 @@ jug,True,household,container,exact,jug,container,container
 juice,False,food_drink,drink,exact,juice,other,other:juice
 kettle,False,household,tool,exact,kettle,tool,tool
 key,False,household,,none,"key.n.01 -> device.n.01: no majority ([('electronic device', 36), ('musical instrument', 33)])",other,other:key
-keyboard,True,household,musical instrument,exact,keyboard,other,other:keyboard
+keyboard,True,household,electronic device,domain review (final),keyboard,electronic device,electronic device
 kitchen,False,furniture_rooms,,hand (provisional),kitchen.n.01 -> area.n.05 (7/7 labeled THINGS concepts),other,other:kitchen
 kitchen set,False,toys,drink,wordnet,set.n.01 -> abstraction.n.06 (18/33 labeled THINGS concepts),other,other:kitchen set
 kiwi,False,food_drink,food,name,kiwi,food,food
 knee,False,body_parts,body part,exact,knee,other,other:knee
-knife,True,household,weapon,exact,knife,other,other:knife
+knife,True,household,tool,domain review (final),knife,tool,tool
 knife block,False,household,,none,"block.n.01 -> artifact.n.01: no majority ([('clothing', 116), ('tool', 114)])",other,other:knife block
 knob,False,household,,hand (provisional),knob.n.02 -> part.n.02 (3/5 labeled THINGS concepts),other,other:knob
 label,False,other,drink,wordnet,label.n.04 -> abstraction.n.06 (18/33 labeled THINGS concepts),other,other:label
@@ -403,7 +403,7 @@ ladybug,False,animals,insect,exact,ladybug,other,other:ladybug
 lamp,False,household,electronic device,name,lamp,electronic device,electronic device
 lampshade,False,household,home decor,exact,lampshade,home decor,home decor
 landscape,False,outside,,none,"landscape.n.01 -> object.n.01: no majority ([('animal', 173), ('clothing', 117)])",other,other:landscape
-lantern,False,household,,none,"lantern.n.01 -> lamp.n.01: no majority ([('home decor', 1), ('tool', 1)])",other,other:lantern
+lantern,False,household,,none,"lantern.n.01 -> lamp.n.01: no majority ([('home decor', 1), ('medical equipment', 1)])",other,other:lantern
 laptop,True,household,electronic device,exact,laptop,electronic device,electronic device
 lawn,False,outside,,none,"lawn.n.01 -> object.n.01: no majority ([('animal', 173), ('clothing', 117)])",other,other:lawn
 leaf,False,outside,,hand (provisional),leaf.n.01 -> plant_organ.n.01 (49/50 labeled THINGS concepts),other,other:leaf
@@ -416,7 +416,7 @@ letter,False,other,,hand (provisional),letter.n.02 -> abstraction.n.06 (18/33 la
 lettuce,False,food_drink,plant,exact,lettuce,other,other:lettuce
 lid,False,household,,hand (provisional),lid.n.02 -> covering.n.02 (94/114 labeled THINGS concepts),other,other:lid
 light,True,household,electronic device,exact,lamp,electronic device,electronic device
-light bulb,False,household,electronic device,hand (provisional),"light_bulb.n.01 -> lamp.n.01: no majority ([('home decor', 1), ('tool', 1)])",electronic device,electronic device
+light bulb,False,household,electronic device,hand (provisional),"light_bulb.n.01 -> lamp.n.01: no majority ([('home decor', 1), ('medical equipment', 1)])",electronic device,electronic device
 light fixture,False,furniture_rooms,home decor,hand (provisional),"fixture.n.01 -> artifact.n.01: no majority ([('clothing', 116), ('tool', 114)])",home decor,home decor
 light switch,False,furniture_rooms,,hand (provisional),"switch.n.01 -> mechanism.n.05: no majority ([('part of car', 5), ('tool', 3)])",other,other:light switch
 lime,False,food_drink,food,exact,lime,food,food
@@ -424,11 +424,11 @@ lion,True,animals,animal,exact,lion,animal,animal
 lizard,False,animals,animal,exact,lizard,animal,animal
 llama,False,animals,animal,exact,llama,animal,animal
 lock,False,household,,none,"lock.n.01 -> fastener.n.02: no majority ([('clothing', 4), ('office supply', 4)])",other,other:lock
-log,False,outside,office supply,wordnet,log.n.01 -> material.n.01 (3/6 labeled THINGS concepts),office supply,office supply
+log,False,outside,office supply,wordnet,log.n.01 -> material.n.01 (3/6 labeled THINGS concepts),other,other:log
 logo,False,other,drink,wordnet,logo.n.01 -> abstraction.n.06 (18/33 labeled THINGS concepts),other,other:logo
 lunch box,False,household,container,wordnet,box.n.01 -> box.n.01 (9/9 labeled THINGS concepts),container,container
 magazine,False,household,home decor,wordnet,magazine.n.02 -> creation.n.02 (5/6 labeled THINGS concepts),home decor,home decor
-magnet,False,household,office supply,hand (provisional),"magnet.n.01 -> device.n.01: no majority ([('electronic device', 36), ('musical instrument', 33)])",office supply,office supply
+magnet,False,household,office supply,hand (provisional),"magnet.n.01 -> device.n.01: no majority ([('electronic device', 36), ('musical instrument', 33)])",other,other:magnet
 mallet,False,toys,tool,name,mallet,tool,tool
 man,False,people,,person,people are not a domain,people,people
 mango,False,food_drink,food,exact,mango,food,food
@@ -473,7 +473,7 @@ nightstand,False,furniture_rooms,furniture,exact,nightstand,furniture,furniture
 noodle,False,food_drink,food,exact,noodle,food,food
 nose,False,body_parts,body part,exact,nose,other,other:nose
 note,False,other,drink,wordnet,note.n.01 -> abstraction.n.06 (18/33 labeled THINGS concepts),other,other:note
-notebook,False,household,office supply,exact,notebook,office supply,office supply
+notebook,False,household,office supply,exact,notebook,other,other:notebook
 number,False,other,drink,wordnet,numeral.n.01 -> abstraction.n.06 (18/33 labeled THINGS concepts),other,other:number
 number block,False,toys,,none,"block.n.01 -> artifact.n.01: no majority ([('clothing', 116), ('tool', 114)])",other,other:number block
 octopus,False,animals,animal,exact,octopus,animal,animal
@@ -492,13 +492,13 @@ paint,False,household,clothing,wordnet,paint.n.01 -> covering.n.02 (94/114 label
 paintbrush,True,household,tool,exact,paintbrush,tool,tool
 painting,False,household,home decor,hand (provisional),painting.n.01 -> creation.n.02 (5/6 labeled THINGS concepts),home decor,home decor
 pajamas,False,clothing,clothing,exact,pajamas,clothing,clothing
-pan,True,household,container,exact,pan,container,container
+pan,True,household,tool,domain review (final),pan,tool,tool
 pancake,False,food_drink,food,exact,pancake,food,food
 panda,False,animals,animal,exact,panda,animal,animal
 pants,False,clothing,clothing,exact,pants,clothing,clothing
-paper,False,household,office supply,exact,paper,office supply,office supply
+paper,False,household,office supply,exact,paper,other,other:paper
 paper roll,False,household,home decor,wordnet,roll.n.11 -> shape.n.02 (2/3 labeled THINGS concepts),home decor,home decor
-paper towel,True,household,,hand (provisional),paper_towel.n.01 -> piece_of_cloth.n.01 (3/4 labeled THINGS concepts),other,other:paper towel
+paper towel,True,household,tool,domain review (final),paper_towel.n.01 -> piece_of_cloth.n.01 (3/4 labeled THINGS concepts),tool,tool
 paper towel roll,False,household,,hand (provisional),roll.n.11 -> shape.n.02 (2/3 labeled THINGS concepts),other,other:paper towel roll
 pasta,False,food_drink,food,exact,pasta,food,food
 path,False,outside,,none,"path.n.02 -> way.n.06: no majority ([('tool', 2), ('weapon', 1)])",other,other:path
@@ -508,12 +508,12 @@ pea,False,food_drink,food,wordnet,pea.n.01 -> vegetable.n.01 (28/28 labeled THIN
 pea pod,False,food_drink,body part,wordnet,pea_pod.n.01 -> covering.n.01 (4/5 labeled THINGS concepts),other,other:pea pod
 peach,False,food_drink,food,exact,peach,food,food
 pear,False,food_drink,food,exact,pear,food,food
-peel,False,food_drink,office supply,wordnet,peel.n.02 -> material.n.01 (3/6 labeled THINGS concepts),office supply,office supply
+peel,False,food_drink,office supply,wordnet,peel.n.02 -> material.n.01 (3/6 labeled THINGS concepts),other,other:peel
 peg,False,toys,sports equipment,mapped,{'sports equipment': 1},other,other:peg
 pegboard,False,household,electronic device,wordnet,pegboard.n.01 -> surface.n.01 (2/4 labeled THINGS concepts),electronic device,electronic device
-pen,True,household,office supply,exact,pen,office supply,office supply
+pen,True,household,office supply,exact,pen,other,other:pen
 pen holder,False,household,home decor,wordnet,holder.n.01 -> holding_device.n.01 (2/3 labeled THINGS concepts),home decor,home decor
-pencil,False,household,office supply,exact,pencil,office supply,office supply
+pencil,False,household,office supply,exact,pencil,other,other:pencil
 pencil case,False,household,container,wordnet,pencil_box.n.01 -> box.n.01 (9/9 labeled THINGS concepts),container,container
 pencil holder,False,household,home decor,wordnet,holder.n.01 -> holding_device.n.01 (2/3 labeled THINGS concepts),home decor,home decor
 penguin,True,animals,animal,exact,penguin,animal,animal
@@ -521,7 +521,7 @@ pepper,False,food_drink,food,exact,pepper2,food,food
 pepper grinder,False,household,tool,exact,pepper_mill,tool,tool
 phone,True,household,electronic device,hand (provisional),{'electronic device': 1},electronic device,electronic device
 photo,False,household,home decor,hand (provisional),photograph.n.01 -> representation.n.02 (3/3 labeled THINGS concepts),home decor,home decor
-piano,True,household,musical instrument,exact,piano,other,other:piano
+piano,True,household,musical instrument,domain review (final),piano,other,other:piano
 picture,False,household,home decor,hand (provisional),picture.n.01 -> representation.n.02 (3/3 labeled THINGS concepts),home decor,home decor
 picture frame,False,household,home decor,hand (provisional),"picture_frame.n.01 -> framework.n.03: no majority ([('furniture', 2), ('home decor', 1)])",home decor,home decor
 pig,True,animals,animal,exact,pig,animal,animal
@@ -536,7 +536,7 @@ place mat,False,household,home decor,exact,place_mat,home decor,home decor
 placemat,False,household,home decor,hand (provisional),no WordNet sense,home decor,home decor
 planet,False,other,,none,no WordNet sense,other,other:planet
 plank,False,household,,none,"board.n.02 -> artifact.n.01: no majority ([('clothing', 116), ('tool', 114)])",other,other:plank
-plant,True,household,plant,exact,"flower,plant",other,other:plant
+plant,True,household,plant,domain review (final),"flower,plant",other,other:plant
 planter,False,household,container,wordnet,planter.n.03 -> container.n.01 (83/127 labeled THINGS concepts),container,container
 planter box,False,other,container,wordnet,box.n.01 -> box.n.01 (9/9 labeled THINGS concepts),container,container
 plate,True,household,container,hand (provisional),plate.n.04 -> tableware.n.01 (3/6 labeled THINGS concepts),container,container
@@ -559,7 +559,7 @@ pony,False,animals,animal,exact,pony,animal,animal
 pool,False,outside,container,mapped,{'container': 1},container,container
 post,True,furniture_rooms,,hand (provisional),post.n.04 -> support.n.10 (3/6 labeled THINGS concepts),other,other:post
 poster,False,household,home decor,hand (provisional),poster.n.01 -> abstraction.n.06 (18/33 labeled THINGS concepts),home decor,home decor
-pot,True,household,container,exact,pot,container,container
+pot,True,household,container,domain review (final),pot,container,container
 potato,True,food_drink,food,exact,potato,food,food
 potty,False,furniture_rooms,container,wordnet,chamberpot.n.01 -> receptacle.n.01 (3/3 labeled THINGS concepts),container,container
 potty chair,False,household,,none,"potty_seat.n.01 -> artifact.n.01: no majority ([('clothing', 116), ('tool', 114)])",other,other:potty chair
@@ -576,7 +576,7 @@ puzzle piece,False,toys,toy,hand (provisional),piece.n.01 -> piece.n.01 (3/4 lab
 quilt,False,household,medical equipment,wordnet,quilt.n.01 -> cloth_covering.n.01 (4/4 labeled THINGS concepts),other,other:quilt
 rabbit,True,animals,animal,exact,rabbit,animal,animal
 rack,False,furniture_rooms,furniture,exact,rack1,furniture,furniture
-racket,True,toys,sports equipment,exact,racket,other,other:racket
+racket,False,toys,sports equipment,domain review (final),racket,other,other:racket
 radiator,False,furniture_rooms,electronic device,hand (provisional),"radiator.n.02 -> device.n.01: no majority ([('electronic device', 36), ('musical instrument', 33)])",electronic device,electronic device
 radio,True,household,electronic device,exact,radio,electronic device,electronic device
 rag,False,household,clothing,wordnet,rag.n.01 -> piece_of_cloth.n.01 (3/4 labeled THINGS concepts),clothing,clothing
@@ -609,8 +609,8 @@ ruler,False,household,tool,exact,ruler,tool,tool
 sailboat,False,vehicles,vehicle,exact,sailboat,vehicle,vehicle
 salad,False,food_drink,food,exact,salad,food,food
 salt shaker,True,household,container,exact,saltshaker,container,container
-sand,False,outside,office supply,wordnet,sand.n.01 -> material.n.01 (3/6 labeled THINGS concepts),office supply,office supply
-sandal,True,clothing,clothing,exact,sandal,clothing,clothing
+sand,False,outside,office supply,wordnet,sand.n.01 -> material.n.01 (3/6 labeled THINGS concepts),other,other:sand
+sandal,False,clothing,clothing,exact,sandal,clothing,clothing
 sandwich,True,food_drink,food,exact,sandwich,food,food
 santa claus,False,people,,person,people are not a domain,people,people
 saucepan,False,household,container,wordnet,saucepan.n.01 -> cooking_utensil.n.01 (7/8 labeled THINGS concepts),container,container
@@ -621,8 +621,8 @@ scoop,False,household,tool,name,scoop,tool,tool
 scooter,False,toys,vehicle,exact,scooter,vehicle,vehicle
 scratching post,False,household,furniture,wordnet,post.n.04 -> support.n.10 (3/6 labeled THINGS concepts),furniture,furniture
 screen,False,household,electronic device,name,screen1,electronic device,electronic device
-screw,True,household,tool,hand (provisional),"screw.n.04 -> fastener.n.02: no majority ([('clothing', 4), ('office supply', 4)])",tool,tool
-screwdriver,True,household,tool,exact,screwdriver,tool,tool
+screw,False,household,tool,hand (provisional),"screw.n.04 -> fastener.n.02: no majority ([('clothing', 4), ('office supply', 4)])",tool,tool
+screwdriver,False,household,tool,exact,screwdriver,tool,tool
 seahorse,False,animals,animal,name,seahorse,animal,animal
 seal,False,animals,animal,name,seal,animal,animal
 seashell,False,outside,body part,wordnet,seashell.n.01 -> covering.n.01 (4/5 labeled THINGS concepts),other,other:seashell
@@ -637,11 +637,11 @@ sheet,False,household,clothing,wordnet,sheet.n.03 -> commodity.n.01 (85/110 labe
 shelf,False,furniture_rooms,furniture,exact,shelf,furniture,furniture
 ship,False,vehicles,vehicle,exact,ship,vehicle,vehicle
 shirt,True,clothing,clothing,exact,shirt,clothing,clothing
-shoe,True,clothing,clothing,exact,shoe,clothing,clothing
+shoe,False,clothing,clothing,exact,shoe,clothing,clothing
 shoe rack,False,furniture_rooms,furniture,wordnet,rack.n.05 -> support.n.10 (3/6 labeled THINGS concepts),furniture,furniture
-shopping cart,True,household,container,exact,shopping_cart,container,container
+shopping cart,True,household,vehicle,domain review (final),shopping_cart,vehicle,vehicle
 shorts,False,clothing,clothing,exact,shorts,clothing,clothing
-shovel,True,outside,tool,exact,shovel,tool,tool
+shovel,False,outside,tool,exact,shovel,tool,tool
 shower curtain,True,household,home decor,hand (provisional),"shower_curtain.n.01 -> protective_covering.n.01: no majority ([('home decor', 4), ('part of car', 3)])",home decor,home decor
 shower head,False,household,,none,"showerhead.n.01 -> artifact.n.01: no majority ([('clothing', 116), ('tool', 114)])",other,other:shower head
 shutter,False,furniture_rooms,,none,"shutter.n.02 -> protective_covering.n.01: no majority ([('home decor', 4), ('part of car', 3)])",other,other:shutter
@@ -664,12 +664,12 @@ snack,False,food_drink,food,exact,snack,food,food
 snake,False,animals,,none,"snake.n.05 -> object.n.01: no majority ([('animal', 173), ('clothing', 117)])",other,other:snake
 snow,False,outside,,none,"snow.n.02 -> object.n.01: no majority ([('animal', 173), ('clothing', 117)])",other,other:snow
 snowman,False,outside,home decor,wordnet,snowman.n.01 -> representation.n.02 (3/3 labeled THINGS concepts),home decor,home decor
-soap,False,household,office supply,wordnet,soap.n.01 -> material.n.01 (3/6 labeled THINGS concepts),office supply,office supply
+soap,False,household,office supply,wordnet,soap.n.01 -> material.n.01 (3/6 labeled THINGS concepts),other,other:soap
 soap dispenser,False,household,container,wordnet,soap_dispenser.n.01 -> container.n.01 (83/127 labeled THINGS concepts),container,container
 sock,True,clothing,clothing,exact,sock,clothing,clothing
 socket,False,furniture_rooms,,hand (provisional),socket.n.03 -> part.n.02 (3/5 labeled THINGS concepts),other,other:socket
 soda can,False,food_drink,container,wordnet,soda_can.n.01 -> container.n.01 (83/127 labeled THINGS concepts),container,container
-soil,False,outside,office supply,wordnet,soil.n.02 -> material.n.01 (3/6 labeled THINGS concepts),office supply,office supply
+soil,False,outside,office supply,wordnet,soil.n.02 -> material.n.01 (3/6 labeled THINGS concepts),other,other:soil
 soundbar,False,household,,none,no WordNet sense,other,other:soundbar
 soup,True,food_drink,food,exact,soup,food,food
 spaghetti,False,food_drink,food,exact,spaghetti,food,food
@@ -689,14 +689,14 @@ squirrel,False,animals,animal,exact,squirrel,animal,animal
 stacking ring,False,toys,home decor,wordnet,ring.n.02 -> shape.n.02 (2/3 labeled THINGS concepts),home decor,home decor
 stair,False,furniture_rooms,furniture,wordnet,step.n.04 -> support.n.10 (3/6 labeled THINGS concepts),furniture,furniture
 stand,False,furniture_rooms,furniture,mapped,{'furniture': 1},furniture,furniture
-stapler,False,household,office supply,exact,stapler,office supply,office supply
+stapler,False,household,office supply,exact,stapler,other,other:stapler
 star,False,outside,,hand (provisional),star.n.05 -> shape.n.02 (2/3 labeled THINGS concepts),other,other:star
 starfish,True,animals,animal,exact,starfish,animal,animal
 statue,False,household,home decor,exact,statue,home decor,home decor
 steering wheel,False,vehicles,part of car,exact,steering_wheel,other,other:steering wheel
 step,False,furniture_rooms,furniture,wordnet,step.n.04 -> support.n.10 (3/6 labeled THINGS concepts),furniture,furniture
-stick,True,outside,,hand (provisional),"{'weapon': 1, 'medical equipment': 2}",other,other:stick
-sticker,False,household,office supply,hand (provisional),gummed_label.n.01 -> abstraction.n.06 (18/33 labeled THINGS concepts),office supply,office supply
+stick,False,outside,,hand (provisional),"{'weapon': 1, 'medical equipment': 2}",other,other:stick
+sticker,False,household,office supply,hand (provisional),gummed_label.n.01 -> abstraction.n.06 (18/33 labeled THINGS concepts),other,other:sticker
 sticker sheet,False,toys,sports equipment,wordnet,sheet.n.06 -> sheet.n.06 (6/7 labeled THINGS concepts),other,other:sticker sheet
 stocking,False,clothing,clothing,exact,stockings,clothing,clothing
 stool,False,furniture_rooms,furniture,exact,stool,furniture,furniture
@@ -707,8 +707,8 @@ strainer,True,household,tool,exact,strainer,tool,tool
 strap,False,household,tool,wordnet,strap.n.01 -> implement.n.01 (71/97 labeled THINGS concepts),tool,tool
 straw,False,household,tool,hand (provisional),"straw.n.04 -> tube.n.01: no majority ([('weapon', 1), ('part of car', 1)])",tool,tool
 strawberry,False,food_drink,food,exact,strawberry,food,food
-street light,False,outside,,none,"streetlight.n.01 -> lamp.n.01: no majority ([('home decor', 1), ('tool', 1)])",other,other:street light
-streetlight,False,outside,,none,"streetlight.n.01 -> lamp.n.01: no majority ([('home decor', 1), ('tool', 1)])",other,other:streetlight
+street light,False,outside,,none,"streetlight.n.01 -> lamp.n.01: no majority ([('home decor', 1), ('medical equipment', 1)])",other,other:street light
+streetlight,False,outside,,none,"streetlight.n.01 -> lamp.n.01: no majority ([('home decor', 1), ('medical equipment', 1)])",other,other:streetlight
 string,False,household,,none,"string.n.01 -> line.n.18: no majority ([('sports equipment', 1), ('clothing', 1)])",other,other:string
 string light,False,household,part of car,wordnet,light.n.02 -> source_of_illumination.n.01 (2/4 labeled THINGS concepts),other,other:string light
 stroller,False,vehicles,vehicle,exact,stroller,vehicle,vehicle
@@ -722,20 +722,20 @@ sweatshirt,False,clothing,clothing,hand (provisional),sweatshirt.n.01 -> sweater
 swing,False,outside,part of car,wordnet,swing.n.02 -> mechanical_device.n.01 (4/8 labeled THINGS concepts),other,other:swing
 switch,False,household,,none,"switch.n.01 -> mechanism.n.05: no majority ([('part of car', 5), ('tool', 3)])",other,other:switch
 table,True,furniture_rooms,furniture,exact,table,furniture,furniture
-table runner,False,household,clothing,wordnet,runner.n.08 -> covering.n.02 (94/114 labeled THINGS concepts),clothing,clothing
+table runner,False,household,furniture,wordnet,runner.n.08 -> furnishing.n.02 (28/33 labeled THINGS concepts),furniture,furniture
 tablecloth,False,household,home decor,hand (provisional),tablecloth.n.01 -> commodity.n.01 (85/110 labeled THINGS concepts),home decor,home decor
 tablet,False,household,electronic device,exact,tablet,electronic device,electronic device
 tableware,False,household,tool,wordnet,tableware.n.01 -> tableware.n.01 (3/6 labeled THINGS concepts),tool,tool
 tag,False,household,drink,wordnet,tag.n.01 -> abstraction.n.06 (18/33 labeled THINGS concepts),other,other:tag
 tank top,False,clothing,clothing,hand (provisional),tank_top.n.01 -> shirt.n.01 (4/4 labeled THINGS concepts),clothing,clothing
-tape,False,household,office supply,exact,tape,office supply,office supply
+tape,False,household,office supply,exact,tape,other,other:tape
 tapestry,False,household,home decor,exact,tapestry,home decor,home decor
 tarp,False,household,clothing,wordnet,tarpaulin.n.01 -> fabric.n.01 (3/5 labeled THINGS concepts),clothing,clothing
 tattoo,False,body_parts,home decor,wordnet,tattoo.n.02 -> decoration.n.01 (5/10 labeled THINGS concepts),home decor,home decor
 teapot,True,household,container,exact,teapot,container,container
-teddy bear,True,animals,toy,exact,teddy_bear,other,other:teddy bear
+teddy bear,True,animals,toy,domain review (final),teddy_bear,other,other:teddy bear
 television,False,furniture_rooms,electronic device,hand (provisional),television_receiver.n.01 -> electronic_equipment.n.01 (10/10 labeled THINGS concepts),electronic device,electronic device
-tent,True,toys,container,exact,tent,container,container
+tent,True,toys,tool,domain review (final),tent,tool,tool
 text,False,other,drink,wordnet,text.n.01 -> abstraction.n.06 (18/33 labeled THINGS concepts),other,other:text
 thermos,False,household,container,exact,thermos,container,container
 thermostat,False,household,,none,"thermostat.n.01 -> mechanism.n.05: no majority ([('part of car', 5), ('tool', 3)])",other,other:thermostat
@@ -745,16 +745,16 @@ timer,False,household,tool,exact,timer,tool,tool
 tissue,False,household,,hand (provisional),tissue.n.02 -> paper.n.01 (2/3 labeled THINGS concepts),other,other:tissue
 tissue box,False,household,container,hand (provisional),box.n.01 -> box.n.01 (9/9 labeled THINGS concepts),container,container
 toast,False,food_drink,food,exact,toast,food,food
-toaster,True,household,electronic device,exact,toaster,electronic device,electronic device
+toaster,False,household,electronic device,exact,toaster,electronic device,electronic device
 toaster oven,False,furniture_rooms,electronic device,exact,toaster_oven,electronic device,electronic device
 toe,False,body_parts,body part,exact,toe,other,other:toe
 toilet,False,furniture_rooms,furniture,hand (provisional),"toilet.n.02 -> artifact.n.01: no majority ([('clothing', 116), ('tool', 114)])",furniture,furniture
-toilet paper,True,household,,hand (provisional),toilet_tissue.n.01 -> paper.n.01 (2/3 labeled THINGS concepts),other,other:toilet paper
+toilet paper,False,household,,hand (provisional),toilet_tissue.n.01 -> paper.n.01 (2/3 labeled THINGS concepts),other,other:toilet paper
 toilet paper roll,False,household,home decor,wordnet,roll.n.11 -> shape.n.02 (2/3 labeled THINGS concepts),home decor,home decor
 tomato,False,food_drink,food,exact,tomato,food,food
 tongs,False,household,tool,exact,tongs,tool,tool
 toothbrush,False,household,tool,hand (provisional),toothbrush.n.01 -> implement.n.01 (71/97 labeled THINGS concepts),tool,tool
-toothpaste,False,household,office supply,wordnet,toothpaste.n.01 -> material.n.01 (3/6 labeled THINGS concepts),office supply,office supply
+toothpaste,False,household,office supply,wordnet,toothpaste.n.01 -> material.n.01 (3/6 labeled THINGS concepts),other,other:toothpaste
 top,False,clothing,clothing,wordnet,top.n.10 -> woman's_clothing.n.01 (3/3 labeled THINGS concepts),clothing,clothing
 tortilla,False,food_drink,food,exact,tortilla,food,food
 tote bag,False,household,container,wordnet,carryall.n.01 -> bag.n.01 (7/10 labeled THINGS concepts),container,container
@@ -763,11 +763,11 @@ towel rack,False,household,furniture,wordnet,towel_rack.n.01 -> rack.n.01 (2/3 l
 towel ring,False,household,clothing,wordnet,towel_ring.n.01 -> band.n.07 (4/6 labeled THINGS concepts),clothing,clothing
 track,False,toys,,none,no WordNet sense,other,other:track
 tractor,True,vehicles,vehicle,exact,tractor,vehicle,vehicle
-train,True,vehicles,vehicle,exact,train,vehicle,vehicle
+train,False,vehicles,vehicle,exact,train,vehicle,vehicle
 train track,False,toys,,none,"track.n.03 -> artifact.n.01: no majority ([('clothing', 116), ('tool', 114)])",other,other:train track
 trampoline,False,toys,sports equipment,exact,trampoline,other,other:trampoline
 trash can,True,household,container,exact,trashcan,container,container
-tray,True,household,container,hand (provisional),tray.n.01 -> receptacle.n.01 (3/3 labeled THINGS concepts),container,container
+tray,True,household,container,domain review (final),tray.n.01 -> receptacle.n.01 (3/3 labeled THINGS concepts),container,container
 tree,False,outside,plant,exact,tree,other,other:tree
 triangle,False,other,musical instrument,exact,triangle,other,other:triangle
 tricycle,True,vehicles,vehicle,exact,tricycle,vehicle,vehicle
@@ -779,7 +779,7 @@ tupperware,False,household,container,exact,tupperware,container,container
 turtle,True,animals,animal,exact,turtle,animal,animal
 tv stand,False,furniture_rooms,furniture,hand (provisional),stand.n.04 -> table.n.02 (6/7 labeled THINGS concepts),furniture,furniture
 ukulele,False,toys,musical instrument,exact,ukulele,other,other:ukulele
-umbrella,True,household,clothing,hand (provisional),"umbrella.n.01 -> protective_covering.n.01: no majority ([('home decor', 4), ('part of car', 3)])",clothing,clothing
+umbrella,True,household,tool,domain review (final),"umbrella.n.01 -> protective_covering.n.01: no majority ([('home decor', 4), ('part of car', 3)])",tool,tool
 underwear,False,clothing,clothing,exact,underwear,clothing,clothing
 unicorn,False,animals,,none,no WordNet sense,other,other:unicorn
 utensil,True,household,tool,hand (provisional),"{'electronic device': 1, 'container': 1, 'tool': 2}",tool,tool
@@ -787,7 +787,7 @@ utensil holder,False,household,home decor,wordnet,holder.n.01 -> holding_device.
 utility pole,False,other,sports equipment,wordnet,pole.n.01 -> rod.n.01 (2/3 labeled THINGS concepts),other,other:utility pole
 vacuum cleaner,True,furniture_rooms,electronic device,exact,vacuum,electronic device,electronic device
 van,False,vehicles,vehicle,exact,van,vehicle,vehicle
-vase,True,household,home decor,exact,vase,home decor,home decor
+vase,False,household,home decor,exact,vase,home decor,home decor
 vegetable,True,food_drink,food,exact,vegetable,food,food
 vent,False,furniture_rooms,,hand (provisional),"vent.n.01 -> artifact.n.01: no majority ([('clothing', 116), ('tool', 114)])",other,other:vent
 vest,False,clothing,clothing,name,vest,clothing,clothing
@@ -795,13 +795,13 @@ video game,False,toys,drink,wordnet,computer_game.n.01 -> abstraction.n.06 (18/3
 waffle,False,other,food,exact,waffle,food,food
 wagon,False,vehicles,vehicle,name,wagon,vehicle,vehicle
 walker,False,household,medical equipment,name,walker1,other,other:walker
-wall decal,False,other,office supply,wordnet,decal.n.01 -> paper.n.01 (2/3 labeled THINGS concepts),office supply,office supply
+wall decal,False,other,office supply,wordnet,decal.n.01 -> paper.n.01 (2/3 labeled THINGS concepts),other,other:wall decal
 wall hanging,False,household,home decor,wordnet,hanging.n.01 -> decoration.n.01 (5/10 labeled THINGS concepts),home decor,home decor
 wallet,True,household,container,exact,wallet,container,container
 wardrobe,False,furniture_rooms,furniture,wordnet,wardrobe.n.01 -> furniture.n.01 (28/31 labeled THINGS concepts),furniture,furniture
 washing machine,True,furniture_rooms,electronic device,exact,washing_machine,electronic device,electronic device
 watch,True,household,clothing,exact,watch,clothing,clothing
-water,False,food_drink,office supply,wordnet,water.n.01 -> material.n.01 (3/6 labeled THINGS concepts),office supply,office supply
+water,False,food_drink,office supply,wordnet,water.n.01 -> material.n.01 (3/6 labeled THINGS concepts),other,other:water
 water dispenser,False,household,container,wordnet,dispenser.n.01 -> container.n.01 (83/127 labeled THINGS concepts),container,container
 water gun,False,other,toy,exact,squirt_gun,other,other:water gun
 water table,False,other,,none,no WordNet sense,other,other:water table
@@ -809,7 +809,7 @@ watering can,False,household,tool,exact,watering_can,tool,tool
 watermelon,False,food_drink,food,exact,watermelon,food,food
 weed,False,other,plant,exact,weed,other,other:weed
 whale,False,animals,animal,exact,whale,animal,animal
-wheel,True,household,part of car,exact,wheel,other,other:wheel
+wheel,True,household,part of car,domain review (final),wheel,other,other:wheel
 whisk,False,household,tool,exact,whisk,tool,tool
 whiteboard,False,household,,none,no WordNet sense,other,other:whiteboard
 window,False,furniture_rooms,,hand (provisional),"window.n.01 -> framework.n.03: no majority ([('furniture', 2), ('home decor', 1)])",other,other:window
@@ -818,7 +818,7 @@ wine glass,False,other,container,exact,wineglass,container,container
 wipe,False,household,,none,no WordNet sense,other,other:wipe
 wire,False,household,,none,"wire.n.02 -> device.n.01: no majority ([('electronic device', 36), ('musical instrument', 33)])",other,other:wire
 woman,False,people,,person,people are not a domain,people,people
-wood,False,other,office supply,wordnet,wood.n.01 -> material.n.01 (3/6 labeled THINGS concepts),office supply,office supply
+wood,False,other,office supply,wordnet,wood.n.01 -> material.n.01 (3/6 labeled THINGS concepts),other,other:wood
 wood chip,False,outside,body part,wordnet,bit.n.02 -> part.n.03 (30/30 labeled THINGS concepts),other,other:wood chip
 wrapper,False,household,clothing,wordnet,wrapping.n.01 -> covering.n.02 (94/114 labeled THINGS concepts),clothing,clothing
 wreath,False,household,home decor,name,wreath,home decor,home decor

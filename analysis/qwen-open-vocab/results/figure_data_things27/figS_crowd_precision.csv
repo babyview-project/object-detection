@@ -1,0 +1,182 @@
+category,domain,precision,ci_lo,ci_hi,kept,status,precision_ds,keep_strict
+building,other,0.833,0.733,0.925,False,"passed, excluded (outdoor)",0.852,True
+plate,container,0.823,0.722,0.913,True,kept,0.794,True
+hamper,container,0.819,0.736,0.897,True,kept,0.873,True
+trash can,container,0.818,0.712,0.912,True,kept,0.791,True
+oven,electronic device,0.792,0.7,0.875,True,kept,0.792,True
+truck,vehicle,0.783,0.663,0.888,True,kept,0.722,True
+wallet,container,0.78,0.687,0.86,True,kept,0.779,True
+plant,other,0.777,0.643,0.893,True,kept,0.751,True
+doormat,home decor,0.775,0.658,0.875,True,kept,0.803,True
+jeans,clothing,0.772,0.658,0.878,True,kept,0.785,True
+tray,container,0.767,0.658,0.867,True,kept,0.763,True
+guitar,other,0.767,0.633,0.883,True,kept,0.753,True
+tiger,animal,0.758,0.653,0.853,True,kept,0.743,True
+garment,clothing,0.758,0.642,0.867,True,kept,0.729,True
+scarf,clothing,0.753,0.658,0.84,True,kept,0.75,True
+blanket,home decor,0.748,0.63,0.858,True,kept,0.687,True
+purse,clothing,0.745,0.632,0.85,True,kept,0.674,True
+wheel,other,0.742,0.617,0.858,True,kept,0.73,True
+pizza,food,0.742,0.639,0.842,True,kept,0.757,True
+pan,tool,0.731,0.622,0.833,True,kept,0.758,True
+cabinet,furniture,0.728,0.611,0.836,True,kept,0.777,True
+tent,tool,0.725,0.628,0.817,True,kept,0.632,True
+shirt,clothing,0.72,0.633,0.802,True,kept,0.701,True
+owl,animal,0.717,0.6,0.817,True,kept,0.732,True
+appliance,electronic device,0.717,0.608,0.817,True,kept,0.7,True
+necklace,clothing,0.717,0.583,0.833,True,kept,0.71,True
+light,electronic device,0.717,0.567,0.85,True,kept,0.726,True
+container,container,0.717,0.617,0.808,True,kept,0.742,True
+keyboard,electronic device,0.713,0.592,0.825,True,kept,0.659,True
+post,other,0.71,0.618,0.798,True,kept,0.621,True
+dishwasher,electronic device,0.708,0.592,0.817,True,kept,0.733,True
+orange,food,0.708,0.585,0.823,True,kept,0.673,True
+washing machine,electronic device,0.708,0.583,0.825,True,kept,0.694,True
+helmet,other,0.706,0.583,0.819,True,kept,0.722,True
+cloth,tool,0.705,0.588,0.81,True,kept,0.7,True
+glass,container,0.703,0.575,0.822,True,kept,0.644,True
+mirror,home decor,0.7,0.558,0.833,True,kept,0.721,True
+curtain,home decor,0.697,0.562,0.82,True,kept,0.661,False
+microphone,electronic device,0.695,0.575,0.808,True,kept,0.664,False
+towel,home decor,0.694,0.564,0.817,True,kept,0.694,False
+pole,other,0.692,0.583,0.8,True,kept,0.672,False
+basket,container,0.692,0.567,0.808,True,kept,0.684,False
+potato,food,0.69,0.567,0.807,True,kept,0.647,False
+pig,animal,0.683,0.567,0.792,True,kept,0.677,False
+microwave,electronic device,0.682,0.55,0.805,True,kept,0.684,False
+bear,animal,0.68,0.57,0.785,True,kept,0.571,False
+vacuum cleaner,electronic device,0.677,0.595,0.753,True,kept,0.663,False
+stove,electronic device,0.675,0.55,0.792,True,kept,0.633,False
+bus,vehicle,0.675,0.558,0.783,True,kept,0.648,False
+decoration,home decor,0.675,0.575,0.767,True,kept,0.651,False
+paper towel,tool,0.675,0.542,0.8,True,kept,0.659,False
+board,tool,0.673,0.543,0.795,True,kept,0.616,False
+table,furniture,0.673,0.545,0.788,True,kept,0.605,False
+belt,clothing,0.672,0.547,0.79,True,kept,0.588,False
+shopping cart,vehicle,0.672,0.558,0.775,True,kept,0.731,False
+bottle,container,0.67,0.568,0.773,True,kept,0.523,False
+sink,furniture,0.669,0.536,0.794,True,kept,0.686,False
+cow,animal,0.668,0.533,0.797,True,kept,0.652,False
+pen,other,0.668,0.542,0.787,True,kept,0.613,False
+boot,clothing,0.667,0.517,0.808,True,kept,0.671,False
+bicycle,vehicle,0.667,0.533,0.792,True,kept,0.652,False
+monkey,animal,0.667,0.542,0.783,True,kept,0.626,False
+heater,electronic device,0.658,0.55,0.767,True,kept,0.661,False
+teddy bear,other,0.658,0.533,0.775,True,kept,0.618,False
+fish,animal,0.658,0.517,0.789,True,kept,0.601,False
+starfish,animal,0.658,0.517,0.792,True,kept,0.604,False
+dress,clothing,0.658,0.525,0.783,True,kept,0.669,False
+frog,animal,0.653,0.56,0.747,True,kept,0.551,False
+umbrella,tool,0.65,0.517,0.775,True,kept,0.615,False
+vegetable,food,0.65,0.525,0.767,True,kept,0.662,False
+backpack,container,0.65,0.52,0.772,True,kept,0.583,False
+refrigerator,electronic device,0.642,0.517,0.767,True,kept,0.615,False
+radio,electronic device,0.642,0.517,0.758,True,kept,0.579,False
+laptop,electronic device,0.642,0.503,0.778,True,kept,0.605,False
+glasses,clothing,0.642,0.508,0.775,True,kept,0.638,False
+binder,other,0.637,0.523,0.743,True,kept,0.543,False
+can,container,0.637,0.497,0.77,True,kept,0.565,False
+jug,container,0.633,0.533,0.733,True,kept,0.614,False
+ball,other,0.633,0.483,0.775,True,kept,0.58,False
+tractor,vehicle,0.633,0.5,0.758,True,kept,0.622,False
+balloon,other,0.633,0.492,0.767,True,kept,0.626,False
+fan,electronic device,0.63,0.5,0.758,True,kept,0.503,False
+piano,other,0.625,0.5,0.75,True,kept,0.585,False
+lion,animal,0.625,0.492,0.75,True,kept,0.59,False
+jar,container,0.625,0.5,0.744,True,kept,0.685,False
+scale,tool,0.625,0.5,0.75,True,kept,0.576,False
+basketball,other,0.625,0.475,0.767,True,kept,0.582,False
+sign,other,0.622,0.486,0.753,True,kept,0.599,False
+pillow,home decor,0.617,0.492,0.733,True,kept,0.554,False
+printer,electronic device,0.617,0.514,0.719,True,kept,0.602,False
+coat,clothing,0.617,0.478,0.758,True,kept,0.612,False
+turtle,animal,0.615,0.5,0.727,True,kept,0.499,False
+bubble,other,0.613,0.472,0.755,True,kept,0.543,False
+drum,other,0.611,0.467,0.75,True,kept,0.623,False
+chair,furniture,0.611,0.481,0.742,True,kept,0.634,False
+rug,home decor,0.61,0.52,0.693,True,kept,0.564,False
+salt shaker,container,0.608,0.483,0.733,True,kept,0.563,False
+closet,furniture,0.608,0.483,0.725,True,kept,0.579,False
+controller,electronic device,0.608,0.467,0.75,True,kept,0.57,False
+phone,electronic device,0.608,0.475,0.742,True,kept,0.646,False
+cup,container,0.608,0.465,0.745,True,kept,0.517,False
+broom,tool,0.608,0.467,0.742,True,kept,0.551,False
+rabbit,animal,0.6,0.472,0.725,True,kept,0.568,False
+bucket,container,0.6,0.45,0.75,True,kept,0.581,False
+speaker,electronic device,0.6,0.475,0.717,True,kept,0.64,False
+couch,furniture,0.6,0.475,0.725,True,kept,0.567,False
+sock,clothing,0.598,0.465,0.723,True,kept,0.54,False
+skirt,clothing,0.594,0.464,0.719,True,kept,0.608,False
+box,container,0.592,0.483,0.692,True,kept,0.574,False
+camera,electronic device,0.592,0.458,0.725,True,kept,0.597,False
+watch,clothing,0.592,0.45,0.725,True,kept,0.543,False
+apron,clothing,0.592,0.483,0.692,True,kept,0.527,False
+chicken,animal,0.592,0.467,0.709,True,kept,0.522,False
+crate,container,0.592,0.475,0.708,True,kept,0.545,False
+dumbbell,other,0.589,0.458,0.717,True,kept,0.592,False
+remote control,electronic device,0.587,0.47,0.703,True,kept,0.505,False
+strainer,tool,0.586,0.45,0.717,True,kept,0.566,False
+eraser,other,0.583,0.458,0.7,True,kept,0.529,False
+hat,clothing,0.583,0.442,0.717,True,kept,0.562,False
+soup,food,0.583,0.467,0.7,True,kept,0.533,False
+cardigan,clothing,0.583,0.467,0.7,True,kept,0.542,False
+stick,other,0.581,0.456,0.7,False,"passed, excluded (outdoor)",0.559,False
+tripod,tool,0.575,0.458,0.683,True,kept,0.517,False
+sheep,animal,0.575,0.45,0.7,True,kept,0.518,False
+desk,furniture,0.572,0.425,0.711,True,kept,0.55,False
+filing cabinet,furniture,0.569,0.467,0.672,True,kept,0.528,False
+tricycle,vehicle,0.567,0.442,0.7,True,kept,0.48,False
+dog,animal,0.567,0.425,0.708,True,kept,0.524,False
+cat,animal,0.558,0.417,0.692,True,kept,0.515,False
+glove,clothing,0.558,0.433,0.683,True,kept,0.453,False
+pitcher,container,0.558,0.442,0.675,True,kept,0.503,False
+teapot,container,0.556,0.425,0.683,True,kept,0.552,False
+measuring cup,tool,0.55,0.433,0.667,True,kept,0.517,False
+bed,furniture,0.55,0.442,0.658,True,kept,0.502,False
+spoon,tool,0.55,0.425,0.675,True,kept,0.519,False
+knife,tool,0.547,0.402,0.687,True,kept,0.502,False
+ice cream,food,0.545,0.412,0.673,True,kept,0.469,False
+clock,home decor,0.542,0.403,0.681,True,kept,0.498,False
+ladle,tool,0.542,0.417,0.667,True,kept,0.54,False
+hammer,tool,0.542,0.392,0.683,True,kept,0.502,False
+mop,tool,0.539,0.428,0.65,True,kept,0.488,False
+envelope,other,0.533,0.408,0.65,True,kept,0.468,False
+bread,food,0.533,0.4,0.658,True,kept,0.461,False
+bag,container,0.531,0.383,0.672,True,kept,0.476,False
+utensil,tool,0.531,0.414,0.644,True,kept,0.496,False
+paintbrush,tool,0.527,0.402,0.65,True,kept,0.426,False
+cucumber,food,0.519,0.406,0.633,True,kept,0.485,False
+shower curtain,home decor,0.515,0.382,0.647,True,kept,0.432,False
+penguin,animal,0.514,0.392,0.639,True,kept,0.43,False
+sandwich,food,0.508,0.392,0.625,True,kept,0.433,False
+fire truck,vehicle,0.506,0.378,0.636,True,kept,0.459,False
+pot,container,0.503,0.381,0.622,True,kept,0.473,False
+toaster,electronic device,0.495,0.383,0.61,False,below .50,0.375,False
+elephant,animal,0.494,0.347,0.639,False,below .50,0.479,False
+coffee maker,electronic device,0.486,0.339,0.631,False,below .50,0.496,False
+duck,animal,0.483,0.344,0.622,False,below .50,0.473,False
+computer mouse,electronic device,0.483,0.333,0.642,False,below .50,0.497,False
+goat,animal,0.475,0.333,0.617,False,below .50,0.466,False
+boat,vehicle,0.465,0.37,0.563,False,below .50,0.301,False
+vase,home decor,0.458,0.342,0.583,False,below .50,0.412,False
+bird,animal,0.458,0.317,0.608,False,below .50,0.375,False
+bench,furniture,0.458,0.333,0.583,False,below .50,0.398,False
+cracker,food,0.45,0.35,0.55,False,below .50,0.363,False
+car,vehicle,0.444,0.292,0.603,False,below .50,0.4,False
+train,vehicle,0.442,0.342,0.542,False,below .50,0.344,False
+apple,food,0.439,0.311,0.569,False,below .50,0.415,False
+fruit,food,0.433,0.3,0.567,False,below .50,0.384,False
+banana,food,0.425,0.303,0.556,False,below .50,0.344,False
+clip,other,0.414,0.258,0.569,False,below .50,0.387,False
+screwdriver,tool,0.4,0.258,0.542,False,below .50,0.342,False
+toilet paper,other,0.392,0.25,0.533,False,below .50,0.361,False
+gun,other,0.386,0.267,0.511,False,below .50,0.302,False
+racket,other,0.378,0.248,0.517,False,below .50,0.292,False
+cap,clothing,0.367,0.242,0.492,False,below .50,0.317,False
+shovel,tool,0.367,0.233,0.508,False,below .50,0.307,False
+candle,home decor,0.358,0.244,0.478,False,below .50,0.281,False
+hair dryer,electronic device,0.358,0.242,0.483,False,below .50,0.31,False
+sandal,clothing,0.347,0.225,0.478,False,below .50,0.319,False
+shoe,clothing,0.342,0.208,0.483,False,below .50,0.278,False
+airplane,vehicle,0.333,0.2,0.475,False,below .50,0.266,False
+screw,tool,0.267,0.167,0.375,False,below .50,0.154,False

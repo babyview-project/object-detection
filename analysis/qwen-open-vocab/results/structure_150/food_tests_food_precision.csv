@@ -1,0 +1,10 @@
+category,domain,precision
+sandwich,food,0.508
+cucumber,food,0.519
+bread,food,0.533
+ice cream,food,0.545
+soup,food,0.583
+vegetable,food,0.65
+potato,food,0.69
+orange,food,0.708
+pizza,food,0.742

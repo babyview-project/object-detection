@@ -4,7 +4,7 @@
 Why: the 1,000-frame gold set covers BabyView only, and most heavily depicted categories have < 5 boxes in it. This audit
 checks, per category and dataset, (1) whether Qwen's name is right and (2) whether the object is real or depicted.
 
-Categories: every core category (data/included_categories_qwen_core.txt) that is >= 30% depicted in BabyView or VEDB
+Categories: every core category (data/included_categories_qwen_core182.txt) that is >= 30% depicted in BabyView or VEDB
 (analysis/qwen-open-vocab/results/crossdataset_renamed/depiction_gap_bv_vs_vedb.csv), plus the core categories the gold
 set flagged as weakest (cat, teddy bear, coat, fish, pig, car). Boxes: N per category and dataset, drawn at random from
 all of Qwen's boxes for the category (renamed labels; VEDB adults), spread over children / sessions (round-robin over
@@ -47,7 +47,7 @@ MAGENTA = (236, 0, 140)
 
 
 def categories() -> list[str]:
-    core = [l.strip() for l in open(REPO / "data" / "included_categories_qwen_core.txt") if l.strip()]
+    core = [l.strip() for l in open(REPO / "data" / "included_categories_qwen_core182.txt") if l.strip()]
     g = pd.read_csv(Q / "results" / "crossdataset_renamed" / "depiction_gap_bv_vs_vedb.csv").set_index("category").reindex(core)
     dep = g[(g.bv_depicted >= MIN_DEPICTED) | (g.vedb_depicted >= MIN_DEPICTED)].index
     return sorted(set(dep) | (set(WEAK) & set(core)))

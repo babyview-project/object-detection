@@ -1,0 +1,11 @@
+category,weighted_count,precision,cdi_semantic
+lamp,202657.7259,0.7833,household
+toy,167427.4743,0.9833,toys
+chair,160155.3747,0.9133,furniture_rooms
+cup,154830.4,0.8,household
+table,145845.1962,0.8833,furniture_rooms
+bottle,117648.7248,0.8133,household
+bowl,113392.1308,0.8333,household
+couch,113312.2425,0.9267,furniture_rooms
+pillow,101183.07999999999,0.82,household
+hand,97457.9828,0.9433,body_parts

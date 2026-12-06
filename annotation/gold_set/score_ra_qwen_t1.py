@@ -206,6 +206,8 @@ def main():
     pd.DataFrame([{"batch": k, **measures(g)} for k, g in B_nobp.groupby("batch")]).to_csv(OUT / "by_rater_batch_no_body_parts.csv", index=False)
     mm = B[B.outcome == "matched"]
     pd.crosstab(mm.q_format, mm.ra_format, margins=True).to_csv(OUT / "format_confusion.csv")
+    nb = mm[~(mm.q_name.isin(BODY_PARTS) | mm.ra_name.isin(BODY_PARTS))]       # body parts left out (privacy; manuscript)
+    pd.crosstab(nb.q_format, nb.ra_format, margins=True).to_csv(OUT / "format_confusion_no_body_parts.csv")
     q = B[B.outcome != "added"].assign(kept=lambda x: x.outcome == "matched")
     by = q.groupby(q.q_name.map(nm)).agg(qwen_boxes=("kept", "size"), precision=("kept", "mean"))
     added = B[B.outcome == "added"].groupby(B.ra_name.map(nm)).size().rename("added")

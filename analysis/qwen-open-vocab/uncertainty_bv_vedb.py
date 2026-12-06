@@ -49,11 +49,12 @@ fr = pd.read_csv(D / "frames.csv.gz", dtype={"unit": str})
 pres = pd.read_csv(D / "presence.csv.gz", dtype={"unit": str})
 fr = fr[(fr.dataset == "vedb") | fr.age_bin.isin(BINS)]
 pres = pres[(pres.dataset == "vedb") | pres.age_bin.isin(BINS)]
+pres = pres[pres.category.map(lambda c: CORE_MODE != "core" or c in CORE)]   # QOV_CATS=core: main set only
 fr["dep_share"] = fr.n_depicted / fr.n_obj.clip(lower=1)
 
 
 # ---- scene statistics -------------------------------------------------------------------------------------------------
-M1 = ["n_obj", "n_distinct", "n_person", "n_hand", "n_face", "dep_share", "n_screen", "median_area", "mean_cy"]
+M1 = ["n_obj", "n_distinct", "n_person", "dep_share", "n_screen", "median_area", "mean_cy"]
 rows, units = [], []
 for scope, f0 in (("all frames", fr), ("home-scene frames", fr[fr.home])):
     for g in GROUPS + ["VEDB"]:

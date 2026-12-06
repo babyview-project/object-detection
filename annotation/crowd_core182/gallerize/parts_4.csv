@@ -1,0 +1,183 @@
+category,part,domain
+airplane,1,vehicles
+apple,3,food_drink
+appliance,2,household
+apron,2,clothing
+backpack,4,clothing
+bag,3,household
+ball,1,toys
+balloon,1,toys
+banana,3,food_drink
+basket,1,household
+basketball,2,toys
+bathtub,1,furniture_rooms
+bear,4,animals
+bed,1,furniture_rooms
+belt,4,clothing
+bench,1,furniture_rooms
+bicycle,2,vehicles
+binder,4,household
+bird,1,animals
+blanket,4,household
+board,4,household
+boat,4,vehicles
+boot,1,clothing
+bottle,4,household
+box,2,household
+bread,1,food_drink
+broom,1,household
+bubble,4,toys
+bucket,1,household
+building,1,outside
+bus,1,vehicles
+cabinet,3,furniture_rooms
+camera,2,household
+can,4,household
+candle,3,household
+cap,1,clothing
+car,3,vehicles
+cardigan,2,clothing
+cat,1,animals
+chair,3,furniture_rooms
+chicken,1,animals
+clip,3,household
+clock,3,household
+closet,2,furniture_rooms
+cloth,4,household
+coat,3,clothing
+coffee maker,3,household
+computer mouse,1,household
+container,2,household
+controller,2,toys
+couch,2,furniture_rooms
+cow,4,animals
+cracker,2,food_drink
+crate,2,household
+cucumber,3,food_drink
+cup,4,household
+curtain,4,furniture_rooms
+decoration,1,household
+desk,3,furniture_rooms
+dishwasher,2,furniture_rooms
+dog,1,animals
+doormat,1,household
+dress,2,clothing
+drum,3,toys
+duck,3,animals
+dumbbell,3,household
+elephant,3,animals
+envelope,1,household
+eraser,2,household
+fan,4,household
+filing cabinet,3,furniture_rooms
+fire truck,3,vehicles
+fish,3,animals
+frog,4,animals
+fruit,1,food_drink
+garment,1,clothing
+glass,3,household
+glasses,2,household
+glove,2,clothing
+goat,1,animals
+guitar,1,household
+gun,3,toys
+hair dryer,1,household
+hammer,1,household
+hamper,3,household
+hat,1,clothing
+heater,2,furniture_rooms
+helmet,3,clothing
+ice cream,4,food_drink
+jar,3,household
+jeans,3,clothing
+jug,2,household
+keyboard,4,household
+knife,4,household
+ladle,3,household
+laptop,3,household
+light,1,household
+lion,2,animals
+measuring cup,2,household
+microphone,4,household
+microwave,4,furniture_rooms
+mirror,2,household
+monkey,2,animals
+mop,3,household
+necklace,2,clothing
+orange,4,food_drink
+oven,1,furniture_rooms
+owl,2,animals
+paintbrush,4,household
+pan,3,household
+paper towel,1,household
+pen,4,household
+penguin,3,animals
+phone,2,household
+piano,2,household
+pig,2,animals
+pillow,1,household
+pitcher,1,household
+pizza,3,food_drink
+plant,4,household
+plate,4,household
+pole,2,household
+post,4,furniture_rooms
+pot,3,household
+potato,4,food_drink
+printer,3,household
+purse,4,household
+rabbit,3,animals
+racket,4,toys
+radio,1,household
+refrigerator,1,furniture_rooms
+remote control,4,household
+rug,4,furniture_rooms
+salt shaker,1,household
+sandal,3,clothing
+sandwich,2,food_drink
+scale,2,household
+scarf,4,clothing
+screw,2,household
+screwdriver,1,household
+sheep,2,animals
+shirt,4,clothing
+shoe,1,clothing
+shopping cart,3,household
+shovel,2,outside
+shower curtain,4,household
+sign,3,household
+sink,3,furniture_rooms
+skirt,3,clothing
+sock,4,clothing
+soup,1,food_drink
+speaker,2,household
+spoon,2,household
+starfish,1,animals
+stick,3,outside
+stove,1,furniture_rooms
+strainer,3,household
+table,4,furniture_rooms
+teapot,3,household
+teddy bear,2,animals
+tent,4,toys
+tiger,4,animals
+toaster,4,household
+toilet paper,1,household
+towel,3,household
+tractor,1,vehicles
+train,2,vehicles
+trash can,4,household
+tray,1,household
+tricycle,2,vehicles
+tripod,2,household
+truck,4,vehicles
+turtle,4,animals
+umbrella,2,household
+utensil,3,household
+vacuum cleaner,4,furniture_rooms
+vase,2,household
+vegetable,2,food_drink
+wallet,4,household
+washing machine,2,furniture_rooms
+watch,2,household
+wheel,1,household

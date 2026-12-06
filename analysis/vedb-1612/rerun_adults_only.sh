@@ -151,7 +151,7 @@ sets = [set(z[f"{d}__categories"]) for d in ("bv", "vedb", "things", "lvis", "im
 live = set.intersection(*sets)
 frozen = {l.strip() for l in open(Path.cwd().parents[1] / "data" / "included_categories_qwen_core.txt") if l.strip()}
 print("core check: live", len(live), "frozen", len(frozen), "lost", sorted(frozen - live), "new", sorted(live - frozen))
-raise SystemExit(0 if live == frozen else 1)
+raise SystemExit(0 if frozen <= live else 1)   # main set (152, crowd-validated) must stay inside the live core
 EOF
   step "core set matches data/included_categories_qwen_core.txt"
   run b_core python -u build_things27_domains.py                     # THINGS-27 domains of the core categories

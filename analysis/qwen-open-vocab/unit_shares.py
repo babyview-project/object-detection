@@ -15,6 +15,9 @@ MIN_BOXES = 20
 INTRINSIC = {"picture", "photo", "drawing", "painting", "poster", "sticker", "screen", "television", "toy", "block", "puzzle",
              "puzzle piece", "doll", "teddy bear", "lego", "lego block", "stuffed animal", "figurine", "cartoon", "map", "calendar",
              "book", "picture book", "card", "tablet", "phone", "laptop", "computer monitor", "monitor"}
+# main set (data/included_categories_qwen_core.txt, 152 crowd-validated core categories): every share is computed on it
+# unless categories="all" is passed
+MAIN = [l.strip() for l in open(HERE.parents[1] / "data" / "included_categories_qwen_core.txt") if l.strip()]
 _CACHE = {}
 
 
@@ -27,7 +30,9 @@ def table():
 def per_unit(domain_of=None, categories=None, exclude_intrinsic=False, min_boxes=MIN_BOXES):
     """One row per (dataset, unit[, domain]): boxes and shares depicted / toy / picture / screen / edge (truncated)."""
     t = table()
-    if categories is not None:
+    if categories is None:
+        categories = MAIN
+    if not (isinstance(categories, str) and categories == "all"):
         t = t[t.category.isin(set(categories))]
     if exclude_intrinsic:
         t = t[~t.category.isin(INTRINSIC)]

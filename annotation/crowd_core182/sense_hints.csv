@@ -1,0 +1,19 @@
+category,hint,competing_reading,priority,shown_as,anchor,anchor_def,crowd_valid_so_far
+cap,a hat,bottle caps and lids (many Qwen crops),high,CAP (a hat),cap.n.01,a tight-fitting headdress,0.2666666666666666
+pen,for writing,playpens,high,PEN (for writing),pen.n.01,a writing implement with a point from which ink flows,0.7
+pot,a cooking pot,"flower pots, potty",high,POT (a cooking pot),pot.n.01,metal or earthenware cooking vessel that is usually round and deep; often has a handle and lid,0.4333333333333333
+orange,the fruit,orange-coloured things,high,ORANGE (the fruit),orange.n.01,round yellow to orange fruit of any of several citrus trees,0.4666666666666667
+chicken,the bird,chicken as food,high,CHICKEN (the bird),cock.n.05,adult male bird,0.6666666666666666
+glass,a drinking glass,window or table glass,high,GLASS (a drinking glass),glass.n.02,a container for holding liquids while drinking,0.7333333333333333
+glasses,eyeglasses,drinking glasses,high,GLASSES (eyeglasses),spectacles.n.01,optical instrument consisting of a frame that holds a pair of lenses for correcting defective vision,0.7
+apple,the fruit,"Apple logo, devices",medium,APPLE (the fruit),apple.n.01,fruit with red or yellow or green skin and sweet to tart crisp whitish flesh,0.4
+light,a lamp or light fixture,"patches of light, windows",medium,LIGHT (a lamp or light fixture),light.n.02,any device serving as a source of illumination,0.7333333333333333
+scale,for weighing,"fish scales, measuring scales",medium,SCALE (for weighing),scale.n.07,a measuring instrument for weighing; shows amount of mass,0.8
+belt,worn around the waist,seat-belt and car-seat straps,medium,BELT (worn around the waist),belt.n.02,a band to tie or buckle around the body (usually at the waist),0.7333333333333333
+post,an upright post,"mail, posters",medium,POST (an upright post),post.n.04,an upright consisting of a piece of timber or metal fixed firmly in an upright position,0.7
+board,"a flat board, such as a cutting board or whiteboard","planks, game boards, any flat panel",medium,"BOARD (a flat board, such as a cutting board or whiteboard)",board.n.03,a flat piece of material designed for a special purpose,0.5
+speaker,a loudspeaker,,low,SPEAKER (a loudspeaker),loudspeaker.n.01,electro-acoustic transducer that converts electrical signals into sounds loud enough to be heard at a distance,0.7
+clip,"a small clip, such as a hair clip or chip clip",,low,"CLIP (a small clip, such as a hair clip or chip clip)",clip.n.03,any of various small fasteners used to hold loose articles together,0.4
+binder,a ring binder,,low,BINDER (a ring binder),binder.n.03,holds loose papers or magazines,0.5333333333333333
+closet,a wardrobe or closet,walk-in closet as a room,low,CLOSET (a wardrobe or closet),wardrobe.n.01,a tall piece of furniture that provides storage space for clothes; has a door and rails or hooks for hanging clothes,0.5
+controller,such as a game controller or remote,,low,CONTROLLER (such as a game controller or remote),control.n.09,a mechanism that controls the operation of a machine,0.6666666666666666

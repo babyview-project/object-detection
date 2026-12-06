@@ -44,13 +44,14 @@ def a01_scorecard():
     s, ir = summary()
     U = pd.read_csv(RS / "scorecard_uncertainty.csv").set_index(["set", "measure"])
     K = pd.read_csv(RS / "scorecard_by_child.csv")
-    rows = [("Precision", "all", "precision", "Qwen boxes people kept"),
-            ("Recall", "all", "recall", "people's objects Qwen found"),
-            ("Recall, without body parts", "without body parts", "recall", ""),
-            ("Name kept", "all", "name_kept", "of kept boxes"),
-            ("Format kept", "all", "format_kept", "real / toy / picture / screen"),
-            ("Qwen vs people (F1)", "all", "f1", ""),
-            ("Person vs person (F1)", "shared frames", "interrater_f1", f"{int(ir.shared_frames_both_reviewed)} shared frames")]
+    # body-part boxes are left out of every manuscript analysis (privacy), so the scorecard shows that set only
+    NB = "without body parts"
+    rows = [("Precision", NB, "precision", "Qwen boxes people kept"),
+            ("Recall", NB, "recall", "people's objects Qwen found"),
+            ("Name kept", NB, "name_kept", "of kept boxes"),
+            ("Format kept", NB, "format_kept", "real / toy / picture / screen"),
+            ("Qwen vs people (F1)", NB, "f1", "")]
+    FS.dump("fig1b_validation_pooled", U.reset_index()); FS.dump("fig1b_validation_by_child", K, private=True)
     fig, ax = plt.subplots(figsize=(ts.SLIDE_W, ts.SLIDE_H * 0.92))
     y = np.arange(len(rows))[::-1]
     rng = np.random.default_rng(0)
@@ -65,7 +66,7 @@ def a01_scorecard():
     ax.set_ylim(-.7, len(rows) - .4)
     rv = pd.read_csv(RS / "reviewed_frames.csv")
     n_frames = int(rv.frames_reviewed.sum() - ir.shared_frames_both_reviewed)        # shared frames counted once
-    a = s.loc["all"]
+    a = s.loc["without body parts"] if "without body parts" in s.index else s.loc["all"]
     ax.set_title(f"{n_frames:,} BabyView frames from {int(U.loc[('all', 'precision')].children)} children · "
                  f"{int(a.qwen_boxes):,} Qwen boxes · {int(a.ra_boxes):,} after correction\n"
                  "dots: children (size = frames); black: all frames pooled, ± 1 SE (children resampled)",
@@ -74,33 +75,39 @@ def a01_scorecard():
     ts.save(fig, "a01_scorecard")
 
 
-def a02_category_pr(min_n=60):
+def a02_category_pr(min_n=60, by_domain=True):
+    """by_domain=False (manuscript SI): one color, no domain legend, axes padded so points at 1.0 are not clipped."""
     b = pd.read_csv(RS / "by_name.csv", index_col=0)
     b = b[b.qwen_boxes >= min_n].copy(); b["dom"] = [DOM.get(n, "other") for n in b.index]
+    b = b[b.dom != "body_parts"]                                   # body parts left out (privacy)
     fig, ax = plt.subplots(figsize=(ts.SLIDE_W, ts.SLIDE_H))
     for n, r in b.iterrows():
-        ax.scatter(r.recall, r.precision, s=25 + r.qwen_boxes * 0.6, color=FS.DOMAIN_COLOR.get(r.dom, "#8B9A9E"),
+        ax.scatter(r.recall, r.precision, s=25 + r.qwen_boxes * 0.6, color=FS.DOMAIN_COLOR.get(r.dom, "#8B9A9E") if by_domain else "#5B7FA6",
                    alpha=0.85, edgecolor="white", linewidth=1, zorder=3)
     lab = set(b.nsmallest(6, "recall").index) | set(b.nsmallest(4, "precision").index) | set(b.nlargest(4, "qwen_boxes").index)
     for n in lab:
         r = b.loc[n]
-        dx, dy, ha = {"box": (-8, 6, "right"), "paper": (-8, -14, "right"), "ball": (6, -12, "left"), "bottle": (-8, 6, "right")}.get(n, (6, 4, "left"))
+        dx, dy, ha = {"box": (-8, 6, "right"), "paper": (0, 7, "center"), "basket": (-8, -3, "right"), "ball": (6, -12, "left"), "bottle": (-8, 6, "right")}.get(n, (6, 4, "left"))
         ax.annotate(n, (r.recall, r.precision), xytext=(dx, dy), textcoords="offset points", fontsize=11,
                     fontweight="bold", ha=ha)
     ax.set_xlabel("recall (found by Qwen / boxed by people)"); ax.set_ylabel("precision (kept by people)")
-    ax.set_xlim(0.45, 1.0); ax.set_ylim(0.65, 1.0)
+    ax.set_xlim(0.45, 1.0 if by_domain else 1.02); ax.set_ylim(0.65, 1.0 if by_domain else 1.01)
     doms = [d for d in ts.DOMAIN_ORDER if d in set(b.dom)] + (["other"] if "other" in set(b.dom) else [])
-    for d in doms:
+    for d in doms if by_domain else []:
         ax.scatter([], [], color=FS.DOMAIN_COLOR.get(d, "#8B9A9E"), s=60,
                    label=ts.DOMAIN_LABEL.get(d, "other (incl. generic “toy”)"))
-    ax.legend(loc="lower left", ncol=2, fontsize=10, handletextpad=0.2, columnspacing=0.8)
+    if by_domain:
+        ax.legend(loc="lower left", ncol=2, fontsize=10, handletextpad=0.2, columnspacing=0.8)
     ax.set_title(f"categories with ≥{min_n} Qwen boxes; dot size = boxes", fontsize=12, color=ts.MUTED, loc="left")
     ts.save(fig, "a02_category_pr")
 
 
 def a03_format_confusion():
-    c = pd.read_csv(RS / "format_confusion.csv", index_col=0).drop(index="All", columns="All")
+    c = pd.read_csv(RS / "format_confusion_no_body_parts.csv", index_col=0).drop(index="All", columns="All")   # no body parts
     order = ["real", "toy", "picture", "screen"]; c = c.loc[order, order]; p = c.div(c.sum(1), axis=0)
+    FS.dump("fig1c_format_validation", c.rename_axis("qwen_format").reset_index().melt(id_vars="qwen_format", var_name="ra_format", value_name="boxes")
+            .assign(share_of_ra_format=lambda d: d.boxes / d.groupby("ra_format").boxes.transform("sum"),     # recall = diagonal
+                    share_of_qwen_format=lambda d: d.boxes / d.groupby("qwen_format").boxes.transform("sum")))  # the plotted row share
     fig, ax = plt.subplots(figsize=(ts.SLIDE_W * 0.62, ts.SLIDE_H * 0.92))
     ax.imshow(p.values, cmap="Blues", vmin=0, vmax=1)
     for i in range(4):

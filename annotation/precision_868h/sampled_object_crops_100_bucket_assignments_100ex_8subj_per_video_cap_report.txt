@@ -1,0 +1,31 @@
+Input: annotation/sampled_object_crops_100_bucket_assignments_diverse_rebalanced.csv
+Filter list: /data2/dataset/babyview/868_hours/outputs/yoloe_cdi_embeddings/clip_image_embeddings_filtered-by-clip-0.27_exclude-people_exclude-subject-00270001.txt
+Categories file: data/things_bv_overlap_categories_exclude_zero_precisions.txt
+Excluded by policy file (data/annotation_excluded_categories.txt): 19
+ankle, arm, crayon, ear, eye, face, finger, foot, hair, hand, horse, knife, leg, mouth, nose, pen, pencil, toe, tooth
+
+max_per_video (target cap per source video): 2
+Per-video cap policy: strict (drop if sum_v min(count_v,K) < n; sampling never exceeds K)
+n_per_category (min stems in filter list): 100
+min_unique_subjects: 8
+min_score: 0.27
+
+Eligible categories: 116
+Excluded (< 100 stems in filter list): 12
+applesauce, bear, cloud, deer, duck, firetruck, game, helicopter, mop, owl, pastry, penguin
+
+Excluded (< 8 subjects in filter list): 1
+pasta
+
+Excluded (fewer than n_per_category on-disk crops passing score filter): 1
+coat (n=79)
+
+Excluded (cannot reach n_per_category without exceeding max_per_video; sum_v min(count_v, K) < n): 14
+boat (max_under_cap=86), elephant (max_under_cap=40), giraffe (max_under_cap=69), meat (max_under_cap=89), pig (max_under_cap=71), potato (max_under_cap=97), raisin (max_under_cap=83), rooster (max_under_cap=91), sauce (max_under_cap=77), snow (max_under_cap=87), toast (max_under_cap=87), tricycle (max_under_cap=81), truck (max_under_cap=73), zebra (max_under_cap=60)
+
+Categories resampled: 116
+alligator, apple, ball, balloon, banana, basket, bathtub, bed, belt, bench, bib, bird, blanket, book, bottle, bowl, box, bread, broom, bucket, butterfly, can, car, carrot, cat, chair, chips, clock, closet, coffee, comb, cookie, corn, couch, cracker, crib, cup, dish, dog, doll, door, drawer, dress, egg, fish, flower, fork, frog, glass, glasses, glove, grass, gum, hamburger, hat, hose, jacket, jar, jeans, ladder, lamp, melon, milk, mitten, motorcycle, muffin, nail, napkin, necklace, orange, oven, pajamas, pants, paper, pickle, pillow, pizza, plant, plate, pony, pumpkin, purse, radio, refrigerator, rock, sandwich, scarf, scissors, shirt, shoe, shorts, shovel, shower, sink, slide, slipper, soap, sock, soup, spoon, sprinkler, stick, strawberry, stroller, sweater, swing, table, tape, toothbrush, towel, toy, tray, tree, vacuum, watch, window
+
+Output rows: 12251 (was 16241)
+Wrote: annotation/sampled_object_crops_100_bucket_assignments_100ex_8subj_per_video_cap.csv
+Wrote: data/included_categories.txt

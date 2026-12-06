@@ -1,0 +1,309 @@
+category,domain,cluster_bv,cluster_vedb
+air conditioner,furniture_rooms,15,19
+air purifier,furniture_rooms,10,21
+air vent,furniture_rooms,21,10
+apple,food_drink,1,11
+arm,body_parts,19,23
+armchair,furniture_rooms,8,25
+awning,furniture_rooms,25,4
+backpack,clothing,23,17
+bag,household,22,15
+ball,toys,6,25
+balloon,toys,9,19
+banana,food_drink,1,9
+banner,other,8,1
+baseboard,furniture_rooms,14,21
+basket,household,22,7
+bear,animals,6,12
+bed,furniture_rooms,12,24
+bench,furniture_rooms,25,1
+bicycle,vehicles,25,4
+bin,household,6,20
+bird,animals,6,12
+blackboard,household,23,20
+blanket,household,8,24
+blender,furniture_rooms,1,9
+blinds,furniture_rooms,12,19
+block,toys,6,14
+board,household,4,16
+board game,toys,6,20
+boat,vehicles,6,14
+book,household,8,25
+bookshelf,furniture_rooms,8,25
+bottle,household,1,18
+bowl,household,1,8
+box,household,22,14
+bracelet,clothing,19,18
+bread,food_drink,1,9
+broom,household,25,22
+brush,household,1,9
+bucket,household,25,6
+building,outside,25,2
+bus,vehicles,6,4
+bush,outside,25,2
+button,clothing,19,10
+cabinet,furniture_rooms,1,9
+cable,household,15,18
+calendar,household,16,11
+camera,household,13,18
+can,household,1,14
+candle,household,7,25
+cap,clothing,21,1
+car,vehicles,6,2
+car seat,vehicles,2,10
+card,household,16,18
+cardboard,household,16,16
+cardigan,clothing,19,17
+carrot,food_drink,1,7
+cart,household,4,3
+cat,animals,6,12
+caterpillar,animals,5,20
+chair,furniture_rooms,1,18
+chopstick,household,1,8
+clock,household,8,19
+closet,furniture_rooms,23,24
+cloth,household,1,9
+clothes,clothing,23,24
+cloud,outside,6,4
+coat,clothing,23,17
+coffee maker,household,1,9
+column,furniture_rooms,7,3
+computer monitor,household,15,20
+computer mouse,household,15,18
+container,household,1,9
+cookie,food_drink,1,11
+cord,household,14,22
+couch,furniture_rooms,8,25
+counter,furniture_rooms,1,9
+countertop,furniture_rooms,1,9
+crayon,toys,16,15
+cup,household,1,18
+curtain,furniture_rooms,10,18
+cushion,furniture_rooms,8,25
+cutting board,household,1,9
+decoration,household,21,24
+desk,furniture_rooms,15,18
+dish,household,1,9
+dish rack,household,1,9
+dish soap,household,1,9
+dishwasher,furniture_rooms,1,9
+dog,animals,6,12
+doll,toys,6,20
+door,furniture_rooms,14,20
+door handle,furniture_rooms,14,16
+doorframe,furniture_rooms,12,16
+doorknob,furniture_rooms,14,16
+doormat,household,25,9
+drawer,furniture_rooms,1,24
+drawer unit,furniture_rooms,4,18
+drawing,household,16,15
+dress,clothing,19,4
+dresser,furniture_rooms,12,24
+duck,animals,6,12
+egg,food_drink,1,7
+envelope,household,16,15
+face,body_parts,19,24
+fan,household,7,24
+faucet,household,1,9
+fence,outside,25,6
+fire,outside,8,25
+fireplace,furniture_rooms,8,25
+fish,animals,6,22
+flag,outside,25,4
+flower,outside,18,8
+flowerpot,household,25,6
+foot,body_parts,20,25
+fork,household,1,8
+frame,household,23,21
+frog,animals,6,12
+frying pan,household,1,9
+glass,household,1,8
+glasses,household,20,13
+globe,household,3,14
+grass,outside,25,2
+guitar,household,3,13
+hair,body_parts,19,17
+hand,body_parts,2,23
+handle,household,1,9
+handrail,furniture_rooms,24,1
+hat,clothing,23,1
+head,body_parts,19,18
+headband,clothing,17,17
+headboard,furniture_rooms,12,24
+headphones,household,15,18
+heater,furniture_rooms,11,21
+helmet,clothing,13,17
+hoodie,clothing,20,1
+hoop,toys,9,1
+hose,outside,25,6
+house,outside,25,2
+island,outside,1,22
+jacket,clothing,23,1
+jar,household,1,9
+jeans,clothing,20,1
+kettle,household,1,9
+keyboard,household,15,18
+knee,body_parts,19,10
+knife,household,1,9
+knife block,household,1,9
+knob,household,1,9
+ladder,outside,3,5
+ladle,household,1,9
+lamp,household,8,24
+laptop,household,15,18
+lawn,outside,25,6
+leaf,outside,5,2
+leg,body_parts,20,23
+leggings,clothing,20,17
+lid,household,1,9
+light,household,1,21
+light bulb,household,7,13
+light fixture,furniture_rooms,21,20
+light switch,furniture_rooms,14,16
+magazine,household,18,7
+magnet,household,16,9
+map,household,17,10
+marker,household,16,15
+mat,household,6,9
+meat,food_drink,1,9
+microwave,furniture_rooms,1,9
+mirror,household,13,24
+monitor,household,15,18
+moon,outside,6,13
+mountain,outside,11,5
+mushroom,outside,1,12
+napkin,household,1,8
+necklace,clothing,19,18
+newspaper,household,18,7
+nightstand,furniture_rooms,12,24
+notebook,household,16,18
+octopus,animals,6,20
+onion,food_drink,1,9
+orange,food_drink,1,11
+ottoman,furniture_rooms,8,25
+outlet,furniture_rooms,14,16
+oven,furniture_rooms,1,9
+oven mitt,household,1,9
+package,household,1,9
+painting,household,15,21
+pan,household,1,9
+panda,animals,6,12
+pants,clothing,20,17
+paper,household,16,18
+paper towel,household,1,9
+paper towel roll,household,1,18
+pavement,outside,25,2
+pen,household,16,18
+pencil,household,16,18
+phone,household,15,18
+photo,household,16,12
+piano,household,6,23
+picture,household,8,24
+picture frame,household,8,12
+pillow,household,8,24
+pipe,household,25,6
+placemat,household,1,7
+plant,household,25,6
+plate,household,1,8
+pole,household,25,2
+poster,household,17,19
+pot,household,1,9
+potato,food_drink,1,7
+power line,other,25,2
+power strip,household,15,11
+printer,household,15,18
+pumpkin,food_drink,8,7
+purse,household,23,4
+puzzle,toys,6,15
+puzzle piece,toys,6,15
+rabbit,animals,6,11
+rack,furniture_rooms,25,9
+radiator,furniture_rooms,8,18
+railing,furniture_rooms,24,1
+range hood,furniture_rooms,1,9
+rattle,toys,6,12
+refrigerator,furniture_rooms,16,9
+remote control,household,15,15
+rice,food_drink,1,9
+ring,clothing,19,18
+rock,outside,25,2
+rug,furniture_rooms,8,25
+sandal,clothing,25,17
+sandwich,food_drink,1,8
+scissors,household,16,14
+screen,household,15,10
+shadow,other,25,2
+shelf,furniture_rooms,22,20
+shirt,clothing,19,17
+shoe,clothing,20,17
+shorts,clothing,19,17
+sidewalk,other,25,2
+sign,household,21,3
+sink,furniture_rooms,1,9
+skirt,clothing,19,17
+sleeve,clothing,2,16
+slipper,clothing,25,25
+smoke detector,household,21,21
+soap,household,13,9
+soap dispenser,household,1,9
+sock,clothing,20,23
+socket,furniture_rooms,13,9
+soil,outside,25,6
+soup,food_drink,1,8
+spatula,household,1,9
+speaker,household,11,18
+sponge,household,1,9
+spoon,household,1,8
+spray bottle,household,15,7
+stair,furniture_rooms,24,1
+stand,furniture_rooms,11,24
+steering wheel,vehicles,2,10
+stick,outside,5,16
+sticker,household,4,11
+stool,furniture_rooms,1,22
+stove,furniture_rooms,1,9
+straw,household,1,8
+stroller,vehicles,9,1
+suitcase,household,12,17
+sun,outside,6,2
+sweater,clothing,20,18
+sweatpants,clothing,20,1
+sweatshirt,clothing,20,1
+table,furniture_rooms,1,18
+tablet,household,15,18
+tank top,clothing,19,17
+tape,household,16,18
+teddy bear,animals,6,25
+television,furniture_rooms,8,25
+tent,toys,10,4
+text,other,15,18
+thermos,household,15,18
+thermostat,household,14,16
+tiger,animals,6,24
+tissue,household,15,18
+tissue box,household,15,18
+toaster,household,1,9
+toaster oven,furniture_rooms,1,9
+toilet paper,household,13,18
+toothbrush,household,13,9
+top,clothing,19,17
+towel,household,1,9
+trash can,household,14,24
+tray,household,1,9
+tree,outside,25,2
+truck,vehicles,6,4
+tv stand,furniture_rooms,11,25
+umbrella,household,6,4
+utensil,household,1,9
+utensil holder,household,1,9
+utility pole,other,25,2
+vacuum cleaner,furniture_rooms,16,22
+vase,household,18,8
+vegetable,food_drink,1,9
+vent,furniture_rooms,21,21
+wallet,household,15,18
+watch,household,19,18
+water,food_drink,25,2
+wheel,household,25,4
+window,furniture_rooms,10,18
+wire,household,25,18

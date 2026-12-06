@@ -1,0 +1,260 @@
+dataset,category,domain,dispersion
+bv,appliance,electronic device,0.5003263354301453
+bv,apron,clothing,0.48105257749557495
+bv,backpack,container,0.4468885064125061
+bv,bag,container,0.4791375994682312
+bv,ball,other:ball,0.478061318397522
+bv,balloon,other:balloon,0.5045638680458069
+bv,basket,container,0.5091686248779297
+bv,basketball,other:basketball,0.38098758459091187
+bv,bear,animal,0.39837169647216797
+bv,bed,furniture,0.4540938138961792
+bv,belt,clothing,0.4190090298652649
+bv,bicycle,vehicle,0.4419316053390503
+bv,binder,other:binder,0.4726523160934448
+bv,blanket,home decor,0.4355604648590088
+bv,board,tool,0.5338352918624878
+bv,boot,clothing,0.4741453528404236
+bv,bottle,container,0.4891100525856018
+bv,box,container,0.48496824502944946
+bv,bread,food,0.5059258937835693
+bv,broom,tool,0.5051759481430054
+bv,bubble,other:bubble,0.4199616312980652
+bv,bucket,container,0.5279080867767334
+bv,cabinet,furniture,0.45881885290145874
+bv,camera,electronic device,0.5196070671081543
+bv,can,container,0.5053645372390747
+bv,cardigan,clothing,0.42047494649887085
+bv,cat,animal,0.4587057828903198
+bv,chair,furniture,0.49388277530670166
+bv,chicken,animal,0.4342840313911438
+bv,clock,home decor,0.48706692457199097
+bv,closet,furniture,0.45978450775146484
+bv,cloth,tool,0.4696345925331116
+bv,coat,clothing,0.41024523973464966
+bv,container,container,0.4917590022087097
+bv,controller,electronic device,0.4639028310775757
+bv,couch,furniture,0.4363294839859009
+bv,crate,container,0.49662309885025024
+bv,cucumber,food,0.5047094821929932
+bv,cup,container,0.49615776538848877
+bv,curtain,home decor,0.4126036763191223
+bv,decoration,home decor,0.4779971241950989
+bv,desk,furniture,0.405159592628479
+bv,dishwasher,electronic device,0.3928261399269104
+bv,dog,animal,0.5326772928237915
+bv,doormat,home decor,0.483123242855072
+bv,dress,clothing,0.48240286111831665
+bv,drum,other:drum,0.4306288957595825
+bv,dumbbell,other:dumbbell,0.438468873500824
+bv,envelope,other:envelope,0.43236875534057617
+bv,eraser,other:eraser,0.46621525287628174
+bv,fan,electronic device,0.4013981819152832
+bv,filing cabinet,furniture,0.3470703959465027
+bv,fish,animal,0.5664398670196533
+bv,garment,clothing,0.4950256943702698
+bv,glass,container,0.47331637144088745
+bv,glasses,clothing,0.3492952585220337
+bv,glove,clothing,0.47729623317718506
+bv,guitar,other:guitar,0.3940647840499878
+bv,hamper,container,0.4350087642669678
+bv,hat,clothing,0.5106509327888489
+bv,heater,electronic device,0.4897564649581909
+bv,helmet,other:helmet,0.4012210965156555
+bv,ice cream,food,0.5038307905197144
+bv,jar,container,0.47135233879089355
+bv,jeans,clothing,0.45295071601867676
+bv,jug,container,0.24527567625045776
+bv,keyboard,electronic device,0.44692182540893555
+bv,knife,tool,0.5106229782104492
+bv,ladle,tool,0.5006975531578064
+bv,laptop,electronic device,0.4347805976867676
+bv,light,electronic device,0.3715859651565552
+bv,measuring cup,tool,0.4221470355987549
+bv,microphone,electronic device,0.5412039756774902
+bv,microwave,electronic device,0.37663018703460693
+bv,mirror,home decor,0.45892423391342163
+bv,mop,tool,0.4616348147392273
+bv,necklace,clothing,0.44144201278686523
+bv,orange,food,0.4372962713241577
+bv,oven,electronic device,0.4131016731262207
+bv,paintbrush,tool,0.4893951416015625
+bv,pan,tool,0.5010920763015747
+bv,paper towel,tool,0.48281705379486084
+bv,pen,other:pen,0.5003954172134399
+bv,phone,electronic device,0.4560387134552002
+bv,piano,other:piano,0.47402530908584595
+bv,pillow,home decor,0.4254908561706543
+bv,pitcher,container,0.43367552757263184
+bv,pizza,food,0.46222007274627686
+bv,plant,other:plant,0.43077731132507324
+bv,plate,container,0.49624961614608765
+bv,pole,other:pole,0.5156056880950928
+bv,post,other:post,0.4736996293067932
+bv,pot,container,0.4992344379425049
+bv,potato,food,0.47759324312210083
+bv,printer,electronic device,0.4207010865211487
+bv,purse,clothing,0.47238975763320923
+bv,rabbit,animal,0.4446997046470642
+bv,radio,electronic device,0.4620799422264099
+bv,refrigerator,electronic device,0.4434031844139099
+bv,remote control,electronic device,0.4631999731063843
+bv,rug,home decor,0.47401654720306396
+bv,salt shaker,container,0.38478535413742065
+bv,sandwich,food,0.49233198165893555
+bv,scale,tool,0.49967676401138306
+bv,scarf,clothing,0.4863826036453247
+bv,shirt,clothing,0.48940491676330566
+bv,shopping cart,vehicle,0.3708675503730774
+bv,shower curtain,home decor,0.450793981552124
+bv,sign,other:sign,0.5188719034194946
+bv,sink,furniture,0.4464583396911621
+bv,skirt,clothing,0.47789156436920166
+bv,sock,clothing,0.4360302686691284
+bv,soup,food,0.46871423721313477
+bv,speaker,electronic device,0.4963463544845581
+bv,spoon,tool,0.5386220812797546
+bv,stove,electronic device,0.415962815284729
+bv,strainer,tool,0.5291315913200378
+bv,table,furniture,0.4961269497871399
+bv,teapot,container,0.37074923515319824
+bv,teddy bear,other:teddy bear,0.45621567964553833
+bv,tent,tool,0.3908637762069702
+bv,towel,home decor,0.49063050746917725
+bv,trash can,container,0.4260737895965576
+bv,tray,container,0.48247432708740234
+bv,tricycle,vehicle,0.4366952180862427
+bv,tripod,tool,0.3884090185165405
+bv,truck,vehicle,0.5278408527374268
+bv,umbrella,tool,0.45211195945739746
+bv,utensil,tool,0.5269810557365417
+bv,vacuum cleaner,electronic device,0.4700555205345154
+bv,vegetable,food,0.48675841093063354
+bv,wallet,container,0.4189488887786865
+bv,washing machine,electronic device,0.4174872636795044
+bv,watch,clothing,0.38944584131240845
+bv,wheel,other:wheel,0.5332406759262085
+vedb,appliance,electronic device,0.46816831827163696
+vedb,apron,clothing,0.4588490128517151
+vedb,backpack,container,0.415094256401062
+vedb,bag,container,0.4725121855735779
+vedb,ball,other:ball,0.46449995040893555
+vedb,balloon,other:balloon,0.2616615295410156
+vedb,basket,container,0.4527400732040405
+vedb,basketball,other:basketball,0.45456045866012573
+vedb,bear,animal,0.4314826726913452
+vedb,bed,furniture,0.42738616466522217
+vedb,bicycle,vehicle,0.41260093450546265
+vedb,binder,other:binder,0.45417624711990356
+vedb,blanket,home decor,0.4590093493461609
+vedb,board,tool,0.5068214535713196
+vedb,boot,clothing,0.4158121347427368
+vedb,bottle,container,0.48144078254699707
+vedb,box,container,0.4920637011528015
+vedb,bread,food,0.5268084406852722
+vedb,broom,tool,0.45638954639434814
+vedb,bubble,other:bubble,0.32916074991226196
+vedb,bucket,container,0.450039267539978
+vedb,bus,vehicle,0.4801563024520874
+vedb,cabinet,furniture,0.4746066927909851
+vedb,camera,electronic device,0.4455243945121765
+vedb,can,container,0.4230630397796631
+vedb,cardigan,clothing,0.43398594856262207
+vedb,cat,animal,0.4872139096260071
+vedb,chair,furniture,0.4726487994194031
+vedb,chicken,animal,0.534250020980835
+vedb,clock,home decor,0.3764387369155884
+vedb,closet,furniture,0.3471031188964844
+vedb,cloth,tool,0.5247005224227905
+vedb,coat,clothing,0.49266815185546875
+vedb,container,container,0.5019913911819458
+vedb,controller,electronic device,0.3876693844795227
+vedb,couch,furniture,0.4466588497161865
+vedb,crate,container,0.5109350085258484
+vedb,cup,container,0.4871189594268799
+vedb,curtain,home decor,0.44661712646484375
+vedb,decoration,home decor,0.35202670097351074
+vedb,desk,furniture,0.3820798397064209
+vedb,dishwasher,electronic device,0.4044560194015503
+vedb,dog,animal,0.502700924873352
+vedb,doormat,home decor,0.43898671865463257
+vedb,dress,clothing,0.4849887490272522
+vedb,envelope,other:envelope,0.41626930236816406
+vedb,eraser,other:eraser,0.3972829580307007
+vedb,fan,electronic device,0.4325665831565857
+vedb,filing cabinet,furniture,0.3867434859275818
+vedb,fish,animal,0.43319791555404663
+vedb,garment,clothing,0.4470232129096985
+vedb,glass,container,0.4305241107940674
+vedb,glasses,clothing,0.4861515164375305
+vedb,glove,clothing,0.4682961106300354
+vedb,guitar,other:guitar,0.3702632188796997
+vedb,hat,clothing,0.4556330442428589
+vedb,heater,electronic device,0.40554070472717285
+vedb,helmet,other:helmet,0.42074328660964966
+vedb,jar,container,0.4602434039115906
+vedb,jeans,clothing,0.4434090256690979
+vedb,keyboard,electronic device,0.3673717975616455
+vedb,knife,tool,0.5031067132949829
+vedb,ladle,tool,0.31437766551971436
+vedb,laptop,electronic device,0.4194103479385376
+vedb,light,electronic device,0.38648200035095215
+vedb,measuring cup,tool,0.4474640488624573
+vedb,microphone,electronic device,0.43886280059814453
+vedb,microwave,electronic device,0.4101608991622925
+vedb,mirror,home decor,0.3997342586517334
+vedb,mop,tool,0.36243361234664917
+vedb,necklace,clothing,0.454969584941864
+vedb,orange,food,0.29977285861968994
+vedb,oven,electronic device,0.423343300819397
+vedb,paintbrush,tool,0.41104310750961304
+vedb,pan,tool,0.43618446588516235
+vedb,paper towel,tool,0.4781271815299988
+vedb,pen,other:pen,0.48468470573425293
+vedb,phone,electronic device,0.40600085258483887
+vedb,piano,other:piano,0.32559388875961304
+vedb,pillow,home decor,0.42710161209106445
+vedb,pizza,food,0.4710630178451538
+vedb,plant,other:plant,0.4929735064506531
+vedb,plate,container,0.4985707402229309
+vedb,pole,other:pole,0.36591076850891113
+vedb,post,other:post,0.4332101345062256
+vedb,pot,container,0.5137525200843811
+vedb,potato,food,0.421108603477478
+vedb,printer,electronic device,0.3950141668319702
+vedb,purse,clothing,0.4630358815193176
+vedb,radio,electronic device,0.26597899198532104
+vedb,refrigerator,electronic device,0.39940911531448364
+vedb,remote control,electronic device,0.44391077756881714
+vedb,rug,home decor,0.4660823941230774
+vedb,salt shaker,container,0.28881317377090454
+vedb,sandwich,food,0.4087591767311096
+vedb,scale,tool,0.4283519983291626
+vedb,scarf,clothing,0.4915124177932739
+vedb,shirt,clothing,0.484602153301239
+vedb,shopping cart,vehicle,0.3621787428855896
+vedb,sign,other:sign,0.54910808801651
+vedb,sink,furniture,0.37472987174987793
+vedb,skirt,clothing,0.4369845390319824
+vedb,sock,clothing,0.42802131175994873
+vedb,soup,food,0.2818409204483032
+vedb,speaker,electronic device,0.4508048892021179
+vedb,spoon,tool,0.4943010210990906
+vedb,stove,electronic device,0.4298309087753296
+vedb,strainer,tool,0.4730724096298218
+vedb,table,furniture,0.5041561126708984
+vedb,tent,tool,0.35528624057769775
+vedb,towel,home decor,0.474626362323761
+vedb,tractor,vehicle,0.2662317156791687
+vedb,trash can,container,0.436739444732666
+vedb,tray,container,0.5057616829872131
+vedb,tripod,tool,0.3698117733001709
+vedb,truck,vehicle,0.4408574104309082
+vedb,umbrella,tool,0.47254282236099243
+vedb,utensil,tool,0.4830578565597534
+vedb,vacuum cleaner,electronic device,0.40481191873550415
+vedb,vegetable,food,0.4472361207008362
+vedb,wallet,container,0.3923247456550598
+vedb,washing machine,electronic device,0.40822267532348633
+vedb,watch,clothing,0.3102521300315857
+vedb,wheel,other:wheel,0.41606974601745605

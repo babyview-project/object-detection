@@ -1,0 +1,151 @@
+category,cdi_domain,things27_domain,things27_label,things27_source
+bear,animals,animal,animal,exact
+cat,animals,animal,animal,exact
+chicken,animals,animal,animal,exact
+cow,animals,animal,animal,name
+dog,animals,animal,animal,exact
+fish,animals,animal,animal,exact
+frog,animals,animal,animal,exact
+lion,animals,animal,animal,exact
+monkey,animals,animal,animal,exact
+owl,animals,animal,animal,exact
+penguin,animals,animal,animal,exact
+pig,animals,animal,animal,exact
+rabbit,animals,animal,animal,exact
+sheep,animals,animal,animal,exact
+starfish,animals,animal,animal,exact
+teddy bear,animals,other:teddy bear,toy,domain review (final)
+tiger,animals,animal,animal,exact
+turtle,animals,animal,animal,exact
+apron,clothing,clothing,clothing,exact
+backpack,clothing,container,container,domain review (final)
+belt,clothing,clothing,clothing,exact
+boot,clothing,clothing,clothing,exact
+cardigan,clothing,clothing,clothing,exact
+coat,clothing,clothing,clothing,exact
+dress,clothing,clothing,clothing,exact
+garment,clothing,clothing,clothing,hand (provisional)
+glove,clothing,clothing,clothing,exact
+hat,clothing,clothing,clothing,exact
+helmet,clothing,other:helmet,sports equipment,domain review (final)
+jeans,clothing,clothing,clothing,exact
+necklace,clothing,clothing,clothing,hand (provisional)
+scarf,clothing,clothing,clothing,exact
+shirt,clothing,clothing,clothing,exact
+skirt,clothing,clothing,clothing,exact
+sock,clothing,clothing,clothing,exact
+bread,food_drink,food,food,exact
+cucumber,food_drink,food,food,exact
+ice cream,food_drink,food,food,exact
+orange,food_drink,food,food,exact
+pizza,food_drink,food,food,exact
+potato,food_drink,food,food,exact
+sandwich,food_drink,food,food,exact
+soup,food_drink,food,food,exact
+vegetable,food_drink,food,food,exact
+bed,furniture_rooms,furniture,furniture,exact
+cabinet,furniture_rooms,furniture,furniture,exact
+chair,furniture_rooms,furniture,furniture,exact
+closet,furniture_rooms,furniture,furniture,exact
+couch,furniture_rooms,furniture,furniture,exact
+curtain,furniture_rooms,home decor,home decor,exact
+desk,furniture_rooms,furniture,furniture,exact
+dishwasher,furniture_rooms,electronic device,electronic device,exact
+filing cabinet,furniture_rooms,furniture,furniture,exact
+heater,furniture_rooms,electronic device,electronic device,domain review (final)
+microwave,furniture_rooms,electronic device,electronic device,exact
+oven,furniture_rooms,electronic device,electronic device,exact
+post,furniture_rooms,other:post,none,hand (provisional)
+refrigerator,furniture_rooms,electronic device,electronic device,exact
+rug,furniture_rooms,home decor,home decor,exact
+sink,furniture_rooms,furniture,furniture,hand (provisional)
+stove,furniture_rooms,electronic device,electronic device,exact
+table,furniture_rooms,furniture,furniture,exact
+vacuum cleaner,furniture_rooms,electronic device,electronic device,exact
+washing machine,furniture_rooms,electronic device,electronic device,exact
+appliance,household,electronic device,electronic device,hand (provisional)
+bag,household,container,container,exact
+basket,household,container,container,exact
+binder,household,other:binder,office supply,exact
+blanket,household,home decor,home decor,hand (provisional)
+board,household,tool,tool,domain review (final)
+bottle,household,container,container,exact
+box,household,container,container,exact
+broom,household,tool,tool,exact
+bucket,household,container,container,exact
+camera,household,electronic device,electronic device,name
+can,household,container,container,exact
+clock,household,home decor,home decor,hand (provisional)
+cloth,household,tool,tool,domain review (final)
+container,household,container,container,exact
+crate,household,container,container,exact
+cup,household,container,container,exact
+decoration,household,home decor,home decor,hand (provisional)
+doormat,household,home decor,home decor,hand (provisional)
+dumbbell,household,other:dumbbell,sports equipment,domain review (final)
+envelope,household,other:envelope,office supply,exact
+eraser,household,other:eraser,office supply,exact
+fan,household,electronic device,electronic device,exact
+glass,household,container,container,exact
+glasses,household,clothing,clothing,exact
+guitar,household,other:guitar,musical instrument,domain review (final)
+hammer,household,tool,tool,domain review (final)
+hamper,household,container,container,hand (provisional)
+jar,household,container,container,exact
+jug,household,container,container,exact
+keyboard,household,electronic device,electronic device,domain review (final)
+knife,household,tool,tool,domain review (final)
+ladle,household,tool,tool,exact
+laptop,household,electronic device,electronic device,exact
+light,household,electronic device,electronic device,exact
+measuring cup,household,tool,tool,exact
+microphone,household,electronic device,electronic device,exact
+mirror,household,home decor,home decor,exact
+mop,household,tool,tool,exact
+paintbrush,household,tool,tool,exact
+pan,household,tool,tool,domain review (final)
+paper towel,household,tool,tool,domain review (final)
+pen,household,other:pen,office supply,exact
+phone,household,electronic device,electronic device,hand (provisional)
+piano,household,other:piano,musical instrument,domain review (final)
+pillow,household,home decor,home decor,exact
+pitcher,household,container,container,exact
+plant,household,other:plant,plant,domain review (final)
+plate,household,container,container,hand (provisional)
+pole,household,other:pole,none,hand (provisional)
+pot,household,container,container,domain review (final)
+printer,household,electronic device,electronic device,exact
+purse,household,clothing,clothing,exact
+radio,household,electronic device,electronic device,exact
+remote control,household,electronic device,electronic device,exact
+salt shaker,household,container,container,exact
+scale,household,tool,tool,hand (provisional)
+shopping cart,household,vehicle,vehicle,domain review (final)
+shower curtain,household,home decor,home decor,hand (provisional)
+sign,household,other:sign,none,hand (provisional)
+speaker,household,electronic device,electronic device,hand (provisional)
+spoon,household,tool,tool,exact
+strainer,household,tool,tool,exact
+teapot,household,container,container,exact
+towel,household,home decor,home decor,hand (provisional)
+trash can,household,container,container,exact
+tray,household,container,container,domain review (final)
+tripod,household,tool,tool,hand (provisional)
+umbrella,household,tool,tool,domain review (final)
+utensil,household,tool,tool,hand (provisional)
+wallet,household,container,container,exact
+watch,household,clothing,clothing,exact
+wheel,household,other:wheel,part of car,domain review (final)
+ball,toys,other:ball,toy,domain review (final)
+balloon,toys,other:balloon,toy,domain review (final)
+basketball,toys,other:basketball,sports equipment,domain review (final)
+bubble,toys,other:bubble,none,hand (provisional)
+controller,toys,electronic device,electronic device,hand (provisional)
+drum,toys,other:drum,musical instrument,domain review (final)
+tent,toys,tool,tool,domain review (final)
+bicycle,vehicles,vehicle,vehicle,exact
+bus,vehicles,vehicle,vehicle,exact
+fire truck,vehicles,vehicle,vehicle,exact
+tractor,vehicles,vehicle,vehicle,exact
+tricycle,vehicles,vehicle,vehicle,exact
+truck,vehicles,vehicle,vehicle,exact

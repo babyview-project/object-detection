@@ -1,0 +1,56 @@
+BV vs THINGS RDM comparison summary (v2, run=valid129)
+
+Included categories file: /home/j7yang/babyview-projects/vss2026/object-detection/data/included_categories_valid129.txt
+CDI semantic mapping: /home/j7yang/babyview-projects/vss2026/object-detection/data/long_tailed_dist_prop_included_categories_valid129.csv
+Threshold: 0.27
+N_THINGS_CLUSTERS: 9
+combined_2x2_png: /home/j7yang/babyview-projects/vss2026/object-detection/analysis/manuscript-2026/main_results_valid129s_2025.2_5s/figures/bv_things_rdm_comparison_2x2_bv_first_clip_dinov3_filtered-0.27_valid129.png
+combined_2x2_pdf: /home/j7yang/babyview-projects/vss2026/object-detection/analysis/manuscript-2026/main_results_valid129s_2025.2_5s/figures/bv_things_rdm_comparison_2x2_bv_first_clip_dinov3_filtered-0.27_valid129.pdf
+
+Model: clip | Ordering: bv_first_semantic
+  n_categories: 129
+  n_pairs: 8256
+  pearson_r: 0.657746 (p=0.000e+00)
+  spearman_r: 0.544384 (p=0.000e+00)
+  kendall_r: 0.386076 (p=0.000e+00)
+  mae: 0.120655
+  rmse: 0.154800
+  figure_png: /home/j7yang/babyview-projects/vss2026/object-detection/analysis/manuscript-2026/main_results_valid129s_2025.2_5s/figures/bv_things_rdm_comparison_clip_bv_semantic_lowertri_filtered-0.png
+  figure_pdf: /home/j7yang/babyview-projects/vss2026/object-detection/analysis/manuscript-2026/main_results_valid129s_2025.2_5s/figures/bv_things_rdm_comparison_clip_bv_semantic_lowertri_filtered-0.pdf
+  order_csv: /home/j7yang/babyview-projects/vss2026/object-detection/analysis/manuscript-2026/main_results_valid129s_2025.2_5s/results/bv_things_rdm_order_bv_semantic_clip_filtered-0.27_valid129.csv
+
+Model: clip | Ordering: things_first_cluster
+  n_categories: 129
+  n_pairs: 8256
+  pearson_r: 0.657746 (p=0.000e+00)
+  spearman_r: 0.544384 (p=0.000e+00)
+  kendall_r: 0.386076 (p=0.000e+00)
+  mae: 0.120655
+  rmse: 0.154800
+  figure_png: /home/j7yang/babyview-projects/vss2026/object-detection/analysis/manuscript-2026/main_results_valid129s_2025.2_5s/figures/bv_things_rdm_comparison_clip_things_cluster_lowertri_filtered-0.png
+  figure_pdf: /home/j7yang/babyview-projects/vss2026/object-detection/analysis/manuscript-2026/main_results_valid129s_2025.2_5s/figures/bv_things_rdm_comparison_clip_things_cluster_lowertri_filtered-0.pdf
+  order_csv: /home/j7yang/babyview-projects/vss2026/object-detection/analysis/manuscript-2026/main_results_valid129s_2025.2_5s/results/bv_things_rdm_order_things_cluster_clip_filtered-0.27_valid129.csv
+
+Model: dinov3 | Ordering: bv_first_semantic
+  n_categories: 129
+  n_pairs: 8256
+  pearson_r: 0.554492 (p=0.000e+00)
+  spearman_r: 0.401878 (p=0.000e+00)
+  kendall_r: 0.277466 (p=0.000e+00)
+  mae: 0.101776
+  rmse: 0.135276
+  figure_png: /home/j7yang/babyview-projects/vss2026/object-detection/analysis/manuscript-2026/main_results_valid129s_2025.2_5s/figures/bv_things_rdm_comparison_dinov3_bv_semantic_lowertri_filtered-0.png
+  figure_pdf: /home/j7yang/babyview-projects/vss2026/object-detection/analysis/manuscript-2026/main_results_valid129s_2025.2_5s/figures/bv_things_rdm_comparison_dinov3_bv_semantic_lowertri_filtered-0.pdf
+  order_csv: /home/j7yang/babyview-projects/vss2026/object-detection/analysis/manuscript-2026/main_results_valid129s_2025.2_5s/results/bv_things_rdm_order_bv_semantic_dinov3_filtered-0.27_valid129.csv
+
+Model: dinov3 | Ordering: things_first_cluster
+  n_categories: 129
+  n_pairs: 8256
+  pearson_r: 0.554492 (p=0.000e+00)
+  spearman_r: 0.401878 (p=0.000e+00)
+  kendall_r: 0.277466 (p=0.000e+00)
+  mae: 0.101776
+  rmse: 0.135276
+  figure_png: /home/j7yang/babyview-projects/vss2026/object-detection/analysis/manuscript-2026/main_results_valid129s_2025.2_5s/figures/bv_things_rdm_comparison_dinov3_things_cluster_lowertri_filtered-0.png
+  figure_pdf: /home/j7yang/babyview-projects/vss2026/object-detection/analysis/manuscript-2026/main_results_valid129s_2025.2_5s/figures/bv_things_rdm_comparison_dinov3_things_cluster_lowertri_filtered-0.pdf
+  order_csv: /home/j7yang/babyview-projects/vss2026/object-detection/analysis/manuscript-2026/main_results_valid129s_2025.2_5s/results/bv_things_rdm_order_things_cluster_dinov3_filtered-0.27_valid129.csv

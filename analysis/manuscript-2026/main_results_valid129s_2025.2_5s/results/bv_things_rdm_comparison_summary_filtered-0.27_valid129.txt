@@ -1,0 +1,26 @@
+BV vs THINGS RDM comparison summary (run=valid129)
+
+Included categories file: /home/j7yang/babyview-projects/vss2026/object-detection/data/included_categories_valid129.txt
+Threshold: 0.27
+
+Model: clip
+  n_categories: 129
+  n_pairs: 8256
+  pearson_r: 0.657746 (p=0.000e+00)
+  spearman_r: 0.544384 (p=0.000e+00)
+  kendall_r: 0.386076 (p=0.000e+00)
+  mae: 0.120655
+  rmse: 0.154800
+  figure_png: /home/j7yang/babyview-projects/vss2026/object-detection/analysis/manuscript-2026/main_results_valid129s_2025.2_5s/figures/bv_things_rdm_comparison_clip_cdi_clustered_filtered-0.png
+  figure_pdf: /home/j7yang/babyview-projects/vss2026/object-detection/analysis/manuscript-2026/main_results_valid129s_2025.2_5s/figures/bv_things_rdm_comparison_clip_cdi_clustered_filtered-0.pdf
+
+Model: dinov3
+  n_categories: 129
+  n_pairs: 8256
+  pearson_r: 0.554492 (p=0.000e+00)
+  spearman_r: 0.401878 (p=0.000e+00)
+  kendall_r: 0.277466 (p=0.000e+00)
+  mae: 0.101776
+  rmse: 0.135276
+  figure_png: /home/j7yang/babyview-projects/vss2026/object-detection/analysis/manuscript-2026/main_results_valid129s_2025.2_5s/figures/bv_things_rdm_comparison_dinov3_cdi_clustered_filtered-0.png
+  figure_pdf: /home/j7yang/babyview-projects/vss2026/object-detection/analysis/manuscript-2026/main_results_valid129s_2025.2_5s/figures/bv_things_rdm_comparison_dinov3_cdi_clustered_filtered-0.pdf

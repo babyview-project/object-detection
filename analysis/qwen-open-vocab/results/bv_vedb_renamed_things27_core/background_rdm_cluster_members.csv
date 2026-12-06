@@ -1,0 +1,122 @@
+cluster,category,domain
+1,appliance,electronic device
+1,cabinet,furniture
+1,dishwasher,electronic device
+1,heater,electronic device
+1,microwave,electronic device
+1,oven,electronic device
+1,printer,electronic device
+1,refrigerator,electronic device
+1,stove,electronic device
+1,trash can,container
+1,washing machine,electronic device
+2,backpack,container
+2,bag,container
+2,cloth,tool
+2,coat,clothing
+2,garment,clothing
+2,purse,clothing
+2,scarf,clothing
+2,towel,home decor
+3,apron,clothing
+3,cardigan,clothing
+3,dress,clothing
+3,jeans,clothing
+3,shirt,clothing
+3,skirt,clothing
+4,bed,furniture
+4,blanket,home decor
+4,chair,furniture
+4,closet,furniture
+4,couch,furniture
+4,curtain,home decor
+4,desk,furniture
+4,mirror,home decor
+4,pillow,home decor
+4,rug,home decor
+4,shower curtain,home decor
+4,table,furniture
+4,tripod,tool
+5,basket,container
+5,box,container
+5,crate,container
+5,filing cabinet,furniture
+7,bear,animal
+7,cat,animal
+7,chicken,animal
+7,cow,animal
+7,dog,animal
+7,fish,animal
+7,frog,animal
+7,lion,animal
+7,monkey,animal
+7,owl,animal
+7,penguin,animal
+7,pig,animal
+7,rabbit,animal
+7,sheep,animal
+7,starfish,animal
+7,tiger,animal
+7,turtle,animal
+9,bicycle,vehicle
+9,bus,vehicle
+9,fire truck,vehicle
+9,shopping cart,vehicle
+9,tractor,vehicle
+9,tricycle,vehicle
+9,truck,vehicle
+10,bread,food
+10,cucumber,food
+10,ice cream,food
+10,orange,food
+10,pizza,food
+10,plate,container
+10,potato,food
+10,sandwich,food
+10,soup,food
+10,tray,container
+10,vegetable,food
+12,knife,tool
+12,ladle,tool
+12,paintbrush,tool
+12,pan,tool
+12,pot,container
+12,spoon,tool
+12,strainer,tool
+12,utensil,tool
+13,bottle,container
+13,bucket,container
+13,can,container
+13,container,container
+13,cup,container
+13,glass,container
+13,jar,container
+13,jug,container
+13,measuring cup,tool
+13,pitcher,container
+13,salt shaker,container
+15,broom,tool
+15,hammer,tool
+15,microphone,electronic device
+15,mop,tool
+15,vacuum cleaner,electronic device
+16,belt,clothing
+16,glasses,clothing
+16,necklace,clothing
+16,watch,clothing
+17,boot,clothing
+17,glove,clothing
+17,hat,clothing
+17,sock,clothing
+18,clock,home decor
+18,decoration,home decor
+18,fan,electronic device
+18,light,electronic device
+20,camera,electronic device
+20,controller,electronic device
+20,phone,electronic device
+20,radio,electronic device
+20,remote control,electronic device
+20,scale,tool
+20,speaker,electronic device
+20,wallet,container

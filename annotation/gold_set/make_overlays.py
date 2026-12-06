@@ -60,11 +60,16 @@ def draw(path: Path, boxes: pd.DataFrame, out: Path, fnt):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tasks", nargs="*", help="task names (default: all)")
+    ap.add_argument("--prefill", choices=["gemini", "qwen", "qwen_t1"], default="gemini",
+                    help="qwen: prefill/merged_qwen.csv, cvat_qwen/ -> overlays_qwen/")
     args = ap.parse_args()
-    frames = pd.read_csv(PRIV / "frames.csv")
-    m = pd.read_csv(PRIV / "prefill" / "merged.csv", keep_default_na=False)
+    frames = pd.read_csv(PRIV / ("frames_qwen_t1.csv" if args.prefill == "qwen_t1" else "frames.csv"))
+    global OUT
+    sfx = {"gemini": "", "qwen": "_qwen", "qwen_t1": "_qwen_t1"}[args.prefill]
+    OUT = PRIV / f"overlays{sfx}"
+    m = pd.read_csv(PRIV / "prefill" / f"merged{sfx}.csv", keep_default_na=False)
     m = gemini_prefill(m)                                # what RAs see: Gemini boxes, Gemini coordinates
-    tasks = sorted(d.name for d in (PRIV / "cvat").iterdir() if d.is_dir())
+    tasks = sorted(d.name for d in (PRIV / f"cvat{sfx}").iterdir() if d.is_dir())
     tasks = [t for t in tasks if not args.tasks or t in args.tasks]
     fnt = font(18)
     legend = " ".join(f'<span style="border:3px solid rgb{c};padding:1px 6px">{LEGEND[s]}</span>'
@@ -74,7 +79,7 @@ def main():
              f"coordinates (YOLOE-only boxes are hidden). Box text: name | Gemini's format (real, toy, "
              f"picture, screen), pre-filled for RAs to correct.</p>"]
     for t in tasks:
-        uids = sorted(p.stem for p in (PRIV / "cvat" / t / "images").glob("*.jpg"))
+        uids = sorted(p.stem for p in (PRIV / f"cvat{sfx}" / t / "images").glob("*.jpg"))
         (OUT / t).mkdir(parents=True, exist_ok=True)
         fr = frames.set_index("frame_uid").loc[uids]
         parts.append(f"<h2 id='{t}'>{t} ({len(uids)} frames)</h2><div style='display:flex;flex-wrap:wrap;gap:8px'>")
@@ -87,7 +92,10 @@ def main():
                          f"<figcaption>{html.escape(meta)}</figcaption></figure>")
         parts.append("</div>")
         print(f"{t}: {len(uids)} frames")
-    (OUT / "index.html").write_text("\n".join(parts) + "\n")
+    html = "\n".join(parts) + "\n"
+    if args.prefill != "gemini":                   # the pre-fill model is Qwen; the gemini_* columns hold its boxes
+        html = html.replace("Gemini", "Qwen")
+    (OUT / "index.html").write_text(html)
     print(f"open {OUT / 'index.html'}")
 
 

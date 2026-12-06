@@ -1,0 +1,144 @@
+cluster,category,domain
+1,appliance,household
+1,cabinet,furniture_rooms
+1,dishwasher,furniture_rooms
+1,heater,furniture_rooms
+1,microwave,furniture_rooms
+1,oven,furniture_rooms
+1,printer,household
+1,refrigerator,furniture_rooms
+1,stove,furniture_rooms
+1,trash can,household
+1,washing machine,furniture_rooms
+2,broom,household
+2,mop,household
+2,pole,household
+2,post,furniture_rooms
+2,vacuum cleaner,furniture_rooms
+4,basket,household
+4,binder,household
+4,box,household
+4,crate,household
+4,envelope,household
+4,filing cabinet,furniture_rooms
+5,apron,clothing
+5,bed,furniture_rooms
+5,blanket,household
+5,cardigan,clothing
+5,chair,furniture_rooms
+5,closet,furniture_rooms
+5,couch,furniture_rooms
+5,curtain,furniture_rooms
+5,desk,furniture_rooms
+5,dress,clothing
+5,jeans,clothing
+5,mirror,household
+5,pillow,household
+5,rug,furniture_rooms
+5,shirt,clothing
+5,shower curtain,household
+5,skirt,clothing
+5,table,furniture_rooms
+6,backpack,clothing
+6,bag,household
+6,boot,clothing
+6,cloth,household
+6,coat,clothing
+6,garment,clothing
+6,glove,clothing
+6,purse,household
+6,scarf,clothing
+6,sock,clothing
+6,towel,household
+7,bear,animals
+7,cat,animals
+7,chicken,animals
+7,cow,animals
+7,dog,animals
+7,fish,animals
+7,frog,animals
+7,lion,animals
+7,monkey,animals
+7,owl,animals
+7,penguin,animals
+7,pig,animals
+7,rabbit,animals
+7,sheep,animals
+7,starfish,animals
+7,teddy bear,animals
+7,tiger,animals
+7,turtle,animals
+8,bicycle,vehicles
+8,bus,vehicles
+8,fire truck,vehicles
+8,shopping cart,household
+8,tractor,vehicles
+8,tricycle,vehicles
+8,truck,vehicles
+8,wheel,household
+10,board,household
+10,drum,toys
+10,piano,household
+11,bottle,household
+11,bucket,household
+11,can,household
+11,container,household
+11,cup,household
+11,glass,household
+11,jar,household
+11,jug,household
+11,measuring cup,household
+11,pan,household
+11,paper towel,household
+11,pitcher,household
+11,pot,household
+11,salt shaker,household
+11,sink,furniture_rooms
+11,strainer,household
+11,teapot,household
+12,dumbbell,household
+12,hammer,household
+12,knife,household
+12,ladle,household
+12,microphone,household
+12,paintbrush,household
+12,pen,household
+12,spoon,household
+12,utensil,household
+13,bread,food_drink
+13,ice cream,food_drink
+13,pizza,food_drink
+13,plate,household
+13,sandwich,food_drink
+13,soup,food_drink
+13,tray,household
+14,ball,toys
+14,balloon,toys
+14,basketball,toys
+14,cucumber,food_drink
+14,orange,food_drink
+14,potato,food_drink
+14,vegetable,food_drink
+16,belt,clothing
+16,glasses,household
+16,necklace,clothing
+16,watch,household
+17,bubble,toys
+17,clock,household
+17,decoration,household
+17,fan,household
+17,light,household
+17,plant,household
+17,sign,household
+18,camera,household
+18,controller,toys
+18,eraser,household
+18,phone,household
+18,radio,household
+18,remote control,household
+18,scale,household
+18,speaker,household
+18,wallet,household
+19,keyboard,household
+19,laptop,household
+19,tripod,household

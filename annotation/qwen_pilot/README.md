@@ -27,7 +27,13 @@ the former `gemini_pilot/out/private` on `/data2`.
 | `make_overlays.py` | per-frame overlays and Qwen \| Gemini side-by-side pages (private) |
 | `bench_qwen.py`, `run_bench.sh`, `run_bench2.sh`, `run_bench3.sh` | throughput settings (in-flight frames, compact JSON, MTP, bf16 on 2 GPUs) |
 | `temp_compare.py` | sampling settings vs looping and lost objects |
-| `finish_subject.sh` | final merge for the S00320001 run |
+| `finish_subject.sh`, `rebalance_subject.sh` | final merge / shard rebalance for the S00320001 run |
+| `run_fullrun.sh` | the full 2025.2 run: 8 fixed shards (one per GPU), retries, merge |
+| `build_vedb_manifest.py` | VEDB 1612 frame list (every 5th 1 fps frame, 210,304 frames) + 500-frame pilot sample |
+| `run_vedb_pilot.sh` | after the full run: VEDB frame-size pilot (910 px long side / BabyView pixel count / native) + BabyView parse-failure retry |
+| `qwen_data.py` | loader: records -> per-box and per-frame tables (CDI word, format, age), YOLOE + CLIP on the same frames |
+| `embed_qwen_crops.py` | CLIP + DINOv3 embeddings of Qwen's boxes, valid129 category means (manuscript recipe); `--yoloe-only`: this child's YOLOE means |
+| `finish_subject_then_embed.sh` | on one idle GPU: missing subject frames, crop embeddings, re-execute the subject notebook |
 | `run_prep.sh`, `qwen_hierarchy.py` | before the full run: prompt pilot and the text pass that gives each open category its basic level, semantic domain and generic flag (`results/category_hierarchy_*.csv`) |
 | `run_vedb.sh` | the full VEDB 1612 run, same model and settings as BabyView |
 | `embed_full_run.py`, `run_embed_full.sh`, `run_embed_full_rest.sh`, `run_embed_vedb.sh` | CLIP + DINOv3 embeddings of every BabyView / VEDB Qwen box, packed per video (the box store `analysis/qwen-open-vocab/` reads) |
@@ -40,6 +46,7 @@ the former `gemini_pilot/out/private` on `/data2`.
 | `sam3_full_run.py`, `run_sam3_full.sh` | SAM 3 check of every Qwen box, BabyView and VEDB |
 | `sam3_crop_sample.py`, `run_sam3_crop_sample.sh`, `embed_masked_sample.py` | SAM 3 on the BabyView / VEDB embedding sample: corrected boxes and masks, re-embedded with the background greyed (background control) |
 | `export_release.py` | shareable export of the BabyView annotations (objects, frames; no images) |
+| (moved) `build_subject_nb.py` | writes `qwen_subject_analysis.ipynb`: coverage, objects by age, open-label and 129-category long tails with power-law fits, formats by age, Qwen vs YOLOE, co-occurrence and embedding RDMs (execute into `out/private/`) |
 
 ## Findings so far (2026-10-22; aggregate tables in `results/`)
 
@@ -58,3 +65,9 @@ the former `gemini_pilot/out/private` on `/data2`.
   on 4.6% of frames, mostly filling the 30-box cap. Temperature 1.0 (top_p 0.8, top_k 20) cuts
   them to 0.2% with -2.6% objects on non-looping frames; Qwen's presence penalty 1.5 removes
   ~18% of real objects. The S00320001 run (95,536 frames) uses temperature 1.0.
+
+## Analyses (moved 2026-10-27)
+
+Analysis notebooks and figures now live in `analysis/qwen-open-vocab/`: the open-category manuscript analyses, the
+single-child (S00320001) and 15-children notebooks, `make_subject_figures.py`, `make_depiction_figures.py`,
+`make_depiction_montages.py`, and their figures. This folder keeps the pipeline (runs, embedding store, loaders).

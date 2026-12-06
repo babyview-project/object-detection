@@ -1,0 +1,601 @@
+category,other,cosine,domain
+appliance,things,0.24261679750797838,electronic device
+apron,things,0.490840145325079,clothing
+backpack,things,0.6104393818245938,container
+bag,things,0.5506565543343038,container
+ball,things,0.5427601197541158,other
+balloon,things,0.656705919014036,other
+basket,things,0.6093503522762114,container
+basketball,things,0.759386830686904,other
+bear,things,0.12996156215944937,animal
+bed,things,0.37481751121691936,furniture
+belt,things,0.6386516719332136,clothing
+bicycle,things,0.6586657070052111,vehicle
+binder,things,0.6113533379184948,other
+blanket,things,0.26185918585724105,home decor
+board,things,0.2959640265645977,tool
+boot,things,0.5857641605876038,clothing
+bottle,things,0.43792727187581526,container
+box,things,0.4034159635377404,container
+bread,things,0.4292874364818232,food
+broom,things,0.5363681414036211,tool
+bubble,things,0.4387112393092351,other
+bucket,things,0.5777176423366912,container
+bus,things,0.1922986929368648,vehicle
+cabinet,things,0.5050711900953868,furniture
+camera,things,0.2734682389744905,electronic device
+can,things,0.4116652161930135,container
+cardigan,things,0.20525805150230975,clothing
+cat,things,0.35323423782010654,animal
+chair,things,0.39995653344010984,furniture
+chicken,things,0.45911270027882944,animal
+clock,things,0.3951525835112777,home decor
+closet,things,0.36990345549948805,furniture
+cloth,things,0.3347873868010838,tool
+coat,things,0.18381168967465944,clothing
+container,things,0.08788821805513934,container
+controller,things,0.26657132059594446,electronic device
+couch,things,0.4694125808908528,furniture
+cow,things,0.24992937742083438,animal
+crate,things,0.32103579769636786,container
+cucumber,things,0.4154652893846787,food
+cup,things,0.2857711792864841,container
+curtain,things,0.5826223191237465,home decor
+decoration,things,0.11262055271750195,home decor
+desk,things,0.44189141791226405,furniture
+dishwasher,things,0.7009453509562836,electronic device
+dog,things,0.20029968155592365,animal
+doormat,things,0.5558399238526242,home decor
+dress,things,0.18103472629430645,clothing
+drum,things,0.5450013050093101,other
+dumbbell,things,0.5977214878722055,other
+envelope,things,0.4152396576914194,other
+eraser,things,0.5465045543987008,other
+fan,things,0.3069069458787153,electronic device
+filing cabinet,things,0.5130168193839534,furniture
+fire truck,things,0.3138463856696146,vehicle
+fish,things,0.2690383629615335,animal
+frog,things,0.3026487097281069,animal
+garment,things,0.1525095108202169,clothing
+glass,things,0.5329910099050248,container
+glasses,things,0.2812781725627412,clothing
+glove,things,0.6286711348996731,clothing
+guitar,things,0.6680389263375013,other
+hammer,things,0.5864871782367744,tool
+hamper,things,0.5098322011529735,container
+hat,things,0.4345205783316018,clothing
+heater,things,0.37871789932916006,electronic device
+helmet,things,0.493679352242937,other
+ice cream,things,0.41368976701991644,food
+jar,things,0.42836184481043926,container
+jeans,things,0.34887380946829133,clothing
+jug,things,0.2839753382914369,container
+keyboard,things,0.5786286294083078,electronic device
+knife,things,0.4601694115456365,tool
+ladle,things,0.5368652182545597,tool
+laptop,things,0.49996387439662726,electronic device
+light,things,0.14814376333237633,electronic device
+lion,things,0.18162229104204863,animal
+measuring cup,things,0.6361696046889245,tool
+microphone,things,0.5250701264710557,electronic device
+microwave,things,0.6495382747759618,electronic device
+mirror,things,0.5058177382321644,home decor
+monkey,things,0.0519815950741248,animal
+mop,things,0.529589311498173,tool
+necklace,things,0.4521284446041969,clothing
+orange,things,0.5568251952994071,food
+oven,things,0.676422026080965,electronic device
+owl,things,0.4586682337924282,animal
+paintbrush,things,0.49450153440620054,tool
+pan,things,0.6072068202614391,tool
+paper towel,things,0.6834094503642695,tool
+pen,things,0.42857314624146964,other
+penguin,things,0.36481906295538113,animal
+phone,things,0.5789331892125882,electronic device
+piano,things,0.42856019748371094,other
+pig,things,0.2637924918481319,animal
+pillow,things,0.5772245766108849,home decor
+pitcher,things,0.4368825317953163,container
+pizza,things,0.5378491482095966,food
+plant,things,0.05729486599487335,other
+plate,things,0.4021302611364674,container
+pole,things,0.16770710003043462,other
+post,things,0.1458207566716512,other
+pot,things,0.5446470688528233,container
+potato,things,0.40285217200590556,food
+printer,things,0.5036491844129748,electronic device
+purse,things,0.5870500780923666,clothing
+rabbit,things,0.17172470419386157,animal
+radio,things,0.5167832945318073,electronic device
+refrigerator,things,0.45765754871279335,electronic device
+remote control,things,0.6190407202988771,electronic device
+rug,things,0.22214276500786176,home decor
+salt shaker,things,0.45799005812824706,container
+sandwich,things,0.3529839963081969,food
+scale,things,0.5281851205203588,tool
+scarf,things,0.4983858161573186,clothing
+sheep,things,0.3350647038490221,animal
+shirt,things,0.1422020081935567,clothing
+shopping cart,things,0.7091353398109905,vehicle
+shower curtain,things,0.5002504329650677,home decor
+sign,things,0.09893919519374028,other
+sink,things,0.6690681598158293,furniture
+skirt,things,0.43666525481980223,clothing
+sock,things,0.5343358750868014,clothing
+soup,things,0.4056726655901519,food
+speaker,things,0.4102754172915443,electronic device
+spoon,things,0.5102928316890037,tool
+starfish,things,0.5522447862301567,animal
+stove,things,0.4880028529902718,electronic device
+strainer,things,0.6495015211763662,tool
+table,things,0.30516383588765295,furniture
+teapot,things,0.6615249846988865,container
+teddy bear,things,0.6502816668318537,other
+tent,things,0.49846184127751036,tool
+tiger,things,0.41816461292657536,animal
+towel,things,0.38555662259859375,home decor
+tractor,things,0.4132295184440629,vehicle
+trash can,things,0.515466291436278,container
+tray,things,0.37768833147349257,container
+tricycle,things,0.7553692834335551,vehicle
+tripod,things,0.5469438965473767,tool
+truck,things,0.23637375406004682,vehicle
+turtle,things,0.2270689023892173,animal
+umbrella,things,0.5164939749212284,tool
+utensil,things,0.11809304110147999,tool
+vacuum cleaner,things,0.6245957635297338,electronic device
+vegetable,things,0.2612245798514584,food
+wallet,things,0.4013171070380994,container
+washing machine,things,0.7583402759187595,electronic device
+watch,things,0.15111310130941671,clothing
+wheel,things,0.21214642301635203,other
+appliance,lvis,0.36376997601930405,electronic device
+apron,lvis,0.7055790322150097,clothing
+backpack,lvis,0.6469227025493036,container
+bag,lvis,0.7792397053393996,container
+ball,lvis,0.5498700729607372,other
+balloon,lvis,0.7767555179229388,other
+basket,lvis,0.6988645720375026,container
+basketball,lvis,0.8959684548478067,other
+bear,lvis,0.24294910769322867,animal
+bed,lvis,0.7512651746336998,furniture
+belt,lvis,0.4467126513605606,clothing
+bicycle,lvis,0.7837701756649896,vehicle
+binder,lvis,0.717867743922917,other
+blanket,lvis,0.7788319548361371,home decor
+board,lvis,0.1268308327637007,tool
+boot,lvis,0.49662184094197775,clothing
+bottle,lvis,0.6606826958998926,container
+box,lvis,0.8360686494409652,container
+bread,lvis,0.5714494207910926,food
+broom,lvis,0.775153257504911,tool
+bubble,lvis,0.03322136054724327,other
+bucket,lvis,0.785171385148402,container
+bus,lvis,0.3158086964149223,vehicle
+cabinet,lvis,0.7755420689489941,furniture
+camera,lvis,0.5965761165092025,electronic device
+can,lvis,0.8117377054618369,container
+cardigan,lvis,0.5166663609328432,clothing
+cat,lvis,0.5582860384387852,animal
+chair,lvis,0.5199377049080243,furniture
+chicken,lvis,0.6166316480874835,animal
+clock,lvis,0.6878872834589375,home decor
+closet,lvis,0.3909975682090985,furniture
+cloth,lvis,0.008145874333496573,tool
+coat,lvis,0.40513489974732747,clothing
+container,lvis,0.019132141669156805,container
+controller,lvis,0.3782149642665864,electronic device
+couch,lvis,0.8067097231406941,furniture
+cow,lvis,0.4125357874566875,animal
+crate,lvis,0.5254747979599045,container
+cucumber,lvis,0.7486591240111032,food
+cup,lvis,0.7459495310413239,container
+curtain,lvis,0.8415286799737258,home decor
+decoration,lvis,-0.03213942950127026,home decor
+desk,lvis,0.6533421069613715,furniture
+dishwasher,lvis,0.8171561785659108,electronic device
+dog,lvis,0.5294785903583455,animal
+doormat,lvis,0.7732304137086301,home decor
+dress,lvis,0.624592595236487,clothing
+drum,lvis,0.5462056089193682,other
+dumbbell,lvis,0.5714930188253151,other
+envelope,lvis,0.7805771525592696,other
+eraser,lvis,0.44519107851282136,other
+fan,lvis,0.7691134241943455,electronic device
+filing cabinet,lvis,0.6827987012709947,furniture
+fire truck,lvis,0.42796569744639273,vehicle
+fish,lvis,0.7627827386592388,animal
+frog,lvis,0.5897411101000392,animal
+garment,lvis,0.1260287911397115,clothing
+glass,lvis,0.848293618604189,container
+glasses,lvis,0.4695276794327631,clothing
+glove,lvis,0.401793429831295,clothing
+guitar,lvis,0.8852752469191865,other
+hammer,lvis,0.6123169653620247,tool
+hamper,lvis,0.6101272029211787,container
+hat,lvis,0.5595775164211259,clothing
+heater,lvis,0.7138601984997504,electronic device
+helmet,lvis,0.622715173131655,other
+ice cream,lvis,0.5466089348962004,food
+jar,lvis,0.8469055745601899,container
+jeans,lvis,0.6057227937358297,clothing
+jug,lvis,0.5513011100164148,container
+keyboard,lvis,0.8002498677718921,electronic device
+knife,lvis,0.7998951247994177,tool
+ladle,lvis,0.6999678770896652,tool
+laptop,lvis,0.8149536116921756,electronic device
+light,lvis,0.5091786468770082,electronic device
+lion,lvis,0.617743276589959,animal
+measuring cup,lvis,0.7652679570060206,tool
+microphone,lvis,0.6926896120354626,electronic device
+microwave,lvis,0.7762267336636198,electronic device
+mirror,lvis,0.37008160005359964,home decor
+monkey,lvis,0.7361983818733852,animal
+mop,lvis,0.675048635236687,tool
+necklace,lvis,0.8022650178890907,clothing
+orange,lvis,0.8119347541171269,food
+oven,lvis,0.8477726767783894,electronic device
+owl,lvis,0.7536586828149003,animal
+paintbrush,lvis,0.6063680348065034,tool
+pan,lvis,0.7481641568008971,tool
+paper towel,lvis,0.8382486702523805,tool
+pen,lvis,0.7071977839552263,other
+penguin,lvis,0.7085577107976149,animal
+phone,lvis,0.6822807167941414,electronic device
+piano,lvis,0.6481416696434628,other
+pig,lvis,0.8072238554326074,animal
+pillow,lvis,0.8252284264155955,home decor
+pitcher,lvis,0.7680933816756633,container
+pizza,lvis,0.7424548596238306,food
+plant,lvis,0.07369163082905514,other
+plate,lvis,0.7535476727013817,container
+pole,lvis,0.6635413597016943,other
+post,lvis,0.5676831854671155,other
+pot,lvis,0.8611971807219416,container
+potato,lvis,0.6050155329534592,food
+printer,lvis,0.8512709021703931,electronic device
+purse,lvis,0.556118315721622,clothing
+rabbit,lvis,0.8581775907902548,animal
+radio,lvis,0.6613732903156312,electronic device
+refrigerator,lvis,0.7604214284152375,electronic device
+remote control,lvis,0.7729496322397725,electronic device
+rug,lvis,0.6437384559676006,home decor
+salt shaker,lvis,0.6825265478633172,container
+sandwich,lvis,0.5814691181441545,food
+scale,lvis,0.4223442361051345,tool
+scarf,lvis,0.7035213091452355,clothing
+sheep,lvis,0.4879618435933108,animal
+shirt,lvis,0.41430797383698414,clothing
+shopping cart,lvis,0.6864159061952435,vehicle
+shower curtain,lvis,0.7989363542985093,home decor
+sign,lvis,0.37100539258750864,other
+sink,lvis,0.6827255688922874,furniture
+skirt,lvis,0.6864008433786427,clothing
+sock,lvis,0.5362918366194189,clothing
+soup,lvis,0.6520879255004217,food
+speaker,lvis,0.7164881931757427,electronic device
+spoon,lvis,0.7408328024876106,tool
+starfish,lvis,0.7197004646251014,animal
+stove,lvis,0.8594061042315547,electronic device
+strainer,lvis,0.7831320693198914,tool
+table,lvis,0.681801762402656,furniture
+teapot,lvis,0.8358569292482009,container
+teddy bear,lvis,0.8317212427067329,other
+tent,lvis,0.2661605037283347,tool
+tiger,lvis,0.7422029918567742,animal
+towel,lvis,0.7317256750388019,home decor
+tractor,lvis,0.6302799280151214,vehicle
+trash can,lvis,0.594502752231327,container
+tray,lvis,0.4560921599263094,container
+tricycle,lvis,0.7170374508195644,vehicle
+tripod,lvis,0.7531387311197193,tool
+truck,lvis,0.3729082180759399,vehicle
+turtle,lvis,0.7036110378686758,animal
+umbrella,lvis,0.7021730054070703,tool
+utensil,lvis,0.11231865474860983,tool
+vacuum cleaner,lvis,0.6763241168964537,electronic device
+vegetable,lvis,0.5037023169161603,food
+wallet,lvis,0.7207380345055158,container
+washing machine,lvis,0.8331746619721346,electronic device
+watch,lvis,0.723534067446675,clothing
+wheel,lvis,0.44252621434866973,other
+appliance,imagenet,0.095968637346389,electronic device
+apron,imagenet,0.4616080144007307,clothing
+backpack,imagenet,0.6234446650314646,container
+bag,imagenet,0.5130349024139469,container
+ball,imagenet,0.3842987084130379,other
+balloon,imagenet,0.26723085217544124,other
+basket,imagenet,0.5712280461472298,container
+basketball,imagenet,0.46577395917206615,other
+bear,imagenet,0.13760050820794703,animal
+bed,imagenet,0.3184114881766219,furniture
+belt,imagenet,0.17560231914489477,clothing
+bicycle,imagenet,0.6351133856266803,vehicle
+binder,imagenet,0.588238202833293,other
+blanket,imagenet,0.33775200033465463,home decor
+board,imagenet,-0.0058547266882846075,tool
+boot,imagenet,0.6693864233506205,clothing
+bottle,imagenet,0.3971968782331645,container
+box,imagenet,0.09040877007879358,container
+bread,imagenet,0.3984816927944819,food
+broom,imagenet,0.5793031832891588,tool
+bubble,imagenet,0.5258639843713925,other
+bucket,imagenet,0.7676687280115769,container
+bus,imagenet,0.2935377269152847,vehicle
+cabinet,imagenet,0.26120566275799884,furniture
+camera,imagenet,0.2448315688017539,electronic device
+can,imagenet,0.20481804605694356,container
+cardigan,imagenet,0.2918491640141825,clothing
+cat,imagenet,0.37903763161925796,animal
+chair,imagenet,0.42226629605442273,furniture
+chicken,imagenet,0.48204557742289894,animal
+clock,imagenet,0.5712674039251192,home decor
+closet,imagenet,0.43454274439264085,furniture
+cloth,imagenet,0.2804513222361846,tool
+coat,imagenet,0.1563413676606194,clothing
+container,imagenet,0.025785391460230248,container
+controller,imagenet,0.43355959129700283,electronic device
+couch,imagenet,0.3983477395769358,furniture
+cow,imagenet,0.24696796882215888,animal
+crate,imagenet,0.507947665366767,container
+cucumber,imagenet,0.5015009300317159,food
+cup,imagenet,0.42876867326219714,container
+curtain,imagenet,0.2481932471656948,home decor
+decoration,imagenet,0.03985072651180461,home decor
+desk,imagenet,0.594757272628674,furniture
+dishwasher,imagenet,0.65206222942445,electronic device
+dog,imagenet,0.27485922731510126,animal
+doormat,imagenet,0.5757440826337722,home decor
+dress,imagenet,0.21555006748190172,clothing
+drum,imagenet,0.48483124708847986,other
+dumbbell,imagenet,0.5991959195496298,other
+envelope,imagenet,0.5305791780470129,other
+eraser,imagenet,0.34371090285036976,other
+fan,imagenet,0.38684732850593573,electronic device
+filing cabinet,imagenet,0.5648908963770181,furniture
+fire truck,imagenet,0.365172979099602,vehicle
+fish,imagenet,0.2546331753562162,animal
+frog,imagenet,0.32430550571630345,animal
+garment,imagenet,0.055820071207189195,clothing
+glass,imagenet,0.5710390193869014,container
+glasses,imagenet,0.3836084635009119,clothing
+glove,imagenet,0.3856226530914914,clothing
+guitar,imagenet,0.8151892598059853,other
+hammer,imagenet,0.607943119545927,tool
+hamper,imagenet,0.2391292843166774,container
+hat,imagenet,0.5039378343665734,clothing
+heater,imagenet,0.591079628499662,electronic device
+helmet,imagenet,0.5285058800750363,other
+ice cream,imagenet,0.413811216600349,food
+jar,imagenet,0.26556858556190494,container
+jeans,imagenet,0.3428118198691931,clothing
+jug,imagenet,0.2495662640940985,container
+keyboard,imagenet,0.47040145692490337,electronic device
+knife,imagenet,0.47968259521903567,tool
+ladle,imagenet,0.6022924833051271,tool
+laptop,imagenet,0.6506300098718453,electronic device
+light,imagenet,0.26960626245502267,electronic device
+lion,imagenet,0.1955158414230724,animal
+measuring cup,imagenet,0.6757787443805676,tool
+microphone,imagenet,0.5618457791831932,electronic device
+microwave,imagenet,0.7043062997543764,electronic device
+mirror,imagenet,0.24571570229011697,home decor
+monkey,imagenet,0.07865387641435365,animal
+mop,imagenet,0.5831582447196283,tool
+necklace,imagenet,0.3854645515781544,clothing
+orange,imagenet,0.5792992369922365,food
+oven,imagenet,0.12577207362334492,electronic device
+owl,imagenet,0.43015520871578666,animal
+paintbrush,imagenet,0.651462332387254,tool
+pan,imagenet,0.5616608015896752,tool
+paper towel,imagenet,0.7381770696906524,tool
+pen,imagenet,0.46035799921072523,other
+penguin,imagenet,0.36743411498678924,animal
+phone,imagenet,0.22284453200215185,electronic device
+piano,imagenet,0.46636274812743644,other
+pig,imagenet,0.29179704702143044,animal
+pillow,imagenet,0.3864440088473332,home decor
+pitcher,imagenet,0.3000775028853516,container
+pizza,imagenet,0.5807643154182622,food
+plant,imagenet,0.057422865623367104,other
+plate,imagenet,0.37865142970474974,container
+pole,imagenet,0.291621840023697,other
+post,imagenet,0.03258933870552351,other
+pot,imagenet,0.4080403413427231,container
+potato,imagenet,0.14133751341114262,food
+printer,imagenet,0.7457394892483965,electronic device
+purse,imagenet,0.5624384679932598,clothing
+rabbit,imagenet,0.29581467585302074,animal
+radio,imagenet,0.5317154490448808,electronic device
+refrigerator,imagenet,0.441948475462921,electronic device
+remote control,imagenet,0.6579465871064348,electronic device
+rug,imagenet,0.20608220246193748,home decor
+salt shaker,imagenet,0.4320960729952104,container
+sandwich,imagenet,0.3535771897563577,food
+scale,imagenet,0.41552512530420715,tool
+scarf,imagenet,0.32784037656060006,clothing
+sheep,imagenet,0.2798120970771359,animal
+shirt,imagenet,0.20925974105977535,clothing
+shopping cart,imagenet,0.7049247067979815,vehicle
+shower curtain,imagenet,0.6465739188532438,home decor
+sign,imagenet,0.23846374701473436,other
+sink,imagenet,0.5953132982590367,furniture
+skirt,imagenet,0.44036660057950683,clothing
+sock,imagenet,0.5572118367971641,clothing
+soup,imagenet,0.4410483340846849,food
+speaker,imagenet,0.5079224096684377,electronic device
+spoon,imagenet,0.4992348437321879,tool
+starfish,imagenet,0.6050493530748059,animal
+stove,imagenet,0.4878991735855505,electronic device
+strainer,imagenet,0.7324280898755176,tool
+table,imagenet,0.28846190008086975,furniture
+teapot,imagenet,0.7165326356467036,container
+teddy bear,imagenet,0.6862351644764417,other
+tent,imagenet,0.5036819680825491,tool
+tiger,imagenet,0.47115717249022193,animal
+towel,imagenet,0.422468906572008,home decor
+tractor,imagenet,0.44835081736433313,vehicle
+trash can,imagenet,0.48380331964376305,container
+tray,imagenet,0.42612301504493316,container
+tricycle,imagenet,0.7302269338222661,vehicle
+tripod,imagenet,0.6089329859697749,tool
+truck,imagenet,0.2745397362931961,vehicle
+turtle,imagenet,0.26721272561707526,animal
+umbrella,imagenet,0.6128657311165983,tool
+utensil,imagenet,0.09207108095941095,tool
+vacuum cleaner,imagenet,0.6669825821421941,electronic device
+vegetable,imagenet,0.09293924615455437,food
+wallet,imagenet,0.46364586623567955,container
+washing machine,imagenet,0.8136914361327301,electronic device
+watch,imagenet,0.2857189100464223,clothing
+wheel,imagenet,0.2089119137489439,other
+appliance,vedb,0.7470726903571894,electronic device
+apron,vedb,0.6917492864675243,clothing
+backpack,vedb,0.7927870215287136,container
+bag,vedb,0.7839866543489054,container
+ball,vedb,0.696973389954156,other
+balloon,vedb,0.590621154200681,other
+basket,vedb,0.7286374145172937,container
+basketball,vedb,0.5411966627502308,other
+bear,vedb,0.5834522012597803,animal
+bed,vedb,0.7861906672894103,furniture
+belt,vedb,0.5635070162944109,clothing
+bicycle,vedb,0.7292820885536165,vehicle
+binder,vedb,0.5099763442471433,other
+blanket,vedb,0.8438728720464764,home decor
+board,vedb,0.4475393866150596,tool
+boot,vedb,0.6960637861286806,clothing
+bottle,vedb,0.7950181184173633,container
+box,vedb,0.9231700730296915,container
+bread,vedb,0.7705218493636693,food
+broom,vedb,0.679833472865464,tool
+bubble,vedb,0.8060039648203935,other
+bucket,vedb,0.7500835065093684,container
+bus,vedb,0.37672737726173366,vehicle
+cabinet,vedb,0.8594366340718553,furniture
+camera,vedb,0.4925912436605237,electronic device
+can,vedb,0.8359803597124539,container
+cardigan,vedb,0.6695842811367958,clothing
+cat,vedb,0.856104258147106,animal
+chair,vedb,0.7820843689106218,furniture
+chicken,vedb,0.4674726220378899,animal
+clock,vedb,0.8226161368388027,home decor
+closet,vedb,0.7752384282620243,furniture
+cloth,vedb,0.7420351397828301,tool
+coat,vedb,0.5910429650758917,clothing
+container,vedb,0.8353338874270644,container
+controller,vedb,0.8579858035488841,electronic device
+couch,vedb,0.827513991858956,furniture
+cow,vedb,0.6518193053421858,animal
+crate,vedb,0.5607733815197344,container
+cucumber,vedb,0.6172383356088669,food
+cup,vedb,0.7331406696320103,container
+curtain,vedb,0.7183240144072575,home decor
+decoration,vedb,0.4674484829189118,home decor
+desk,vedb,0.6438606145695968,furniture
+dishwasher,vedb,0.7854915405225984,electronic device
+dog,vedb,0.7154304295495472,animal
+doormat,vedb,0.8260495760119738,home decor
+dress,vedb,0.6828520442007372,clothing
+drum,vedb,0.29806780781884723,other
+dumbbell,vedb,0.7608235099983502,other
+envelope,vedb,0.8425037658979692,other
+eraser,vedb,0.54028225238292,other
+fan,vedb,0.6811051836869018,electronic device
+filing cabinet,vedb,0.6398011473643285,furniture
+fire truck,vedb,0.652881501351437,vehicle
+fish,vedb,0.6112078012017788,animal
+frog,vedb,0.6145452660027737,animal
+garment,vedb,0.6739687757786341,clothing
+glass,vedb,0.7994280315920894,container
+glasses,vedb,0.5195273522974447,clothing
+glove,vedb,0.7135264039219761,clothing
+guitar,vedb,0.7980917677554512,other
+hammer,vedb,0.41302201814921236,tool
+hamper,vedb,0.6701835250570064,container
+hat,vedb,0.7006126898350643,clothing
+heater,vedb,0.7550116767104591,electronic device
+helmet,vedb,0.6935170305711965,other
+ice cream,vedb,0.4542156941155256,food
+jar,vedb,0.8531565035508212,container
+jeans,vedb,0.7562458975659592,clothing
+jug,vedb,0.8298085841258809,container
+keyboard,vedb,0.8126513125385841,electronic device
+knife,vedb,0.7679456108338686,tool
+ladle,vedb,0.568548269803036,tool
+laptop,vedb,0.8139861016150809,electronic device
+light,vedb,0.7073530429834598,electronic device
+lion,vedb,0.5292560414548028,animal
+measuring cup,vedb,0.5086350686146736,tool
+microphone,vedb,0.5282884823532831,electronic device
+microwave,vedb,0.8388110312300217,electronic device
+mirror,vedb,0.6943618140151625,home decor
+monkey,vedb,0.4670069660526811,animal
+mop,vedb,0.7100998151830689,tool
+necklace,vedb,0.7555386686407561,clothing
+orange,vedb,0.6914569218488285,food
+oven,vedb,0.7904582280714626,electronic device
+owl,vedb,0.5923783334021598,animal
+paintbrush,vedb,0.5045258452924292,tool
+pan,vedb,0.7611305301342258,tool
+paper towel,vedb,0.7624085529699879,tool
+pen,vedb,0.8211455555971979,other
+penguin,vedb,0.5447255336160758,animal
+phone,vedb,0.8497393924538288,electronic device
+piano,vedb,0.6046344323487058,other
+pig,vedb,0.4296851944193073,animal
+pillow,vedb,0.9147756634432779,home decor
+pitcher,vedb,0.8053108688435577,container
+pizza,vedb,0.7275729224026366,food
+plant,vedb,0.7710603221525681,other
+plate,vedb,0.8341721677720535,container
+pole,vedb,0.869537207182159,other
+post,vedb,0.677572161688001,other
+pot,vedb,0.8147989427265089,container
+potato,vedb,0.6972098713695045,food
+printer,vedb,0.7316660321219637,electronic device
+purse,vedb,0.7042493475495195,clothing
+rabbit,vedb,0.6809506213654458,animal
+radio,vedb,0.2954954019302241,electronic device
+refrigerator,vedb,0.8221877450921099,electronic device
+remote control,vedb,0.7916213271058564,electronic device
+rug,vedb,0.7343551908171752,home decor
+salt shaker,vedb,0.5856475671083894,container
+sandwich,vedb,0.7380566388152128,food
+scale,vedb,0.5175879706508899,tool
+scarf,vedb,0.6823618178566438,clothing
+sheep,vedb,0.5542864798188556,animal
+shirt,vedb,0.7442090040157027,clothing
+shopping cart,vedb,0.6957216051270252,vehicle
+shower curtain,vedb,0.7328434164184101,home decor
+sign,vedb,0.6112554644021064,other
+sink,vedb,0.8257246855242212,furniture
+skirt,vedb,0.8251545813878768,clothing
+sock,vedb,0.8528467433240134,clothing
+soup,vedb,0.5892988463928039,food
+speaker,vedb,0.5625339366794442,electronic device
+spoon,vedb,0.8018100600178544,tool
+starfish,vedb,0.5996887545858319,animal
+stove,vedb,0.841514377014615,electronic device
+strainer,vedb,0.8154822638134813,tool
+table,vedb,0.5540989554346238,furniture
+teapot,vedb,0.7610515770358637,container
+teddy bear,vedb,0.8552253978918632,other
+tent,vedb,0.40524701042214484,tool
+tiger,vedb,0.6541532917679349,animal
+towel,vedb,0.8462128501398368,home decor
+tractor,vedb,0.6100968571085692,vehicle
+trash can,vedb,0.6637609779695043,container
+tray,vedb,0.645087573400197,container
+tricycle,vedb,0.6557883416913238,vehicle
+tripod,vedb,0.5496546155485111,tool
+truck,vedb,0.3193585095348102,vehicle
+turtle,vedb,0.6950071713155996,animal
+umbrella,vedb,0.7707226534655314,tool
+utensil,vedb,0.7743308224024356,tool
+vacuum cleaner,vedb,0.6914893676734896,electronic device
+vegetable,vedb,0.42399351553328984,food
+wallet,vedb,0.5735036209097852,container
+washing machine,vedb,0.8218100736785191,electronic device
+watch,vedb,0.8608662794960671,clothing
+wheel,vedb,0.6354052717452946,other

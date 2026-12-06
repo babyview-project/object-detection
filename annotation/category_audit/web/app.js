@@ -13,7 +13,7 @@
  */
 "use strict";
 
-const APP_VERSION = "2.0.0";
+const APP_VERSION = "2.0.1";
 const STUDY = "category-audit";
 const BACKUP_EVERY = 10; // pages
 
@@ -78,8 +78,19 @@ $("folder").addEventListener("change", async (ev) => {
   const mf = list.filter((f) => f.name === "manifest.json")
                  .sort((a, b) => a.webkitRelativePath.length - b.webkitRelativePath.length)[0];
   if (!mf) { msg.textContent = "No manifest.json in that folder. Choose the unzipped bundle_… folder."; return; }
-  let m;
-  try { m = JSON.parse(await mf.text()); } catch (e) { msg.textContent = "manifest.json could not be read."; return; }
+  let txt, m;
+  try { txt = await mf.text(); } catch (e) {
+    // NotReadableError: usually an online-only cloud file (Google Drive, Box, OneDrive) or a folder viewed inside the zip
+    msg.textContent = `manifest.json could not be read (${e.name || "error"}). The browser could not open the file on disk. ` +
+      "If the bundle is in Google Drive, Box or OneDrive, copy the whole unzipped bundle_… folder to your Desktop " +
+      "(or make it available offline) and choose that copy. On Windows, right-click the .zip, choose Extract All, " +
+      "and choose the extracted folder (not the .zip).";
+    console.error("manifest read failed", e); return;
+  }
+  try { m = JSON.parse(txt.replace(/^﻿/, "")); } catch (e) {
+    msg.textContent = `manifest.json is damaged (${txt.length} characters, ${e.message}). Unzip the bundle again and choose the new folder.`;
+    console.error("manifest parse failed", e, txt.slice(0, 200)); return;
+  }
   if (m.study !== STUDY || !Array.isArray(m.pages)) { msg.textContent = "This is not a category-audit bundle."; return; }
   const root = mf.webkitRelativePath.slice(0, -"manifest.json".length);
   S.files.clear();

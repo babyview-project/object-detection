@@ -16,10 +16,10 @@ SUBSET_MANIFEST = VIDEOS_DIR / "world_subset_manifest.json"
 
 # Preprocessing outputs, parallel to BabyView 2025.2.
 DATA_ROOT = Path("/ccn2a/dataset/babyview/related_data/vedb_1612")
-FRAMES_DIR = DATA_ROOT / "extracted_frames_1fps"
+FRAMES_DIR = DATA_ROOT / "extracted_frames_1fps_adults"
 ANNOTATED_FRAMES_DIR = DATA_ROOT / "extracted_frames_1fps_annotated"
-DETECTIONS_DIR = DATA_ROOT / "outputs" / "object_detections" / "cdi"
-EMBEDDINGS_DIR = DATA_ROOT / "outputs" / "image_embeddings" / "vedb_full"
+DETECTIONS_DIR = DATA_ROOT / "outputs" / "object_detections" / "cdi_adults"
+EMBEDDINGS_DIR = DATA_ROOT / "outputs" / "image_embeddings" / "vedb_full_adults"
 
 RESULTS_DIR = VEDB_DIR / "results"
 FIGURES_DIR = VEDB_DIR / "figures"

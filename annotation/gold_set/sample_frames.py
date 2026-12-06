@@ -42,6 +42,14 @@ Outputs (out/private/, git-ignored: subject ids, dates, frame paths)
 
 Usage
   python sample_frames.py --raters Mira RA2
+  python sample_frames.py --raters Mira Emma --pool qwen_t1     # -> frames_qwen_t1.csv
+
+--pool qwen_t1 (2026-10-25): the same design, but only frames the full Qwen run has already annotated at
+temperature 1.0 (every 5th 1 fps frame, ../qwen_pilot run_fullrun.sh + subject runs), in children whose frames
+are all annotated (complete when the sample is drawn). RAs then correct exactly the full run's output.
+Candidate frames per video = the usable frames (edges, v1 gap) that are in the full-run manifest and annotated.
+Inclusion probabilities use those candidate counts. Outputs frames_qwen_t1.csv and sample_summary_qwen_t1.json
+(with the unit_id that keys the Qwen records).
 """
 from __future__ import annotations
 
@@ -229,22 +237,73 @@ def assign(s: pd.DataFrame, raters: list[str], rng) -> pd.DataFrame:
     return s
 
 
+QWEN_PRIV = HERE.parent / "qwen_pilot" / "out" / "runs"
+MANIFEST = HERE.parent / "gemini_full_run" / "out" / "private" / "manifest.csv"
+
+
+def qwen_t1_done() -> dict[str, set[int]]:
+    """video_id -> frame numbers with a parsed temperature-1.0 Qwen record (full run shards + subject runs)."""
+    paths = list(QWEN_PRIV.glob("qwen3.8-27b-fp8__detect_open_format__p1_fullrun2025.2_t1_pp0.jsonl*")) + \
+        list(QWEN_PRIV.glob("qwen3.8-27b-fp8__detect_open_format__p1_subj_*_t1_pp0.jsonl"))
+    done: dict[str, set[int]] = {}
+    for p in paths:
+        if p.name.endswith(".merged"):
+            continue
+        for line in open(p):
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:              # a shard may be mid-write
+                continue
+            if r.get("error") is None:
+                v, f = r["unit_id"].rsplit("/", 1)
+                done.setdefault(v, set()).add(int(f))
+    return done
+
+
+def restrict_to_qwen_t1(vids: pd.DataFrame) -> pd.DataFrame:
+    m = pd.read_csv(MANIFEST, usecols=["video_id", "frame"])
+    grid = m.groupby("video_id").frame.apply(set)
+    done = qwen_t1_done()
+    m["subj"] = m.video_id.str.split("_").str[0]
+    m["done"] = [f in done.get(v, ()) for v, f in zip(m.video_id, m.frame)]
+    st = m.groupby("subj").done.agg(["sum", "size"])
+    complete = set(st.index[st["sum"] >= st["size"] * 0.999])
+    vids = vids[vids.subject_id.isin(complete)].copy()
+    # Qwen records and the manifest key videos by frame folder name (may end in _rotated / _processed)
+    vids["qwen_frames"] = [sorted(grid.get(d, set()) & done.get(d, set())) for d in vids.frame_dir]
+    vids = vids[vids.qwen_frames.str.len() > 0].reset_index(drop=True)
+    print(f"--pool qwen_t1: {len(complete)} complete children {sorted(complete)}; {len(vids)} eligible videos")
+    return vids
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raters", nargs="+", default=["Mira", "RA2"])
+    ap.add_argument("--pool", choices=["all", "qwen_t1"], default="all")
     args = ap.parse_args()
     rng = np.random.default_rng(SEED)
     OUT.mkdir(parents=True, exist_ok=True)
+    sfx = "" if args.pool == "all" else "_qwen_t1"
 
     vids = eligible_videos()
-    rand = draw(vids, N_RANDOM, rng,
-                lambda r: usable_frames(EDGE_S, r.n_frames - EDGE_S, r.v1_frames))
+    if args.pool == "qwen_t1":
+        vids = restrict_to_qwen_t1(vids)
+        keep = lambda r, f: f[np.isin(f, r.qwen_frames)]          # noqa: E731
+    else:
+        keep = lambda r, f: f                                       # noqa: E731
+    rand_range = lambda r: keep(r, usable_frames(EDGE_S, r.n_frames - EDGE_S, r.v1_frames))   # noqa: E731
+    if args.pool == "qwen_t1":
+        vids = vids[[len(rand_range(r)) > 0 for r in vids.itertuples()]].reset_index(drop=True)
+    rand = draw(vids, N_RANDOM, rng, rand_range)
     rand["stratum"] = "random"
 
+    def dep_range(r):
+        f = usable_frames(0, r.n_frames, r.v1_frames)
+        return keep(r, f[np.isin(f // CLIP_S, r.dep_clips)])
     pool = depiction_pool(vids[~vids.video_id.isin(rand.video_id)])
-    dep = draw(pool, N_DEPICTION, rng,
-               lambda r: usable_frames(0, r.n_frames, r.v1_frames)[
-                   np.isin(usable_frames(0, r.n_frames, r.v1_frames) // CLIP_S, r.dep_clips)])
+    if args.pool == "qwen_t1":
+        pool = pool[[len(dep_range(r)) > 0 for r in pool.itertuples()]].reset_index(drop=True)
+    dep = draw(pool, N_DEPICTION, rng, dep_range)
     dep["stratum"] = "depiction"
     dep = dep.drop(columns="dep_clips")
 
@@ -254,13 +313,14 @@ def main():
     missing = [p for p in s.frame_path if not Path(p).exists()]
     assert not missing, f"{len(missing)} missing frames, e.g. {missing[:3]}"
     s["age_months"] = age_months(s)
-    s["frame_uid"] = [hashlib.sha1(f"{SEED}:{p}".encode()).hexdigest()[:12] for p in s.frame_path]
+    s["frame_uid"] = [hashlib.sha1(f"{SEED}{sfx}:{p}".encode()).hexdigest()[:12] for p in s.frame_path]
+    s["unit_id"] = s.frame_dir + "/" + s.frame_number.astype(int).astype(str).str.zfill(5)   # Qwen record key
     s = assign(s, args.raters, rng)
     cols = ["frame_uid", "stratum", "rater", "batch", "subject_id", "video_id", "date", "session",
             "age_months", "frame_number", "n_frames", "frame_path", "p_video", "p_frame", "p_incl",
-            "weight"]
+            "weight", "unit_id"]
     s = s[cols].sort_values(["batch", "rater", "frame_uid"]).reset_index(drop=True)
-    s.to_csv(OUT / "frames.csv", index=False)
+    s.to_csv(OUT / f"frames{sfx}.csv", index=False)
 
     per_child = s.groupby("subject_id").size()
     summary = {
@@ -277,7 +337,8 @@ def main():
                                          for r in args.raters},
         "depiction_activities": sorted(DEPICTION_ACTIVITIES), "seed": SEED,
     }
-    (OUT / "sample_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    summary["pool"] = args.pool
+    (OUT / f"sample_summary{sfx}.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
     print(per_child.rename("frames").to_frame().join(
         vids.groupby("subject_id").size().rename("eligible_videos")).to_string())
