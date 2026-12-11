@@ -555,10 +555,13 @@ STRATEGY_OLD = {"things": (("basketball", "washing machine", "banana", "fork", "
 # 2026-11-24: teapot and rabbit have < 6 crowd-confirmed BabyView crops that pass the screen; replaced by the next
 # recognizable category in the similarity ranking (THINGS: shopping cart, shirt; ImageNet: printer; LVIS: printer).
 # VEDB: drum and hammer have almost no correct VEDB detections (calibration targets, blur): radio and vegetable instead.
-STRATEGY = {"things": (("basketball", "washing machine", "tricycle", "shopping cart", "guitar"), ("monkey", "bear", "shirt", "lion", "bus")),
-            "imagenet": (("guitar", "washing machine", "bucket", "printer", "teddy bear"), ("monkey", "bear", "oven", "potato", "lion")),
-            "vedb": (("box", "pillow", "cabinet", "teddy bear", "sock"), ("radio", "truck", "bus", "tent", "vegetable")),
-            "lvis": (("basketball", "guitar", "pot"), ("bear", "bus", "truck"))}      # main-text Fig. 3: 3 rows (2026-11-24)
+STRATEGY = {"things": (("basketball", "washing machine", "tricycle"), ("monkey", "bear", "shirt")),
+            "imagenet": (("guitar", "washing machine", "bucket"), ("monkey", "bear", "oven")),
+            "vedb": (("box", "pillow", "cabinet"), ("radio", "truck", "bus")),
+            "lvis": (("basketball", "guitar", "pot"), ("bear", "bus", "truck"))}
+# 2026-12-11: every comparison shows 3 similar and 3 dissimilar categories, like LVIS (Supplemental Figs A9-A12): the
+# first three of each 2026-11-24 list (same picks); dropped: THINGS shopping cart, guitar / lion, bus; ImageNet printer,
+# teddy bear / potato, lion; VEDB teddy bear, sock / tent, vegetable.
 
 
 MIN_EXEMPLARS = {"things": 12, "imagenet": 20, "lvis": 20, "vedb": 20}   # only categories with enough exemplars are shown
