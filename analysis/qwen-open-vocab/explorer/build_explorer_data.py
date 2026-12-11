@@ -16,12 +16,16 @@ What is built:
   * Per category: frame prevalence (results/main_set_things27/prevalence.csv), depicted share of boxes
     (geometry.csv.gz, BabyView, summed over age bins) and THINGS-27 domain.
   * Frame context: a 288 x 512 thumbnail of each crop's frame and every Qwen box in that frame (boxes_index_renamed).
+  * Face screen (face_screen.py; 2026-12-11): crops with a face are left out, and every face found in a frame is
+    blurred before the crops and the frame thumbnail are cut. The build refuses to run on an unscreened selection.
 
 Outputs (private, family homes): OUT = /data2/j7yang/object-detection-offload/qwen_explorer/
   points.json  features.json  crops/<i>.jpg  frames/<j>.jpg
 explorer/data is a symlink to OUT (git-ignored).
 
-  python build_explorer_data.py [--per-bin 15] [--workers 32]
+  python build_explorer_data.py --keys-only        # 1. write the selection (OUT/keys_*.csv), no images
+  CUDA_VISIBLE_DEVICES=7 /data/j7yang/venvs/qwen/bin/python face_screen.py    # 2. screen it
+  python build_explorer_data.py [--per-bin 15] [--workers 32]                  # 3. build
 """
 from __future__ import annotations
 
@@ -34,7 +38,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from PIL import Image
+from PIL import Image, ImageFilter
 
 HERE = Path(__file__).resolve().parent
 QOV = HERE.parent
@@ -66,10 +70,21 @@ def dispersion(Z: np.ndarray) -> tuple[float, float]:
     return g, loc
 
 
+def blur_faces(im, faces, pad=0.25):
+    """Blur each face box (expanded by pad on every side) strongly enough that no face can be recognized."""
+    for x0, y0, x1, y1 in faces:
+        w, h = x1 - x0, y1 - y0
+        b = (max(0, int(x0 - pad * w)), max(0, int(y0 - pad * h)), min(im.width, int(x1 + pad * w) + 1),
+             min(im.height, int(y1 + pad * h) + 1))
+        if b[2] > b[0] and b[3] > b[1]:
+            im.paste(im.crop(b).filter(ImageFilter.GaussianBlur(max(8, 0.35 * max(w, h)))), b)
+    return im
+
+
 def cut(job):
-    """Crop thumbnails and one frame thumbnail for every explorer box in one frame."""
-    frame_file, frame_out, boxes = job
-    im = Image.open(frame_file).convert("RGB")
+    """Crop thumbnails and one frame thumbnail for every explorer box in one frame (faces blurred first)."""
+    frame_file, frame_out, boxes, faces = job
+    im = blur_faces(Image.open(frame_file).convert("RGB"), faces)
     for crop_out, (x0, y0, x1, y1) in boxes:
         c = im.crop((max(0, x0), max(0, y0), min(im.width, x1), min(im.height, y1)))
         c.thumbnail((CROP_EDGE, CROP_EDGE), Image.LANCZOS)
@@ -83,6 +98,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-bin", type=int, default=15)
     ap.add_argument("--workers", type=int, default=32)
+    ap.add_argument("--keys-only", action="store_true", help="write the selection for face_screen.py and stop")
     a = ap.parse_args()
     rng = np.random.default_rng(SEED)
 
@@ -120,6 +136,30 @@ def main():
     sel = (meta.groupby(["category", "age_bin"], group_keys=False)
            .apply(lambda g: g.sample(min(len(g), a.per_bin), random_state=SEED)))
     sel = sel.sort_values(["category", "age_bin", "row"]).reset_index(drop=True)
+    sel["frame_key"] = sel.video_id + "/" + sel.frame_number.astype(int).map("{:05d}".format)
+    if a.keys_only:
+        OUT.mkdir(parents=True, exist_ok=True); OUT.chmod(0o700)
+        bb = np.rint(z["bbox"][sel.row.values].astype(float)).astype(int)
+        pd.DataFrame({"row": sel.row, "frame_key": sel.frame_key, "x0": bb[:, 0], "y0": bb[:, 1], "x1": bb[:, 2],
+                      "y1": bb[:, 3]}).to_csv(OUT / "keys_crops.csv", index=False)
+        pd.DataFrame({"frame_key": list(dict.fromkeys(sel.frame_key))}).to_csv(OUT / "keys_frames.csv", index=False)
+        for f in ("keys_crops.csv", "keys_frames.csv"):
+            (OUT / f).chmod(0o600)
+        print(f"selection: {len(sel):,} crops, {sel.frame_key.nunique():,} frames -> {OUT}/keys_*.csv; next: face_screen.py")
+        return
+    # ---- face screen (face_screen.py): leave out crops with a face; blur faces in frames -------------------------
+    fc, ff = OUT / "face_crops.csv", OUT / "face_frames.csv"
+    C = pd.read_csv(fc) if fc.exists() else pd.DataFrame(columns=["row", "face"])
+    F = pd.read_csv(ff) if ff.exists() else pd.DataFrame(columns=["frame_key", "detector"])
+    n_c, n_f = (~sel.row.isin(C.row)).sum(), (~sel.frame_key.isin(F.frame_key)).sum()
+    if n_c or n_f:
+        sys.exit(f"{n_c} crops and {n_f} frames are not face-screened: run --keys-only, then face_screen.py")
+    n0 = len(sel)
+    sel = sel[~sel.row.isin(set(C.row[C.face.astype(bool)]))].reset_index(drop=True)
+    Ff = F[F.detector != "none"]
+    FACES = {k: g[["x0", "y0", "x1", "y1"]].values.tolist() for k, g in Ff.groupby("frame_key")}
+    print(f"face screen: left out {n0 - len(sel):,} of {n0:,} crops; faces blurred in "
+          f"{sel.frame_key.drop_duplicates().isin(set(FACES)).sum():,} frames")
     print(f"explorer crops: {len(sel):,}")
     X = (l2(emb[sel.row.values]) - mu) / sd
     bbox = z["bbox"][sel.row.values].astype(float)
@@ -158,7 +198,7 @@ def main():
     jobs = []
     for k, g in sel.groupby("frame_key", sort=False):
         jobs.append((str(FRAMES / f"{k}.jpg"), str(OUT / "frames" / f"{fidx[k]:05d}.jpg"),
-                     [(str(OUT / "crops" / f"{i:05d}.jpg"), tuple(bbox[i])) for i in g.index]))
+                     [(str(OUT / "crops" / f"{i:05d}.jpg"), tuple(bbox[i])) for i in g.index], FACES.get(k, [])))
     with Pool(a.workers) as pool_:
         sizes = pool_.map(cut, jobs, chunksize=16)
     odd = [s for s in sizes if s != (512, 910)]
@@ -216,6 +256,8 @@ def main():
                       "random sample from bv_vedb_renamed/sample_dinov3.npz",
             "model": "DINOv3 ViT-B/16 (pooler output) of the box crop",
             "per_bin": a.per_bin, "n_disp": N_DISP, "n_draws": N_DRAWS, "k": K, "seed": SEED,
+            "face_screen": f"YuNet >= .6 or SAM 3 'human face' >= .35: {n0 - len(sel)} crops with a face left out; "
+                           "faces in frames blurred",
         },
     }
     json.dump(D, open(OUT / "points.json", "w"), separators=(",", ":"))

@@ -8,6 +8,11 @@ explorer (vislearnlab/babyview-variability-explorer), but uses the revision's da
 `serve.sh` binds to 127.0.0.1. Don't put this on GitHub Pages or any public host. A public version would need a
 privacy-filtered crop set first.
 
+**Face screen** (2026-12-11; `face_screen.py`, the crowd study's detectors and thresholds: YuNet >= .6 or SAM 3
+"human face" >= .35). Crops with a face are left out, and every face found in a frame is blurred before the crops and
+frame thumbnails are cut. Detectors miss some faces (back of the head, heavy blur, tiny faces), so the page stays
+behind the password regardless.
+
 **Hosted for the team** (2026-12-11) on the lab web server, behind a shared password and marked noindex. The
 server, path and deploy steps are kept out of git (`deploy/DEPLOY_PRIVATE.md`; see `deploy/DEPLOY.md`). `serve.sh` is still the way to
 view it on ccn2.
@@ -22,7 +27,9 @@ view it on ccn2.
   (CCN 2026 definitions on DINOv3, 250 boxes per category, 10 draws). It isn't a manuscript measure.
 
 ```bash
-QOV_LABELS=renamed python build_explorer_data.py      # ~5 min; writes /data2/j7yang/object-detection-offload/qwen_explorer
+QOV_LABELS=renamed python build_explorer_data.py --keys-only               # the selection (no images)
+CUDA_VISIBLE_DEVICES=7 /data/j7yang/venvs/qwen/bin/python face_screen.py   # face screen (cached; only new items run)
+QOV_LABELS=renamed python build_explorer_data.py      # ~2 min; writes /data2/j7yang/object-detection-offload/qwen_explorer
 bash serve.sh                                          # picks a free port (8840+) and prints the ssh tunnel command
                                                        # (8765 is taken by another user's server)
 ```
