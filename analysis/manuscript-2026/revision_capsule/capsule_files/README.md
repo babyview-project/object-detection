@@ -19,7 +19,7 @@ bash run.sh numbers    # only the number check (seconds)
    prevalence and long tail (`main_set.py`), RDMs, RDM agreement and domain clustering (`structure_150.py`).
 2. Redraws the data figures into `analysis/manuscript-2026/revision_private/manuscript_revision/figures_things27/`
    (folder name kept from the repository; most also in `analysis/qwen-open-vocab/figures/manuscript_things27/`): Fig 2 (exemplar tiles shown
-   in gray), Fig 4, Fig 5, and Supplemental Figs A1–A4, A7, A9 and A12–A14.
+   in gray), Fig 4, Fig 5, and Supplemental Figs A1–A4, A8 and A11–A13.
 3. Checks every number the manuscript prints (`analysis/qwen-open-vocab/results/numbers/text_numbers_spec/`, one row
    per number with its source table, row and column) against the result tables (`text_numbers.py`).
 
@@ -44,6 +44,6 @@ de-identified, and the figure folder is empty until `run.sh` runs.
 BabyView video, frames, object crops, detection boxes, per-box embeddings, depth maps and segmentation masks are
 available to researchers under the BabyView data-use agreement. The code that produced them (detection, embedding,
 depth, SAM 3, the crowd study and gold-set scoring) is included for reading. Statistics that need these data (format
-shares and scene statistics per frame, depth, clutter, background removal, the crowd and gold-set scoring) are
+shares and scene statistics per frame, background removal, the crowd and gold-set scoring) are
 provided as result tables, and the number check covers them. Figures that show BabyView images (Fig 1A, Fig 3,
-Supplemental Figs A5, A6, A8, A10, A11, A15) cannot be redrawn from this capsule.
+Supplemental Figs A5–A7, A9, A10, A14) cannot be redrawn from this capsule.
