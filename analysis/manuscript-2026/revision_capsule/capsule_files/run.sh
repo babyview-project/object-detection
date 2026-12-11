@@ -19,8 +19,8 @@ if [ "${1:-all}" != numbers ]; then
   $PY make_manuscript_figures.py validation long_tail clustering     # Supplemental Figs A1, A11B
   $PY crowd_precision_figure.py               # Supplemental Fig A2
   $PY make_revision_fig7_fig8.py              # Supplemental Figs A7, A12
-  $PY fig4_breadth.py                         # Fig 4 (and its permutation tests)
-  $PY si_rdm_all_categories.py                # Supplemental Fig A13
+  $PY fig4_breadth.py                         # SI 1.6: clustering on the 592 categories (all, real only, depicted only)
+  $PY si_rdm_all_categories.py                # Fig 4 (all 828 categories)
 fi
 step "3. every number the manuscript prints, checked against its result table"
 $PY text_numbers.py

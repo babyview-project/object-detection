@@ -123,7 +123,7 @@ def main(depicted=False):
         fig.add_artist(plt.Line2D([fx(X0 + S0 + 0.02), fx(X0 + S0 + 0.10), fx(X0 + S0 + 0.16)], [fy(y_), fy(y_), fy(yl)],
                                   color="0.6", lw=0.4))
         fig.text(fx(X0 + S0 + 0.18), fy(yl), c, fontsize=5.6, color=cc, va="center")
-    fig.text(fx(X0), fy(Y0 - 0.17), (f"BabyView, depicted only: {n} categories with at least 30 depicted exemplars" if depicted
+    fig.text(fx(X0), fy(Y0 - 0.17), (f"BabyView, depicted only: {n} categories" if depicted
                                      else f"BabyView, all formats: all {n} categories"), fontsize=9.5, fontweight="bold",
              color="#7B4FA0" if depicted else F.C["bv"], va="bottom")
     cb_ax = fig.add_axes([fx(X0 + S0 / 2 - 0.9), fy(Y0 + S0 + 0.32), fx(1.8), 0.07 / H])

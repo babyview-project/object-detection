@@ -133,10 +133,10 @@ def main():
     cb.ax.text(1.03, 0.5, "least similar", transform=cb.ax.transAxes, ha="left", va="center", fontsize=6)
     cb.set_label("distance (percentile)", fontsize=6, color=MUTED, labelpad=1)
     if k_ == 1:
-        fig.text(fx(xr), fy(Y0 - 0.10), f"the {n} categories with at least 30 depicted exemplars", fontsize=6.3,
+        fig.text(fx(xr), fy(Y0 - 0.10), f"{n} categories with enough exemplars", fontsize=6.3,
                  color=MUTED, va="bottom", ha="right")
     else:
-        fig.text(fx(xr), fy(Y0 + S + 0.30), f"all {k_}: the {n} categories with at least\n30 depicted exemplars, same order",
+        fig.text(fx(xr), fy(Y0 + S + 0.30), f"all {k_}: the same {n} categories\nwith enough exemplars, same order",
                  fontsize=5.8, color=MUTED, va="center", ha="right")
     # statistics (on the 592 categories, THINGS-27 domains; "other" not scored)
     g = np.array([dom[c] for c in oc]); grp = [d for d in mains if (g == d).sum() >= 3]
