@@ -14,7 +14,7 @@ live in `analysis/qwen-open-vocab/` (plus `annotation/gold_set/`, `annotation/cr
 | Tier | What | In capsule |
 |---|---|---|
 | A: aggregate | category-level tables: `out/crossdataset_renamed_things27/tables_dinov3.npz` (category means and counts, 5 datasets, 24 MB), `results/**` aggregate tables (49 MB), `mapping/`, `data/category_domains_things27.csv`, category lists, crowd category precision (`keep_tiers.csv`, `categories.csv`), gold-set summary scorecards | yes |
-| A-anon: per child / session | per-child category embedding sums (`open_renamed_things27/sums_dinov3.npz`, 171 MB; individual RDMs, Fig A13), `frames_by_child.csv`, `unit_category_format.csv.gz` (format shares per child / session), gold-set scorecard by child, crowd rater tables (rater codes), coder names → `coder_1/2` | yes, after the export step relabels IDs |
+| A-anon: per child / session | per-child category embedding sums (`open_renamed_things27/sums_dinov3.npz`, 171 MB; individual RDMs, Fig A15), `frames_by_child.csv`, `unit_category_format.csv.gz` (format shares per child / session), gold-set scorecard by child, crowd rater tables (rater codes), coder names → `coder_1/2` | yes, after the export step relabels IDs |
 | Per frame | `bv_vedb_renamed/frames.csv.gz` (one row per frame, with video IDs and recording dates) | no: replace with the per-child / per-session aggregates the scripts need |
 | Restricted | Qwen boxes and raw records, crops, frames, per-box embeddings, depth maps, SAM 3 masks, every image | no (BabyView access under the data-use agreement) |
 
@@ -26,10 +26,10 @@ them. VEDB session IDs are public and can stay.
 | Goal | In capsule? |
 |---|---|
 | Check every number the text prints (499 numbers in `results/numbers/text_numbers_spec/`; `text_numbers.py`) | yes: `run.sh` step 3 |
-| Redraw data figures: Fig 4; Fig 5; A1–A4, A8, A11–A13 | yes, from Tier A + A-anon |
+| Redraw data figures: Fig 4; Fig 5; A1–A4, A8, A13–A15 | yes, from Tier A + A-anon |
 | Fig 2 | yes, with its exemplar tiles drawn gray |
 | Rerun the statistics from category means (`main_set.py`, `structure_150.py`, `fig4_breadth.py`) | yes: `run.sh` step 1 |
-| Image figures: Fig 1A, Fig 3, A5–A7, A9, A10, A14 | no (BabyView frames) |
+| Image figures: Fig 1A, Fig 3, A5–A7, A9–A12, A16 | no (BabyView frames) |
 | Detection, embedding, depth, SAM 3 stages | no (restricted inputs); code included for reading |
 
 ## Build
