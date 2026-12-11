@@ -60,3 +60,9 @@ databrary/.tokens.json
 
 # Qwen open-vocabulary analyses: out/ is a link to private per-child data on /data2
 analysis/qwen-open-vocab/out
+
+# Qwen + DINOv3 explorer: page tracked, private payload (symlink to /data2) not
+!analysis/qwen-open-vocab/explorer/index.html
+analysis/qwen-open-vocab/explorer/data
+analysis/qwen-open-vocab/explorer/.deploy_slug
+analysis/qwen-open-vocab/explorer/deploy/DEPLOY_PRIVATE.md

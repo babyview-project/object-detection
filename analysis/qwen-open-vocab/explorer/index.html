@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>BabyView Qwen + DINOv3 Explorer (lab-internal)</title>
+<style>
+:root{
+  color-scheme: light;
+  --plane:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,0.10);
+  --accent:#eb6834; --s0:#2a78d6; --real:#8f8e89;
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --plane:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,0.10);
+  --s0:#3987e5; --real:#b5b4ad;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --plane:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,0.10);
+    --s0:#3987e5; --real:#b5b4ad;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plane);color:var(--ink);
+  font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+header{padding:22px 26px 10px;max-width:1600px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--ink2);max-width:1000px;font-size:13.5px}
+.sub b{color:var(--ink);font-weight:600}
+.priv{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;
+  border:1px solid var(--accent);color:var(--accent);vertical-align:3px}
+.wrap{max-width:1600px;margin:0 auto;padding:0 26px 60px}
+.toolbar{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;
+  padding:12px 16px;background:var(--surface);border:1px solid var(--ring);border-radius:12px;margin:10px 0 10px}
+.tgroup{display:flex;flex-direction:column;gap:6px}
+.tlabel{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips.scroll{max-height:96px;overflow-y:auto}
+.chip{border:1px solid var(--ring);background:transparent;color:var(--ink2);border-radius:999px;
+  padding:2px 9px;font-size:12.5px;cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{border-color:var(--axis)}
+.chip.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.chip .sw{width:9px;height:9px;border-radius:2px;display:inline-block}
+.seg{display:inline-flex;border:1px solid var(--ring);border-radius:8px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--ink2);padding:5px 11px;font:inherit;cursor:pointer}
+.seg button.on{background:var(--s0);color:#fff}
+button.ghost{border:1px solid var(--ring);background:transparent;color:var(--ink2);
+  border-radius:8px;padding:5px 12px;font:inherit;cursor:pointer}
+button.ghost:hover{border-color:var(--axis);color:var(--ink)}
+input.search{border:1px solid var(--ring);background:transparent;color:var(--ink);border-radius:8px;
+  padding:4px 10px;font:inherit;width:200px}
+.facets{display:grid;grid-template-columns:repeat(4,auto);gap:10px 26px;align-items:start}
+@media(max-width:1200px){.facets{grid-template-columns:1fr 1fr}}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px}
+@media(max-width:1080px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:12px}
+.plot-card{position:relative;overflow:hidden}
+#scatter{display:block;width:100%;height:700px;border-radius:12px;touch-action:none;cursor:crosshair}
+.legend{position:absolute;left:14px;top:12px;display:flex;flex-direction:column;gap:3px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(4px);
+  padding:8px 10px;border:1px solid var(--ring);border-radius:9px;font-size:12px;pointer-events:none;max-width:210px}
+.legend .row{display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.legend .sw{width:11px;height:11px;border-radius:3px;flex:none}
+.side{display:flex;flex-direction:column;gap:14px}
+.pad{padding:13px 15px}
+.pad h3{margin:0 0 9px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+#hoverImg{width:112px;height:112px;object-fit:contain;background:var(--plane);
+  border:1px solid var(--ring);border-radius:8px;display:block;flex:none}
+.hrow{display:flex;gap:12px;align-items:flex-start}
+.hmeta{font-size:12.5px;color:var(--ink2);line-height:1.6}
+.hmeta b{color:var(--ink);font-weight:650}
+.hmeta .big{font-size:15px}
+.hint{color:var(--muted);font-size:12px}
+#frameWrap{display:flex;gap:12px;align-items:flex-start}
+#frameCv{display:block;border-radius:6px;background:var(--plane);flex:none}
+#frameList{font-size:12px;color:var(--ink2);line-height:1.5;max-height:356px;overflow-y:auto;flex:1}
+#frameList .tgt{color:var(--accent);font-weight:650}
+#catScatter{display:block;width:100%;height:250px}
+#catList{display:flex;flex-direction:column;gap:5px;max-height:190px;overflow-y:auto;margin-top:10px}
+.crow{display:grid;grid-template-columns:13px 1fr 52px 46px 46px;gap:8px;align-items:center;font-size:12.5px}
+.crow .dot{width:11px;height:11px;border-radius:3px}
+.crow .cn{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .cv{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.crow.head{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.crow.head .cv{color:var(--muted)}
+#montage{display:grid;grid-template-columns:90px repeat(4,minmax(0,1fr));gap:8px;align-items:start}
+#montage .mh{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+#montage .cell{display:flex;flex-wrap:wrap;gap:3px}
+#montage img{width:56px;height:56px;object-fit:contain;background:var(--plane);border-radius:4px;
+  border:2px solid transparent;cursor:pointer}
+.foot{display:flex;flex-wrap:wrap;gap:18px;padding:11px 16px;margin-top:14px;
+  background:var(--surface);border:1px solid var(--ring);border-radius:12px;font-size:13px;color:var(--ink2)}
+.foot b{color:var(--ink);font-variant-numeric:tabular-nums}
+.note{color:var(--muted);font-size:12px;margin-top:14px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <h1>BabyView Qwen + DINOv3 Explorer <span class="priv">lab-internal: family homes, do not share</span></h1>
+  <div class="sub">
+    <b><span id="hN">…</span> object crops</b> from BabyView 2025.2 in the <b>150 main-set categories</b>, boxed and
+    named by Qwen3.8-27B (open vocabulary), sampled evenly across categories and age bins. Each point is one crop,
+    laid out by its <b>DINOv3</b> embedding. Filter by domain, format, age and child; click a point to pin it and see
+    its frame with every Qwen box. <b>Scroll to zoom</b>, drag to pan, double-click to reset.
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="tgroup">
+      <div class="tlabel">Layout</div>
+      <div class="seg" id="layoutSeg">
+        <button data-v="tsne" class="on">t-SNE</button>
+        <button data-v="umap">UMAP</button>
+      </div>
+    </div>
+    <div class="tgroup">
+      <div class="tlabel">Color by</div>
+      <div class="seg" id="colorSeg">
+        <button data-v="domain" class="on">Domain</button>
+        <button data-v="category">Category</button>
+        <button data-v="format">Format</button>
+        <button data-v="age">Age</button>
+        <button data-v="child">Child</button>
+        <button data-v="global">Global dispersion</button>
+        <button data-v="local">Local dispersion</button>
+      </div>
+    </div>
+    <div class="tgroup">
+      <div class="tlabel">View</div>
+      <div class="seg" id="thumbSeg">
+        <button data-v="dots" class="on">Dots</button>
+        <button data-v="thumbs">Crops</button>
+        <button data-v="borders">Crops + color</button>
+      </div>
+    </div>
+    <div class="tgroup">
+      <div class="tlabel">Layout of selection</div>
+      <button class="ghost" id="recomputeBtn">Re-embed selected</button>
+    </div>
+    <div class="tgroup">
+      <div class="tlabel">Reset</div>
+      <button class="ghost" id="resetBtn">Clear filters</button>
+    </div>
+    <div class="tgroup">
+      <div class="tlabel">Theme</div>
+      <div class="seg" id="themeSeg">
+        <button data-v="auto" class="on">Auto</button>
+        <button data-v="light">Light</button>
+        <button data-v="dark">Dark</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="facets" style="flex:1">
+      <div class="tgroup"><div class="tlabel">Domain (THINGS)</div><div class="chips" id="domChips"></div></div>
+      <div class="tgroup"><div class="tlabel">Qwen format</div><div class="chips" id="fmtChips"></div></div>
+      <div class="tgroup"><div class="tlabel">Age bin</div><div class="chips" id="ageChips"></div></div>
+      <div class="tgroup"><div class="tlabel">Child <span id="childCount" class="hint"></span></div><div class="chips scroll" id="childChips" style="max-width:520px"></div></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="tgroup" style="flex:1">
+      <div class="tlabel">Category <span id="catCount" class="hint"></span>
+        <input class="search" id="catSearch" placeholder="search categories" style="margin-left:10px;text-transform:none"></div>
+      <div class="chips scroll" id="catChips"></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card plot-card">
+      <canvas id="scatter"></canvas>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="side">
+      <div class="card pad">
+        <h3>Crop <span id="pinHint" class="hint" style="text-transform:none;letter-spacing:0"></span></h3>
+        <div class="hrow">
+          <img id="hoverImg" alt="" style="visibility:hidden">
+          <div class="hmeta" id="hoverMeta"><span class="hint">Hover a point to see the crop. Click to pin it.</span></div>
+        </div>
+      </div>
+      <div class="card pad">
+        <h3>Frame <span class="hint" style="text-transform:none;letter-spacing:0">every Qwen box; the crop in orange</span></h3>
+        <div id="frameWrap"><canvas id="frameCv" width="200" height="356"></canvas><div id="frameList"><span class="hint">Pin a crop to see its frame.</span></div></div>
+        <div style="margin-top:8px" class="seg" id="frameSeg">
+          <button data-v="all" class="on">All boxes</button>
+          <button data-v="target">Crop only</button>
+          <button data-v="none">No boxes</button>
+        </div>
+      </div>
+      <div class="card pad">
+        <h3>Categories <span id="catHint" class="hint"></span></h3>
+        <div class="seg" id="axisSeg" style="margin-bottom:10px">
+          <button data-v="freq_global" class="on">freq × global</button>
+          <button data-v="freq_local">freq × local</button>
+          <button data-v="global_local">global × local</button>
+          <button data-v="dep_global">depicted × global</button>
+          <button data-v="dep_local">depicted × local</button>
+        </div>
+        <canvas id="catScatter"></canvas>
+        <div id="catList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>Showing <b id="fVis">0</b> of <b id="fTot">0</b> crops</div>
+    <div>Categories <b id="fCats">0</b></div>
+    <div>Children <b id="fKids">0</b></div>
+    <div>Depicted (not real) <b id="fDep">-</b></div>
+    <div>Layout <b id="fLayout">t-SNE</b></div>
+  </div>
+
+  <div class="card pad" id="montagePanel" style="margin-top:14px;display:none">
+    <h3 id="montageTitle"></h3>
+    <div class="hint" style="margin:-3px 0 10px" id="montageSub"></div>
+    <div id="montage"></div>
+  </div>
+
+  <div class="note" id="metaNote"></div>
+</div>
+
+<script>
+const DATA="data";
+// THINGS-27 domain colors (analysis/qwen-open-vocab/fig_style.py, QOV_DOMAINS=things27)
+const DOMAIN_COLORS={"animal":"#4DB8A8","food":"#E8A54C","clothing":"#9B7EC8","furniture":"#6BAB7A",
+  "home decor":"#D97B9E","container":"#C9A227","tool":"#A4C639","electronic device":"#E87A5F",
+  "office supply":"#80A4C8","sports equipment":"#B07CC8","vehicle":"#6BA3D5","people":"#E8C44C","other":"#D8C7A0"};
+// format colors follow fig_style.FMT_COLOR; "real" is a theme-aware neutral so it reads on both planes
+const FMT_COLORS={toy:"#7E57C2",drawing:"#26A69A",photo:"#80CBC4",screen:"#F9A825"};
+const FMT_LABEL={real:"real",toy:"toy",drawing:"drawing",photo:"photo",screen:"screen"};
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+function lerp(a,b,t){return a+(b-a)*t}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function seqColor(t){ // blue -> orange, readable in both themes
+  t=clamp(t,0,1); const a=[43,120,214], b=[235,104,52];
+  return `rgb(${Math.round(lerp(a[0],b[0],t))},${Math.round(lerp(a[1],b[1],t))},${Math.round(lerp(a[2],b[2],t))})`;
+}
+function hexToHSL(hex){
+  const m=hex.replace('#',''); const r=parseInt(m.slice(0,2),16)/255,g=parseInt(m.slice(2,4),16)/255,b=parseInt(m.slice(4,6),16)/255;
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn; let h=0;
+  if(d){ h = mx===r ? ((g-b)/d)%6 : mx===g ? (b-r)/d+2 : (r-g)/d+4; h*=60; if(h<0)h+=360; }
+  const l=(mx+mn)/2, s=d?d/(1-Math.abs(2*l-1)):0; return {h,s:s*100,l:l*100};
+}
+
+let D=null, LAYOUT="tsne", COLORBY="domain", VIEW="dots", FRAMEMODE="all", AXISMODE="freq_global";
+let CAT_PAL=null, FEATURES=null, RECOMPUTED=false; const RECOMPUTE_MAX=1600;
+const sel={cat:new Set(), dom:new Set(), fmt:new Set(), age:new Set(), child:new Set()};
+let pinned=null, hoverIdx=-1, curX=null, curY=null, animRAF=0;
+const cv=document.getElementById("scatter"), ctx=cv.getContext("2d");
+const imgCache=new Map();
+const cropSrc=i=>`${DATA}/crops/${String(i).padStart(5,"0")}.jpg`;
+const frameSrc=j=>`${DATA}/frames/${String(j).padStart(5,"0")}.jpg`;
+function getImg(i){
+  let img=imgCache.get(i); if(img) return img;
+  img=new Image(); img.src=cropSrc(i); img.onload=()=>{ if(VIEW!=="dots") schedDraw(); };
+  imgCache.set(i,img); return img;
+}
+let drawPending=false;
+function schedDraw(){ if(drawPending) return; drawPending=true; requestAnimationFrame(()=>{drawPending=false; draw();}); }
+
+// ---- colors -------------------------------------------------------------
+function buildCatPalette(){
+  const pal=new Array(D.categories.length), groups={};
+  D.categories.forEach((_,ci)=>{ const d=D.domains[D.cat_domain[ci]]; (groups[d]=groups[d]||[]).push(ci); });
+  for(const d in groups){
+    const base=hexToHSL(DOMAIN_COLORS[d]||DOMAIN_COLORS.other), mem=groups[d], m=mem.length;
+    const band=Math.min(50,16+m*1.2);
+    mem.forEach((ci,k)=>{
+      const t=m>1?k/(m-1):0.5, hue=base.h+(t-0.5)*band, light=34+t*42, sat=clamp(base.s+(k%2?9:-7),34,90);
+      pal[ci]=`hsl(${(((hue%360)+360)%360).toFixed(0)} ${sat.toFixed(0)}% ${light.toFixed(0)}%)`;
+    });
+  }
+  return pal;
+}
+const childColor=k=>`hsl(${(k*137.508)%360} 62% 52%)`;
+const ageColor=b=>seqColor(b/3);
+const fmtColor=f=>D.formats[f]==="real"?css("--real"):FMT_COLORS[D.formats[f]];
+function metricRange(key){ const a=D.category_metrics[key]; return [Math.min(...a),Math.max(...a)]; }
+function pointColor(i){
+  const P=D.points, c=P.cat[i];
+  switch(COLORBY){
+    case "domain": return DOMAIN_COLORS[D.domains[D.cat_domain[c]]]||DOMAIN_COLORS.other;
+    case "category": return (CAT_PAL||(CAT_PAL=buildCatPalette()))[c];
+    case "format": return fmtColor(P.fmt[i]);
+    case "age": return ageColor(P.age_bin[i]);
+    case "child": return childColor(P.child[i]);
+    default: { const a=D.category_metrics[COLORBY], [lo,hi]=metricRange(COLORBY); return seqColor(hi>lo?(a[c]-lo)/(hi-lo):.5); }
+  }
+}
+function visible(i){
+  const P=D.points;
+  if(sel.cat.size && !sel.cat.has(P.cat[i])) return false;
+  if(sel.dom.size && !sel.dom.has(D.cat_domain[P.cat[i]])) return false;
+  if(sel.fmt.size && !sel.fmt.has(P.fmt[i])) return false;
+  if(sel.age.size && !sel.age.has(P.age_bin[i])) return false;
+  if(sel.child.size && !sel.child.has(P.child[i])) return false;
+  return true;
+}
+const anyFilter=()=>Object.values(sel).some(s=>s.size);
+
+// ---- layout ---------------------------------------------------------------
+function setLayout(name,animate){
+  LAYOUT=name; const L=D.points.layouts[name];
+  // scale by the 99th percentile of |coord| so a few outliers do not shrink the main cloud (outliers may sit off-canvas; zoom out is not needed, pan reaches them)
+  const med=v=>{const t=v.slice().sort((p,q)=>p-q); return t[t.length>>1];}, mx0=med(L.x), my0=med(L.y);
+  const a=L.x.map(v=>Math.abs(v-mx0)).concat(L.y.map(v=>Math.abs(v-my0))).sort((p,q)=>p-q), q=a[Math.floor(a.length*0.99)]||100, f=90/q;
+  const tx=L.x.map(v=>(v-mx0)*f), ty=L.y.map(v=>(v-my0)*f);
+  document.getElementById("fLayout").textContent=name==="tsne"?"t-SNE":"UMAP";
+  morphTo(tx,ty,animate);
+}
+function morphTo(tx,ty,animate){
+  if(animate && curX){
+    const fx=curX.slice(), fy=curY.slice(); let t=0; cancelAnimationFrame(animRAF);
+    const step=()=>{ t=Math.min(1,t+0.05); const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+      curX=fx.map((v,i)=>lerp(v,tx[i],e)); curY=fy.map((v,i)=>lerp(v,ty[i],e)); draw();
+      if(t<1) animRAF=requestAnimationFrame(step); };
+    animRAF=requestAnimationFrame(step);
+  }else{ curX=tx.slice(); curY=ty.slice(); draw(); }
+}
+
+// ---- main canvas ------------------------------------------------------------
+const H=700;
+function resize(){
+  const r=cv.parentElement.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+  cv.width=Math.round(r.width*dpr); cv.height=Math.round(H*dpr); cv.style.height=H+"px";
+  ctx.setTransform(dpr,0,0,dpr,0,0); draw();
+}
+let view={k:1,tx:0,ty:0};
+function baseProj(){ const r=cv.parentElement.getBoundingClientRect(); const s=Math.min(r.width-68,H-68)/210; return {cx:r.width/2,cy:H/2,s}; }
+function proj(){ const b=baseProj(); return {cx:b.cx+view.tx, cy:b.cy+view.ty, s:b.s*view.k}; }
+function draw(){
+  if(!D||!curX) return;
+  const r=cv.parentElement.getBoundingClientRect(); ctx.clearRect(0,0,r.width,H);
+  const {cx,cy,s}=proj(), zf=Math.sqrt(view.k), filt=anyFilter();
+  if(filt && !RECOMPUTED){
+    ctx.globalAlpha=0.10; ctx.fillStyle=css("--muted");
+    for(let i=0;i<D.n;i++){ if(visible(i)) continue; ctx.beginPath(); ctx.arc(cx+curX[i]*s,cy+curY[i]*s,1.6*zf,0,6.2832); ctx.fill(); }
+    ctx.globalAlpha=1;
+  }
+  if(VIEW==="dots"){
+    for(let i=0;i<D.n;i++){
+      if(!visible(i) || (RECOMPUTED && !RECOMPUTED.has(i))) continue;
+      ctx.fillStyle=pointColor(i); ctx.beginPath(); ctx.arc(cx+curX[i]*s,cy+curY[i]*s,2.4*zf,0,6.2832); ctx.fill();
+    }
+  }else{
+    const sz=13*Math.min(view.k,4), bw=Math.max(1,Math.min(3,1.2*zf));
+    for(let i=0;i<D.n;i++){
+      if(!visible(i) || (RECOMPUTED && !RECOMPUTED.has(i))) continue;
+      const x=cx+curX[i]*s, y=cy+curY[i]*s;
+      if(x<-sz||y<-sz||x>r.width+sz||y>H+sz) continue;
+      const img=getImg(i); if(!img.complete||!img.naturalWidth) continue;
+      ctx.drawImage(img,x-sz/2,y-sz/2,sz,sz);
+      if(VIEW==="borders"){ ctx.lineWidth=bw; ctx.strokeStyle=pointColor(i); ctx.strokeRect(x-sz/2,y-sz/2,sz,sz); }
+    }
+  }
+  const hi=pinned!=null?pinned:hoverIdx;
+  if(hi>=0){
+    const x=cx+curX[hi]*s, y=cy+curY[hi]*s;
+    ctx.strokeStyle=css("--accent"); ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(x,y,Math.max(7,3*zf),0,6.2832); ctx.stroke();
+  }
+  if(view.k>1.01){
+    ctx.fillStyle=css("--ink2"); ctx.font="12px system-ui"; ctx.textAlign="right";
+    ctx.fillText(view.k.toFixed(1)+"×  ·  double-click to reset", r.width-14, H-14); ctx.textAlign="left";
+  }
+}
+function nearest(mx,my){
+  const {cx,cy,s}=proj(); let best=-1,bd=1e9;
+  for(let i=0;i<D.n;i++){
+    if(!visible(i) || (RECOMPUTED && !RECOMPUTED.has(i))) continue;
+    const dx=cx+curX[i]*s-mx, dy=cy+curY[i]*s-my, d=dx*dx+dy*dy; if(d<bd){bd=d;best=i}
+  }
+  return bd<400?best:-1;
+}
+
+// ---- crop + frame cards -----------------------------------------------------
+const fmtPct=v=>(v*100).toFixed(v<0.001?3:2)+"%";
+function showCrop(i){
+  const meta=document.getElementById("hoverMeta"), img=document.getElementById("hoverImg");
+  img.style.visibility=i<0?"hidden":"visible";
+  if(i<0){ img.removeAttribute("src"); meta.innerHTML='<span class="hint">Hover a point to see the crop. Click to pin it.</span>'; return; }
+  const P=D.points, c=P.cat[i], cm=D.category_metrics, dom=D.domains[D.cat_domain[c]];
+  img.src=cropSrc(i);
+  meta.innerHTML=`<b class="big">${D.categories[c]}</b><br>
+    <span style="color:${DOMAIN_COLORS[dom]||DOMAIN_COLORS.other}">&#9679;</span> ${dom}
+    · <span style="color:${fmtColor(P.fmt[i])}">&#9632;</span> ${D.formats[P.fmt[i]]}<br>
+    child <b>${D.children[P.child[i]]}</b> · <b>${P.age[i].toFixed(1)}</b> mo${P.home[i]?" · home scene":""}<br>
+    <span class="hint">${P.video[i]} · frame ${P.fnum[i]}</span><br>
+    global <b>${cm.global[c].toFixed(2)}</b> · local <b>${cm.local[c].toFixed(2)}</b><br>
+    prevalence <b>${fmtPct(cm.prevalence[c])}</b> of frames · depicted <b>${Math.round(cm.depicted_share[c]*100)}%</b>`;
+}
+const frameImg=new Image(); let frameFor=-1;
+function showFrame(i){
+  const fc=document.getElementById("frameCv"), x=fc.getContext("2d"), list=document.getElementById("frameList");
+  const dpr=window.devicePixelRatio||1, W=200, Hh=Math.round(W*D.frame_wh[1]/D.frame_wh[0]);
+  fc.width=W*dpr; fc.height=Hh*dpr; fc.style.width=W+"px"; fc.style.height=Hh+"px"; x.setTransform(dpr,0,0,dpr,0,0);
+  x.clearRect(0,0,W,Hh);
+  if(i<0){ list.innerHTML='<span class="hint">Pin a crop to see its frame.</span>'; frameFor=-1; return; }
+  const P=D.points, j=P.frame[i], boxes=D.frame_boxes[j], sc=W/D.frame_wh[0], tb=P.bbox[i];
+  const isT=b=>Math.abs(b[2]-tb[0])<=1&&Math.abs(b[3]-tb[1])<=1&&Math.abs(b[4]-tb[2])<=1&&Math.abs(b[5]-tb[3])<=1;
+  const paint=()=>{
+    x.clearRect(0,0,W,Hh); if(frameImg.complete&&frameImg.naturalWidth) x.drawImage(frameImg,0,0,W,Hh);
+    if(FRAMEMODE==="none") return;
+    x.font="9px system-ui";
+    for(const b of boxes){
+      const t=isT(b); if(FRAMEMODE==="target"&&!t) continue;
+      x.lineWidth=t?2.5:1; x.strokeStyle=t?"#eb6834":"rgba(255,255,255,.85)";
+      x.strokeRect(b[2]*sc,b[3]*sc,(b[4]-b[2])*sc,(b[5]-b[3])*sc);
+      if(!t){ x.fillStyle="rgba(0,0,0,.55)"; const tw=x.measureText(b[0]).width+4;
+        x.fillRect(b[2]*sc,b[3]*sc,tw,11); x.fillStyle="#fff"; x.fillText(b[0],b[2]*sc+2,b[3]*sc+8.5); }
+    }
+  };
+  if(frameFor!==j){ frameImg.onload=paint; frameImg.src=frameSrc(j); frameFor=j; } else paint();
+  const sorted=boxes.slice().sort((a,b)=>isT(b)-isT(a)||a[0].localeCompare(b[0]));
+  list.innerHTML=`<div class="hint" style="margin-bottom:4px">${boxes.length} Qwen boxes</div>`+
+    sorted.map(b=>`<div class="${isT(b)?"tgt":""}">${b[0]}${b[1]>0?` <span class="hint">(${D.formats[b[1]]})</span>`:""}</div>`).join("");
+}
+
+// ---- category scatter -------------------------------------------------------
+const AXES={
+  freq_global:{x:"prevalence",y:"global",xlab:"frame prevalence (log)",ylab:"global dispersion",xlog:true},
+  freq_local:{x:"prevalence",y:"local",xlab:"frame prevalence (log)",ylab:"local dispersion (kNN)",xlog:true},
+  global_local:{x:"global",y:"local",xlab:"global dispersion",ylab:"local dispersion (kNN)"},
+  dep_global:{x:"depicted_share",y:"global",xlab:"depicted share of boxes",ylab:"global dispersion"},
+  dep_local:{x:"depicted_share",y:"local",xlab:"depicted share of boxes",ylab:"local dispersion (kNN)"},
+};
+function spearman(xs,ys){
+  const rank=a=>{const idx=a.map((v,i)=>[v,i]).sort((p,q)=>p[0]-q[0]); const r=new Array(a.length); let i=0;
+    while(i<idx.length){let j=i; while(j+1<idx.length&&idx[j+1][0]===idx[i][0])j++; const avg=(i+j)/2+1;
+      for(let k=i;k<=j;k++)r[idx[k][1]]=avg; i=j+1;} return r;};
+  const rx=rank(xs), ry=rank(ys), n=xs.length, mx=rx.reduce((a,b)=>a+b)/n, my=ry.reduce((a,b)=>a+b)/n;
+  let sxy=0,sx=0,sy=0; for(let i=0;i<n;i++){const dx=rx[i]-mx,dy=ry[i]-my; sxy+=dx*dy; sx+=dx*dx; sy+=dy*dy;}
+  return sxy/Math.sqrt(sx*sy||1);
+}
+function highlightedCats(){
+  const s=new Set(sel.cat);
+  if(!s.size && sel.dom.size) D.categories.forEach((_,ci)=>{ if(sel.dom.has(D.cat_domain[ci])) s.add(ci); });
+  if(!s.size && pinned!=null) s.add(D.points.cat[pinned]);
+  else if(!s.size && hoverIdx>=0) s.add(D.points.cat[hoverIdx]);
+  return s;
+}
+function drawCat(){
+  const cv2=document.getElementById("catScatter"), x=cv2.getContext("2d"), cm=D.category_metrics, A=AXES[AXISMODE];
+  const dpr=window.devicePixelRatio||1, w=Math.max(120,cv2.parentElement.clientWidth-30), h=250;
+  cv2.width=w*dpr; cv2.height=h*dpr; cv2.style.width=w+"px"; cv2.style.height=h+"px";
+  x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,w,h);
+  const hl=highlightedCats(), xf=v=>A.xlog?Math.log10(v):v;
+  const pts=D.categories.map((_,ci)=>({ci,xx:xf(cm[A.x][ci]),yy:cm[A.y][ci]})).filter(p=>isFinite(p.xx));
+  const xs=pts.map(p=>p.xx), ys=pts.map(p=>p.yy);
+  const xlo=Math.min(...xs),xhi=Math.max(...xs),ylo=Math.min(...ys),yhi=Math.max(...ys), pL=34,pB=26,pT=10,pR=10;
+  const PX=v=>pL+(w-pL-pR)*((v-xlo)/(xhi-xlo||1)), PY=v=>h-pB-(h-pB-pT)*((v-ylo)/(yhi-ylo||1));
+  x.strokeStyle=css("--grid"); x.lineWidth=1; x.beginPath(); x.moveTo(pL,pT); x.lineTo(pL,h-pB); x.lineTo(w-pR,h-pB); x.stroke();
+  x.fillStyle=css("--muted"); x.font="10px system-ui"; x.textAlign="center"; x.fillText(A.xlab,pL+(w-pL-pR)/2,h-6);
+  x.save(); x.translate(11,pT+(h-pB-pT)/2); x.rotate(-Math.PI/2); x.fillText(A.ylab,0,0); x.restore(); x.textAlign="left";
+  x.fillStyle=css("--axis");
+  for(const p of pts){ if(hl.has(p.ci)) continue; x.beginPath(); x.arc(PX(p.xx),PY(p.yy),2.4,0,6.2832); x.fill(); }
+  const labelIt=hl.size<=12;
+  for(const p of pts){
+    if(!hl.has(p.ci)) continue;
+    const col=DOMAIN_COLORS[D.domains[D.cat_domain[p.ci]]]||DOMAIN_COLORS.other, px=PX(p.xx), py=PY(p.yy);
+    x.fillStyle=col; x.beginPath(); x.arc(px,py,4.2,0,6.2832); x.fill(); x.strokeStyle=css("--surface"); x.lineWidth=1.5; x.stroke();
+    if(labelIt){ x.fillStyle=css("--ink"); x.font="600 11px system-ui"; const lab=D.categories[p.ci], tw=x.measureText(lab).width;
+      let lx=px+7; if(lx+tw>w-pR) lx=px-7-tw; x.fillText(lab,lx,py+3.5); }
+  }
+  const list=document.getElementById("catList"), cats=[...hl].sort((a,b)=>cm.global[b]-cm.global[a]);
+  document.getElementById("catHint").textContent=`Spearman rho over all ${pts.length} = ${spearman(xs,ys).toFixed(2)}`+(sel.cat.size?` · ${sel.cat.size} selected`:"");
+  list.innerHTML=cats.length
+    ? `<div class="crow head"><span></span><span class="cn">category</span><span class="cv">prev.</span><span class="cv">global</span><span class="cv">local</span></div>`+
+      cats.map(ci=>`<div class="crow"><span class="dot" style="background:${DOMAIN_COLORS[D.domains[D.cat_domain[ci]]]||DOMAIN_COLORS.other}"></span>`+
+        `<span class="cn">${D.categories[ci]}</span><span class="cv">${fmtPct(cm.prevalence[ci])}</span>`+
+        `<span class="cv">${cm.global[ci].toFixed(2)}</span><span class="cv">${cm.local[ci].toFixed(2)}</span></div>`).join("")
+    : `<div class="hint">All ${D.categories.length} categories plotted. Select categories or domains to highlight them.</div>`;
+}
+
+// ---- single-category montage: age bin (columns) x format (rows) --------------
+function renderMontage(){
+  const panel=document.getElementById("montagePanel");
+  if(sel.cat.size!==1){ panel.style.display="none"; return; }
+  const ci=[...sel.cat][0], P=D.points; panel.style.display="block";
+  document.getElementById("montageTitle").textContent=`“${D.categories[ci]}” by age bin and format`;
+  const cm=D.category_metrics, idx=[]; for(let i=0;i<D.n;i++) if(P.cat[i]===ci && visible(i)) idx.push(i);
+  document.getElementById("montageSub").innerHTML=`${idx.length} crops shown (other filters apply) · `+
+    `global <b>${cm.global[ci].toFixed(2)}</b> · local <b>${cm.local[ci].toFixed(2)}</b> · `+
+    `prevalence ${fmtPct(cm.prevalence[ci])} (real only ${fmtPct(cm.prevalence_real[ci])}) · depicted ${Math.round(cm.depicted_share[ci]*100)}% · `+
+    `sample n = ${cm.n_sample[ci]}. Click a crop to pin it.`;
+  let html=`<div></div>`+D.age_bins.map(b=>`<div class="mh">${b}</div>`).join("");
+  D.formats.forEach((f,fi)=>{
+    const rows=D.age_bins.map((_,bi)=>idx.filter(i=>P.fmt[i]===fi&&P.age_bin[i]===bi));
+    if(!rows.some(r=>r.length)) return;
+    html+=`<div class="mh" style="color:${fmtColor(fi)}">${f}</div>`+rows.map(r=>`<div class="cell">${
+      r.map(i=>`<img loading="lazy" data-i="${i}" src="${cropSrc(i)}" title="${D.children[P.child[i]]} · ${P.age[i].toFixed(1)} mo">`).join("")}</div>`).join("");
+  });
+  const m=document.getElementById("montage"); m.innerHTML=html;
+  m.querySelectorAll("img").forEach(im=>im.onclick=()=>pin(+im.dataset.i));
+}
+
+// ---- footer / legend ----------------------------------------------------------
+function updateStats(){
+  let vis=0, dep=0; const cs=new Set(), ks=new Set(), P=D.points;
+  for(let i=0;i<D.n;i++) if(visible(i)){ vis++; cs.add(P.cat[i]); ks.add(P.child[i]); if(D.formats[P.fmt[i]]!=="real") dep++; }
+  document.getElementById("fVis").textContent=vis.toLocaleString();
+  document.getElementById("fTot").textContent=D.n.toLocaleString();
+  document.getElementById("fCats").textContent=cs.size;
+  document.getElementById("fKids").textContent=ks.size;
+  document.getElementById("fDep").textContent=vis?Math.round(dep/vis*100)+"%":"-";
+}
+function drawLegend(){
+  const el=document.getElementById("legend"), row=(c,t)=>`<div class="row"><span class="sw" style="background:${c}"></span>${t}</div>`;
+  if(COLORBY==="domain") el.innerHTML=D.domains.map(d=>row(DOMAIN_COLORS[d]||DOMAIN_COLORS.other,d)).join("");
+  else if(COLORBY==="format") el.innerHTML=D.formats.map((f,fi)=>row(fmtColor(fi),f)).join("");
+  else if(COLORBY==="age") el.innerHTML=D.age_bins.map((b,bi)=>row(ageColor(bi),b)).join("");
+  else if(COLORBY==="child") el.innerHTML=`<div class="row"><b>Child</b></div><div class="row" style="color:var(--muted)">${D.children.length} hues · hover a point to name the child · filter with the chips</div>`;
+  else if(COLORBY==="category"){
+    const pal=CAT_PAL||(CAT_PAL=buildCatPalette()), s=[...sel.cat];
+    el.innerHTML=s.length?`<div class="row"><b>Category</b></div>`+s.slice(0,12).map(ci=>row(pal[ci],D.categories[ci])).join("")+(s.length>12?`<div class="row" style="color:var(--muted)">+${s.length-12} more</div>`:"")
+      :`<div class="row"><b>Category</b></div><div class="row" style="color:var(--muted)">hues grouped by domain · hover to name</div>`;
+  }else{
+    const [lo,hi]=metricRange(COLORBY);
+    el.innerHTML=`<div class="row"><b>${COLORBY==="global"?"Global":"Local"} dispersion (category)</b></div>`+row(seqColor(0),lo.toFixed(1)+" (tight)")+row(seqColor(1),hi.toFixed(1)+" (spread)");
+  }
+}
+
+// ---- controls -----------------------------------------------------------
+function refresh(){ updateRecomputeBtn(); draw(); updateStats(); drawCat(); renderMontage(); drawLegend(); }
+function chipGroup(elId, items, set, swatch){
+  const el=document.getElementById(elId);
+  el.innerHTML=items.map((t,i)=>`<button class="chip" data-i="${i}">${swatch?`<span class="sw" style="background:${swatch(i)}"></span>`:""}${t}</button>`).join("");
+  el.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; set.has(i)?set.delete(i):set.add(i); b.classList.toggle("on");
+    if(RECOMPUTED) resetLayout(); refresh();
+  });
+}
+function buildChips(){
+  chipGroup("domChips", D.domains, sel.dom, i=>DOMAIN_COLORS[D.domains[i]]||DOMAIN_COLORS.other);
+  chipGroup("fmtChips", D.formats, sel.fmt, fmtColor);
+  chipGroup("ageChips", D.age_bins, sel.age, ageColor);
+  chipGroup("childChips", D.children, sel.child, childColor);
+  chipGroup("catChips", D.categories, sel.cat, i=>(CAT_PAL||(CAT_PAL=buildCatPalette()))[i]);
+  document.getElementById("catCount").textContent=`(${D.categories.length})`;
+  document.getElementById("childCount").textContent=`(${D.children.length})`;
+}
+document.getElementById("catSearch").oninput=e=>{
+  const q=e.target.value.trim().toLowerCase();
+  document.querySelectorAll("#catChips .chip").forEach(b=>{ b.style.display=!q||D.categories[+b.dataset.i].includes(q)?"":"none"; });
+};
+function segHandler(id,fn){
+  document.getElementById(id).onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
+    [...b.parentElement.children].forEach(x=>x.classList.toggle("on",x===b)); fn(b.dataset.v); };
+}
+segHandler("layoutSeg",v=>{ if(RECOMPUTED) resetLayout(); setLayout(v,true); });
+segHandler("colorSeg",v=>{ COLORBY=v; drawLegend(); draw(); });
+segHandler("thumbSeg",v=>{ VIEW=v; draw(); });
+segHandler("axisSeg",v=>{ AXISMODE=v; drawCat(); });
+segHandler("frameSeg",v=>{ FRAMEMODE=v; showFrame(pinned!=null?pinned:-1); });
+function applyTheme(mode){
+  const root=document.documentElement; mode==="auto"?root.removeAttribute("data-theme"):root.setAttribute("data-theme",mode);
+  try{localStorage.setItem("bvqexpl-theme",mode)}catch(e){}
+  if(D) requestAnimationFrame(()=>{draw();drawCat();drawLegend();});
+}
+segHandler("themeSeg",applyTheme);
+(function(){ let m="auto"; try{m=localStorage.getItem("bvqexpl-theme")||"auto"}catch(e){}
+  document.querySelectorAll("#themeSeg button").forEach(x=>x.classList.toggle("on",x.dataset.v===m)); applyTheme(m);
+  window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{ if(D) requestAnimationFrame(()=>{draw();drawCat();drawLegend();}); });
+})();
+document.getElementById("resetBtn").onclick=()=>{
+  if(RECOMPUTED) resetLayout();
+  Object.values(sel).forEach(s=>s.clear()); pinned=null;
+  document.querySelectorAll(".chip.on").forEach(c=>c.classList.remove("on"));
+  const cs=document.getElementById("catSearch"); cs.value=""; cs.oninput({target:cs});
+  showCrop(-1); showFrame(-1); document.getElementById("pinHint").textContent=""; refresh();
+};
+
+// ---- re-embed the visible selection with a fresh in-browser t-SNE ---------------
+function rngv(n){ const x=Math.sin(n*12.9898)*43758.5453; return x-Math.floor(x); }
+function tsne(rows,opts){
+  const LR=opts.lr||10, perplexity=opts.perplexity||20, iters=opts.iters||300, m=rows.length, dim=rows[0].length;
+  const Dm=new Float64Array(m*m);
+  for(let i=0;i<m;i++) for(let j=i+1;j<m;j++){ let s=0; const a=rows[i],b=rows[j]; for(let k=0;k<dim;k++){const d=a[k]-b[k]; s+=d*d;} Dm[i*m+j]=s; Dm[j*m+i]=s; }
+  const P=new Float64Array(m*m), logU=Math.log(perplexity);
+  for(let i=0;i<m;i++){
+    let bMin=-Infinity,bMax=Infinity,beta=1,t=0; const row=new Float64Array(m);
+    while(t++<50){
+      let sum=0; for(let j=0;j<m;j++){ row[j]=i===j?0:Math.exp(-Dm[i*m+j]*beta); sum+=row[j]; } sum=sum||1e-12;
+      let Hh=0; for(let j=0;j<m;j++){ const p=row[j]/sum; if(p>1e-12) Hh-=p*Math.log(p); }
+      const diff=Hh-logU; if(Math.abs(diff)<1e-5) break;
+      if(diff>0){ bMin=beta; beta=bMax===Infinity?beta*2:(beta+bMax)/2; } else { bMax=beta; beta=bMin===-Infinity?beta/2:(beta+bMin)/2; }
+    }
+    let sum=0; for(let j=0;j<m;j++){ row[j]=i===j?0:Math.exp(-Dm[i*m+j]*beta); sum+=row[j]; } sum=sum||1e-12;
+    for(let j=0;j<m;j++) P[i*m+j]=row[j]/sum;
+  }
+  const EX=4;
+  for(let i=0;i<m;i++) for(let j=i+1;j<m;j++){ const v=Math.max((P[i*m+j]+P[j*m+i])/(2*m)*EX,1e-12); P[i*m+j]=v; P[j*m+i]=v; }
+  const Y=Array.from({length:m},(_,i)=>[(rngv(i)-.5)*1e-3,(rngv(i+7)-.5)*1e-3]);
+  const gains=Array.from({length:m},()=>[1,1]), Yv=Array.from({length:m},()=>[0,0]); let mom=.5;
+  for(let it=0;it<iters;it++){
+    if(it===Math.min(100,iters>>2)) for(let i=0;i<m*m;i++) P[i]/=EX;
+    if(it===250) mom=.8;
+    const num=new Float64Array(m*m); let qs=0;
+    for(let i=0;i<m;i++) for(let j=i+1;j<m;j++){ const dx=Y[i][0]-Y[j][0],dy=Y[i][1]-Y[j][1],q=1/(1+dx*dx+dy*dy); num[i*m+j]=q; num[j*m+i]=q; qs+=2*q; }
+    qs=qs||1e-12;
+    for(let i=0;i<m;i++){
+      let gx=0,gy=0; for(let j=0;j<m;j++){ if(i===j) continue; const mult=(P[i*m+j]-num[i*m+j]/qs)*num[i*m+j]; gx+=mult*(Y[i][0]-Y[j][0]); gy+=mult*(Y[i][1]-Y[j][1]); }
+      const g=[4*gx,4*gy];
+      for(let d=0;d<2;d++){ gains[i][d]=(g[d]>0)!==(Yv[i][d]>0)?gains[i][d]+.2:Math.max(gains[i][d]*.8,.01); Yv[i][d]=mom*Yv[i][d]-LR*gains[i][d]*g[d]; Y[i][d]+=Yv[i][d]; }
+    }
+    let a=0,b=0; for(let i=0;i<m;i++){a+=Y[i][0];b+=Y[i][1];} a/=m;b/=m; for(let i=0;i<m;i++){Y[i][0]-=a;Y[i][1]-=b;}
+  }
+  return Y;
+}
+function visibleIdx(){ const a=[]; for(let i=0;i<D.n;i++) if(visible(i)) a.push(i); return a; }
+function updateRecomputeBtn(){
+  const btn=document.getElementById("recomputeBtn"); if(btn._flash) return;
+  if(RECOMPUTED){ btn.textContent="Back to full layout"; return; }
+  const n=anyFilter()?visibleIdx().length:0;
+  btn.textContent="Re-embed selected";
+  btn.title=!n?"filter first (chips above), then re-run t-SNE on just those crops":n>RECOMPUTE_MAX?`too many crops (${n}); narrow to ≤${RECOMPUTE_MAX}`:`re-run t-SNE on these ${n} crops (DINOv3, PCA-50)`;
+}
+function flashBtn(msg){ const b=document.getElementById("recomputeBtn"); b._flash=true; b.textContent=msg; setTimeout(()=>{b._flash=false; updateRecomputeBtn();},2200); }
+async function recompute(){
+  const idx=visibleIdx();
+  const btn=document.getElementById("recomputeBtn"); btn._flash=true; btn.textContent="loading…";
+  if(!FEATURES) FEATURES=(await (await fetch(`${DATA}/features.json`)).json()).pca50;
+  btn.textContent="computing…"; await new Promise(r=>setTimeout(r,30));
+  const Y=tsne(idx.map(i=>FEATURES[i]),{perplexity:Math.min(30,Math.max(5,Math.floor(idx.length/4))),iters:300,lr:10});
+  let mx=0; for(const p of Y) mx=Math.max(mx,Math.abs(p[0]),Math.abs(p[1])); mx=mx||1;
+  const nx=curX.slice(), ny=curY.slice(); idx.forEach((i,k)=>{ nx[i]=Y[k][0]/mx*100; ny[i]=Y[k][1]/mx*100; });
+  RECOMPUTED=new Set(idx); view={k:1,tx:0,ty:0}; btn._flash=false;
+  document.getElementById("fLayout").textContent=`re-embedded (${idx.length})`;
+  morphTo(nx,ny,true); updateRecomputeBtn();
+}
+function resetLayout(){ RECOMPUTED=false; setLayout(LAYOUT,false); updateRecomputeBtn(); }
+document.getElementById("recomputeBtn").onclick=()=>{
+  if(RECOMPUTED){ resetLayout(); return; }
+  const n=anyFilter()?visibleIdx().length:0;
+  if(n<2) return flashBtn("filter first"); if(n>RECOMPUTE_MAX) return flashBtn(`too many (${n})`);
+  recompute().catch(e=>flashBtn("error: "+e.message));
+};
+
+// ---- zoom / pan / hover / pin ---------------------------------------------------
+function pin(i){
+  pinned=(i>=0&&pinned!==i)?i:null;
+  showCrop(pinned!=null?pinned:hoverIdx); showFrame(pinned!=null?pinned:-1);
+  document.getElementById("pinHint").textContent=pinned!=null?"(pinned: click again to release)":"";
+  draw(); drawCat();
+}
+let dragging=false, dragMoved=false, dragStart=null, panStart=null;
+cv.addEventListener("wheel",e=>{
+  e.preventDefault(); const r=cv.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top, b=baseProj();
+  const dx=(mx-(b.cx+view.tx))/(b.s*view.k), dy=(my-(b.cy+view.ty))/(b.s*view.k);
+  view.k=clamp(view.k*Math.exp(-e.deltaY*0.0016),1,40);
+  view.tx=mx-b.cx-dx*b.s*view.k; view.ty=my-b.cy-dy*b.s*view.k; if(view.k===1){view.tx=0;view.ty=0;}
+  draw();
+},{passive:false});
+cv.addEventListener("mousedown",e=>{ dragging=true; dragMoved=false; dragStart=[e.clientX,e.clientY]; panStart=[view.tx,view.ty]; });
+window.addEventListener("mouseup",()=>{ dragging=false; cv.style.cursor="crosshair"; });
+cv.addEventListener("mousemove",e=>{
+  const r=cv.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
+  if(dragging){ const ddx=e.clientX-dragStart[0], ddy=e.clientY-dragStart[1];
+    if(Math.abs(ddx)+Math.abs(ddy)>3 && view.k>1){ dragMoved=true; cv.style.cursor="grabbing"; view.tx=panStart[0]+ddx; view.ty=panStart[1]+ddy; draw(); }
+    return; }
+  const i=nearest(mx,my);
+  if(i!==hoverIdx){ hoverIdx=i; if(pinned==null){ showCrop(i); if(!sel.cat.size&&!sel.dom.size) drawCat(); } draw(); }
+});
+cv.addEventListener("mouseleave",()=>{ hoverIdx=-1; if(pinned==null&&!dragging){ showCrop(-1); drawCat(); } draw(); });
+cv.addEventListener("click",e=>{ if(dragMoved){dragMoved=false; return;} const r=cv.getBoundingClientRect(); pin(nearest(e.clientX-r.left,e.clientY-r.top)); });
+cv.addEventListener("dblclick",()=>{ view={k:1,tx:0,ty:0}; draw(); });
+window.addEventListener("resize",()=>{ resize(); drawCat(); });
+
+// ---- boot -------------------------------------------------------------------
+(async function(){
+  D=await (await fetch(`${DATA}/points.json`)).json();
+  document.getElementById("hN").textContent=D.n.toLocaleString();
+  const m=D.meta;
+  document.getElementById("metaNote").innerHTML=
+    `${m.model}. Source: ${m.source}; ${m.per_bin} crops per category and age bin, seed ${m.seed}. `+
+    `Layouts: t-SNE (perplexity 30) and UMAP (15 neighbors) on PCA-50 of L2-normalized, feature-wise z-scored vectors; positions carry no metric meaning. `+
+    `<b>Dispersion is exploratory</b> (not a manuscript measure): CCN 2026 definitions in the same z-scored space, Euclidean; `+
+    `global = mean distance to the category centroid, local = mean distance to the ${m.k} nearest neighbors; `+
+    `${m.n_disp} random boxes per category (all formats, equal n), averaged over ${m.n_draws} draws. `+
+    `Prevalence = share of all sampled frames with the category (results/main_set_things27/prevalence.csv). `+
+    `Depicted share = toy, drawing, photo or screen boxes over all boxes. Built by explorer/build_explorer_data.py.`;
+  buildChips(); drawLegend(); resize(); setLayout("tsne",false); updateStats(); drawCat(); showFrame(-1); updateRecomputeBtn();
+})();
+</script>
+</body>
+</html>
