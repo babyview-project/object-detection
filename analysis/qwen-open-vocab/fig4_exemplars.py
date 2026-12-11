@@ -13,6 +13,7 @@ Steps:
   python fig4_exemplars.py candidates     numbered contact sheets per category -> out/private/fig4_exemplars/sheets/
   (pick by eye: picks.csv = category, dataset, cand)
   python fig4_exemplars.py figure         both layout mocks -> out/private/fig4_exemplars/ (private: BabyView frames)
+  python fig4_exemplars.py grid           manuscript Fig. 3 (2026-12-11): main_fig_exemplars (private)
 """
 import sys
 from pathlib import Path
@@ -169,7 +170,8 @@ def draw_rows(fig, fx, fy, y0, LAB, W, letter="B"):
     import make_main_figures as F
     tiles = picked(); sim = similarity()
     ts = (W - LAB - 0.05 - (len(CATS) - 1) * COL_GAP) / len(CATS)
-    fig.text(fx(0.02), fy(y0 + 0.06), letter, fontsize=12, fontweight="bold", va="top")
+    if letter:
+        fig.text(fx(0.02), fy(y0 + 0.06), letter, fontsize=12, fontweight="bold", va="top")
     fig.text(fx(W - 0.05), fy(y0 + 0.06), SIM_NOTE, ha="right", va="top", fontsize=6.5, color=F.MUTED)
     yh = y0 + 0.12 + HEAD - 0.04
     for j, cat in enumerate(CATS):
@@ -240,5 +242,18 @@ def layout_columns():
     F.save(fig, "mock_rdms_exemplar_columns", private=True)
 
 
+def grid_figure():
+    """The grid on its own (2026-12-11: manuscript Fig. 3, the variability section; was panel B of the structure
+    figure): main_fig_exemplars, private (BabyView frames)."""
+    import matplotlib.pyplot as plt
+    import make_main_figures as F
+    F.style()
+    W, LAB = 7.0, 0.74
+    H = rows_height(W, LAB) + 0.04
+    fig = plt.figure(figsize=(W, H)); fx = lambda x: x / W; fy = lambda y: 1 - y / H  # noqa: E731
+    draw_rows(fig, fx, fy, 0.04, LAB, W, letter=None)
+    F.save(fig, "main_fig_exemplars", private=True)
+
+
 if __name__ == "__main__":
-    {"candidates": candidates, "columns": layout_columns}[sys.argv[1]]()
+    {"candidates": candidates, "columns": layout_columns, "grid": grid_figure}[sys.argv[1]]()
