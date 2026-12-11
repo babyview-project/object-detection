@@ -2,7 +2,7 @@
 
 Interactive page for browsing BabyView object crops by their DINOv3 embedding. It works like the CCN variability
 explorer (vislearnlab/babyview-variability-explorer), but uses the revision's data: Qwen3.8-27B open-vocabulary boxes
-(renamed labels) in the 150 main-set categories.
+(renamed labels) in the 150 main-set categories except `glasses` (149), left out because its crops are mostly faces.
 
 **Privacy: lab use only.** Crops and frames come from family homes. The payload sits in a `chmod 700` folder on /data2, and
 `serve.sh` binds to 127.0.0.1. Don't put this on GitHub Pages or any public host. A public version would need a

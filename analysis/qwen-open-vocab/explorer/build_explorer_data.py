@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import sys
 from multiprocessing import Pool
 from pathlib import Path
@@ -43,7 +44,8 @@ sys.path.insert(0, str(QOV)); sys.path.insert(0, str(REPO / "annotation" / "qwen
 SAMPLE = QOV / "out" / "private" / "bv_vedb_renamed" / "sample_dinov3.npz"
 GEOMETRY = QOV / "out" / "private" / "bv_vedb_renamed" / "geometry.csv.gz"
 PREVALENCE = QOV / "results" / "main_set_things27" / "prevalence.csv"
-MAIN = [l.strip() for l in open(REPO / "data" / "included_categories_qwen_core.txt") if l.strip()]
+EXCLUDE = {"glasses"}   # eyewear crops are mostly faces (identifiable); left out of the explorer (2026-12-11)
+MAIN = [l.strip() for l in open(REPO / "data" / "included_categories_qwen_core.txt") if l.strip() and l.strip() not in EXCLUDE]
 INDEX = Path("/ccn2b/dataset/babyview/2025.2/outputs/object_detections/qwen3.8-27b_setupB_t1/boxes_index_renamed.csv.gz")
 FRAMES = Path("/ccn2a/dataset/babyview/2025.2/extracted_frames_1fps")
 OUT = Path("/data2/j7yang/object-detection-offload/qwen_explorer")
@@ -144,7 +146,9 @@ def main():
     domains = sorted(prev.loc[MAIN, "domain"].unique(), key=lambda d: (d == "other", d))
 
     # ---- crops + frames ----------------------------------------------------------------------------------------
-    for sub in ("crops", "frames"):
+    for sub in ("crops", "frames"):                 # start empty: no images left over from an earlier build
+        if (OUT / sub).exists():
+            shutil.rmtree(OUT / sub)
         (OUT / sub).mkdir(parents=True, exist_ok=True)
     OUT.chmod(0o700)
     sel["frame_key"] = sel.video_id + "/" + sel.frame_number.astype(int).map("{:05d}".format)
@@ -167,7 +171,7 @@ def main():
     for ch in pd.read_csv(INDEX, chunksize=2_000_000, usecols=["video_id", "frame_number", "label_renamed", "format",
                                                                 "xmin", "ymin", "xmax", "ymax"]):
         key = ch.video_id + "/" + ch.frame_number.map("{:05d}".format)
-        ch = ch[key.isin(want)]
+        ch = ch[key.isin(want) & ~ch.label_renamed.isin(EXCLUDE)]   # excluded categories are not drawn either
         for k, r in zip(key[ch.index], ch.itertuples(index=False)):
             ctx[k].append([str(r.label_renamed), FORMATS.index(r.format) if r.format in FORMATS else -1,
                            int(r.xmin), int(r.ymin), int(r.xmax), int(r.ymax)])
