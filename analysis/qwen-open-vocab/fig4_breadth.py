@@ -24,7 +24,7 @@ F, Q, FS, M, DC, DL, MUTED = SI.F, SI.Q, SI.FS, SI.M, SI.DC, SI.DL, SI.MUTED
 OUT = M.HERE / "results" / "structure_150"
 OC, OT = SI.OTHER_COL, "#9C8B66"
 MIN_REAL = 30
-PANELS = ("all",)   # 2026-12-11: main Fig 4 shows BabyView all formats only; ("all", "real", "depicted") for all three
+PANELS = ("all", "depicted")   # 2026-12-11: Supplemental Fig A12 (all formats and depicted only); any of ("all", "real", "depicted")
 
 
 def main():
@@ -136,7 +136,7 @@ def main():
         fig.text(fx(xr), fy(Y0 - 0.10), f"{n} categories with enough exemplars", fontsize=6.3,
                  color=MUTED, va="bottom", ha="right")
     else:
-        fig.text(fx(xr), fy(Y0 + S + 0.30), f"all {k_}: the same {n} categories\nwith enough exemplars, same order",
+        fig.text(fx(xr), fy(Y0 + S + 0.30), ("both" if k_ == 2 else f"all {k_}") + f": the same {n} categories,\nsame order",
                  fontsize=5.8, color=MUTED, va="center", ha="right")
     # statistics (on the 592 categories, THINGS-27 domains; "other" not scored)
     g = np.array([dom[c] for c in oc]); grp = [d for d in mains if (g == d).sum() >= 3]
