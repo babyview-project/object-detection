@@ -2,3 +2,34 @@ measure,value,n
 spearman similarity to lvis vs to things,0.480887150540024,150
 spearman similarity to imagenet vs to things,0.7138717276323392,150
 spearman similarity to vedb vs to things,0.1381128050135562,150
+spearman similarity to vedb vs to lvis,0.3604373527712343,150
+share of categories most similar in things,0.03333333333333333,150
+share of categories most similar in lvis,0.3933333333333333,150
+share of categories most similar in imagenet,0.013333333333333334,150
+share of categories most similar in vedb,0.56,150
+share of categories more similar in vedb than lvis,0.5933333333333334,150
+share of categories least similar in things,0.52,150
+share of categories least similar in lvis,0.06,150
+share of categories least similar in imagenet,0.38,150
+share of categories least similar in vedb,0.04,150
+median range across datasets,0.34568018279982604,150
+"min mean similarity over datasets, animal",0.27349084483010133,17
+"max mean similarity over datasets, animal",0.619170839628974,17
+"min mean similarity over datasets, clothing",0.2520817872364379,18
+"max mean similarity over datasets, clothing",0.6201715729568494,18
+"min mean similarity over datasets, container",0.2420349096528977,22
+"max mean similarity over datasets, container",0.7437415316574136,22
+"min mean similarity over datasets, electronic device",0.3623570253077152,21
+"max mean similarity over datasets, electronic device",0.8067541119255358,21
+"min mean similarity over datasets, food",0.3204649146138657,9
+"max mean similarity over datasets, food",0.6598790270643997,9
+"min mean similarity over datasets, furniture",0.4573816134514506,9
+"max mean similarity over datasets, furniture",0.6932079281228436,9
+"min mean similarity over datasets, home decor",0.14694508316173702,10
+"max mean similarity over datasets, home decor",0.6827159990517501,10
+"min mean similarity over datasets, other",0.23986742114996593,19
+"max mean similarity over datasets, other",0.7916488002045311,19
+"min mean similarity over datasets, tool",0.21611987981376835,18
+"max mean similarity over datasets, tool",0.7555609358193225,18
+"min mean similarity over datasets, vehicle",0.29459312338220134,7
+"max mean similarity over datasets, vehicle",0.7146055024416774,7

@@ -1,0 +1,43 @@
+input,read_by,tier
+analysis/qwen-open-vocab/out/crossdataset_renamed_things27/tables_dinov3.npz,fig4_structure.py make_main_figures.py make_manuscript_figures.py make_revision_fig7_fig8.py,A (share)
+analysis/qwen-open-vocab/out/private/bv_vedb_renamed/frames.csv.gz,make_revision_fig7_fig8.py,anonymize/aggregate
+analysis/qwen-open-vocab/out/private/bv_vedb_renamed/unit_category_format.csv.gz,make_main_figures.py,anonymize/aggregate
+analysis/qwen-open-vocab/out/private/open_renamed/categories.csv,fig4_breadth.py fig4_structure.py make_main_figures.py make_manuscript_figures.py make_revision_fig7_fig8.py make_similarity_by_category.py si_rdm_all_categories.py,check
+analysis/qwen-open-vocab/out/private/open_renamed/sums_dinov3.npz,fig4_breadth.py fig4_structure.py si_rdm_all_categories.py,anonymize/aggregate
+analysis/qwen-open-vocab/out/private/open_renamed_things27/categories.csv,crowd_precision_figure.py fig4_breadth.py fig4_structure.py make_main_figures.py make_manuscript_figures.py make_revision_fig7_fig8.py make_similarity_by_category.py si_rdm_all_categories.py,check
+analysis/qwen-open-vocab/out/private/open_renamed_things27/frames_by_child.csv,make_manuscript_figures.py,anonymize/aggregate
+analysis/qwen-open-vocab/out/private/open_renamed_things27/frames_total.csv,make_manuscript_figures.py make_revision_fig7_fig8.py,check
+analysis/qwen-open-vocab/out/private/open_renamed_things27/sums_dinov3.npz,make_main_figures.py make_revision_fig7_fig8.py,anonymize/aggregate
+analysis/qwen-open-vocab/out/private/open_vedb_renamed_things27/frames_by_child.csv,make_manuscript_figures.py,anonymize/aggregate
+analysis/qwen-open-vocab/out/private/open_vedb_renamed_things27/frames_total.csv,make_manuscript_figures.py,check
+analysis/qwen-open-vocab/results/bv_vedb_renamed/scene_statistics_within_child_density.csv,make_revision_fig7_fig8.py,A (share)
+analysis/qwen-open-vocab/results/bv_vedb_renamed_things27_core/category_frequency_ratio_home_se.csv,make_manuscript_figures.py,A (share)
+analysis/qwen-open-vocab/results/bv_vedb_renamed_things27_core/category_frequency_ratio_se.csv,make_manuscript_figures.py,A (share)
+analysis/qwen-open-vocab/results/controls_renamed_things27_core/prevalence_spearman.csv,make_manuscript_figures.py,A (share)
+analysis/qwen-open-vocab/results/crossdataset_renamed/depiction_gap_bv_vs_vedb.csv,make_main_figures.py,A (share)
+analysis/qwen-open-vocab/results/crossdataset_renamed_things27_core/cluster_strength_by_domain_differences_core.csv,make_manuscript_figures.py,A (share)
+analysis/qwen-open-vocab/results/crossdataset_renamed_things27_core/cluster_strength_by_domain_real.csv,make_manuscript_figures.py,A (share)
+analysis/qwen-open-vocab/results/crossdataset_renamed_things27_core/cluster_strength_by_domain_real_differences.csv,make_manuscript_figures.py,A (share)
+analysis/qwen-open-vocab/results/crossdataset_renamed_things27_core/cluster_strength_core.csv,make_main_figures.py make_manuscript_figures.py,A (share)
+analysis/qwen-open-vocab/results/crossdataset_renamed_things27_core/cluster_strength_differences_core.csv,make_main_figures.py make_manuscript_figures.py,A (share)
+analysis/qwen-open-vocab/results/crossdataset_renamed_things27_core/format_depicted_by_domain.csv,make_main_figures.py,A (share)
+analysis/qwen-open-vocab/results/main_set_things27/long_tail_powerlaw.csv,make_main_figures.py make_manuscript_figures.py,A (share)
+analysis/qwen-open-vocab/results/main_set_things27/prevalence.csv,make_main_figures.py make_manuscript_figures.py,A (share)
+analysis/qwen-open-vocab/results/main_set_things27/similarity_categorywise.csv,make_main_figures.py make_similarity_by_category.py,A (share)
+analysis/qwen-open-vocab/results/open_renamed_things27/top_children_rdm_stats.csv,make_main_figures.py,A (share)
+analysis/qwen-open-vocab/results/structure_150/differences.csv,fig4_structure.py make_main_figures.py,A (share)
+analysis/qwen-open-vocab/results/structure_150/strength.csv,fig4_structure.py make_main_figures.py,A (share)
+analysis/talk-figures/unr-2026/figures/private/montages/picks/candidates.csv,make_main_figures.py,restricted (images)
+analysis/talk-figures/unr-2026/figures/private/montages/picks/fig2b_bv_picks.csv,make_main_figures.py,restricted (images)
+analysis/talk-figures/unr-2026/figures/private/montages/picks/fig2b_vedb_picks.csv,make_main_figures.py,restricted (images)
+annotation/crowd_core182/out/private/crowd/keep_tiers.csv,crowd_precision_figure.py,check
+annotation/gold_set/out/private/ra_scores/by_name.csv,make_manuscript_figures.py,anonymize/aggregate
+annotation/gold_set/out/private/ra_scores/format_confusion_no_body_parts.csv,make_manuscript_figures.py,check
+annotation/gold_set/out/private/ra_scores/interrater.csv,make_manuscript_figures.py,check
+annotation/gold_set/out/private/ra_scores/reviewed_frames.csv,make_manuscript_figures.py,anonymize/aggregate
+annotation/gold_set/out/private/ra_scores/scorecard_by_child.csv,make_manuscript_figures.py,anonymize/aggregate
+annotation/gold_set/out/private/ra_scores/scorecard_uncertainty.csv,make_manuscript_figures.py,check
+annotation/gold_set/out/private/ra_scores/summary.csv,make_manuscript_figures.py,check
+data/category_domains_things27.csv,fig4_structure.py,A (share)
+data/included_categories_qwen_core.txt,crowd_precision_figure.py fig4_breadth.py fig4_structure.py make_main_figures.py make_manuscript_figures.py make_revision_fig7_fig8.py make_similarity_by_category.py si_rdm_all_categories.py,A (share)
+data/included_categories_qwen_core_real.txt,make_manuscript_figures.py,A (share)

@@ -146,6 +146,9 @@ PICKS_DIR = M.HERE.parent / "talk-figures" / "unr-2026" / "figures" / "private" 
 def montage_tiles(cat, ds, n):
     """Exemplar crops for Fig. 2B: hand picks (picks.csv, panel fig3b_most_depicted) if present, else the candidates
     (BabyView: crowd-valid depicted crops, best crowd score first; VEDB: random draws). Returns [(path, format)]."""
+    if not PICKS_DIR.exists():                              # reproducibility capsule: no BabyView crops, gray tiles
+        t = pd.read_csv(M.HERE / "capsule" / "fig2b_tiles.csv").query("category == @cat and dataset == @ds").head(n)
+        return [(None, x) for x in t.format]
     C_ = pd.read_csv(PICKS_DIR / "candidates.csv")
     C_ = C_[(C_.panel == "fig3b_most_depicted") & (C_.category == cat) & (C_.dataset == ds)].drop_duplicates("file")
     fm = {"photo": "picture", "drawing": "picture"}
@@ -167,6 +170,8 @@ def montage_tiles(cat, ds, n):
 
 def montage_img(path):
     from PIL import Image
+    if path is None:                                        # capsule placeholder (see montage_tiles)
+        return np.full((160, 160, 3), 150, dtype=np.uint8)
     im = Image.open(path).convert("RGB"); r = min(im.size)
     im = im.crop(((im.width - r) // 2, (im.height - r) // 2, (im.width + r) // 2, (im.height + r) // 2))
     if MASK:

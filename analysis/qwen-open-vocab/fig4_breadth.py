@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Main Fig. 4 (2026-11-30; the 150-category comparison is Fig. 5, fig4_structure.py): BabyView RDMs over every
-open-vocabulary category with >= 30 depicted exemplars (592), all formats vs. depicted only (toys, pictures, screens),
-in the same order (THINGS-27 domain; "other" split for display by Qwen's hierarchy; average linkage within blocks on
+open-vocabulary category with >= 30 depicted exemplars (592): all formats, real only (2026-12-09; categories with >= 30
+real exemplars, 507, others gray) and depicted only (toys, pictures, screens), in the same order (THINGS-27 domain; "other" split for display by Qwen's hierarchy; average linkage within blocks on
 the all-format RDM). Same measure as Fig. 5. Each THINGS-27 domain's clustering (Delta/SD) in both, with a
 label-permutation test (2,000 shuffles, BH within each version); Spearman rho between the two RDMs.
 Outputs: main_fig_breadth (make_main_figures.save), results/structure_150/fig_breadth_clustering.csv
@@ -23,6 +23,7 @@ from scipy.stats import spearmanr
 F, Q, FS, M, DC, DL, MUTED = SI.F, SI.Q, SI.FS, SI.M, SI.DC, SI.DL, SI.MUTED
 OUT = M.HERE / "results" / "structure_150"
 OC, OT = SI.OTHER_COL, "#9C8B66"
+MIN_REAL = 30
 
 
 def main():
@@ -36,6 +37,8 @@ def main():
     Da = Q.rdm(pd.DataFrame(Sa / np.maximum(na, 1)[:, None], index=cats), cats)
     keep = np.ones(len(cats), bool); dc = cats
     Dd_sub = Q.rdm(pd.DataFrame((Sa - Sr)[keep] / nd[keep][:, None], index=dc), dc)
+    kr = nr >= MIN_REAL; rc = [c for c, k in zip(cats, kr) if k]           # real only: >= 30 real exemplars (gray otherwise)
+    Dr_sub = Q.rdm(pd.DataFrame(Sr[kr] / nr[kr][:, None], index=rc), rc)
     dom = {c: Q.DDOM.get(c, "other") for c in cats}
     qd = pd.read_csv(M.HERE / "out/private/open_renamed/categories.csv", index_col=0).domain
     disp = {c: (dom[c] if dom[c] != "other" else "other:" + SI.OTHER_SUB.get(qd.get(c, ""), "misc.")) for c in cats}
@@ -52,17 +55,21 @@ def main():
     pos = {c: i for i, c in enumerate(dc)}; Dd = np.full((n, n), np.nan)
     have = np.array([c in pos for c in oc]); hi = np.flatnonzero(have); src = [pos[oc[i]] for i in hi]
     Dd[np.ix_(hi, hi)] = Dd_sub[np.ix_(src, src)]
+    posr = {c: i for i, c in enumerate(rc)}; Dr = np.full((n, n), np.nan)
+    hr = np.flatnonzero([c in posr for c in oc]); srr = [posr[oc[i]] for i in hr]
+    Dr[np.ix_(hr, hr)] = Dr_sub[np.ix_(srr, srr)]
     dsp = np.array([disp[c] for c in oc]); nb = na[order]
     starts = [0] + [i for i in range(1, n) if dsp[i] != dsp[i - 1]]; ends = starts[1:] + [n]; uds = [dsp[a] for a in starts]
     col = lambda d: OC if d.startswith("other:") else DC.get(d, OC)  # noqa: E731
     tcol = lambda d: OT if d.startswith("other:") else DC.get(d, OC)  # noqa: E731
 
-    W = 7.0; LAB, S, GAP, RL = 1.05, 2.62, 0.14, 0.72; Y0 = 0.50; H = Y0 + S + 0.62
+    W = 7.0; LAB, GAP, RL = 1.05, 0.12, 0.72; S = (W - LAB - RL - 2 * GAP) / 3; Y0 = 0.50; H = Y0 + S + 0.62
     fig = plt.figure(figsize=(W, H)); fx = lambda x: x / W; fy = lambda y: 1 - y / H  # noqa: E731
     vir = plt.get_cmap("viridis").copy(); vir.set_bad("#E6E6E6")
     strip = ListedColormap([col(d) for d in uds]); sid = np.repeat(np.arange(len(uds)), np.diff(starts + [n]))
-    for j, (Dm, title, tc, sub) in enumerate([(A, "All formats", F.C["bv"], "toys, pictures, screens and real objects"),
-                                              (Dd, "Depicted only", "#7B4FA0", "toys, pictures and screens only")]):
+    for j, (Dm, title, tc, sub) in enumerate([(A, "All formats", F.C["bv"], "toys, pictures, screens, real objects"),
+                                              (Dr, "Real only", "#8DB3E2", f"real objects ({len(hr)}; gray: < {MIN_REAL})"),
+                                              (Dd, "Depicted only", "#7B4FA0", "toys, pictures and screens")]):
         x0 = LAB + j * (S + GAP)
         ax = fig.add_axes([fx(x0), fy(Y0 + S), fx(S), S / H])
         ax.imshow(np.ma.masked_invalid(G.pctn(Dm)), cmap=vir, vmin=0, vmax=1, interpolation="nearest")
@@ -73,7 +80,7 @@ def main():
         ax.axis("off")
         st = fig.add_axes([fx(x0), fy(Y0 - 0.02), fx(S), 0.06 / H])
         st.imshow(sid[None, :], cmap=strip, aspect="auto", vmin=-.5, vmax=len(uds) - .5, interpolation="nearest"); st.axis("off")
-        fig.text(fx(x0), fy(Y0 - 0.25), f"BabyView, {title.lower()}", fontsize=8.5, fontweight="bold", color=tc, va="bottom")
+        fig.text(fx(x0), fy(Y0 - 0.25), f"BabyView, {title.lower()}", fontsize=8, fontweight="bold", color=tc, va="bottom")
         fig.text(fx(x0), fy(Y0 - 0.10), sub, fontsize=6.3, color=MUTED, va="bottom")
     sl = fig.add_axes([fx(LAB - 0.08), fy(Y0 + S), fx(0.06), S / H])
     sl.imshow(sid[:, None], cmap=strip, aspect="auto", vmin=-.5, vmax=len(uds) - .5, interpolation="nearest"); sl.axis("off")
@@ -94,9 +101,9 @@ def main():
     fig.add_artist(plt.Line2D([fx(0.13), fx(0.09), fx(0.09), fx(0.13)], [fy(ya + .01), fy(ya + .01), fy(yb - .01), fy(yb - .01)], color=OT, lw=0.6))
     fig.text(fx(0.05), fy((ya + yb) / 2), f"other ({no})", rotation=90, ha="center", va="center", fontsize=6.2, color=OT, fontweight="bold")
     # example categories at the right of the depicted panel
-    xr = LAB + 2 * S + GAP; lab = []
+    xr = LAB + 3 * S + 2 * GAP; lab = []
     for a, b, d in zip(starts, ends, uds):
-        k = max(1, int(round((b - a) / 20)))
+        k = max(1, int(round((b - a) / 30)))
         for i in sorted([i for i in range(a, b) if have[i]], key=lambda i: -nd[order][i])[:k]:
             lab.append((i, oc[i], tcol(d)))
     lab.sort(); ys = np.array([Y0 + S * (i + .5) / n for i, _, _ in lab]); gap = 0.078
@@ -118,7 +125,7 @@ def main():
     cb.ax.text(-0.03, 0.5, "most similar", transform=cb.ax.transAxes, ha="right", va="center", fontsize=6)
     cb.ax.text(1.03, 0.5, "least similar", transform=cb.ax.transAxes, ha="left", va="center", fontsize=6)
     cb.set_label("distance (percentile)", fontsize=6, color=MUTED, labelpad=1)
-    fig.text(fx(LAB + 2 * S + GAP), fy(Y0 + S + 0.30), f"both: the {n} categories with at least\n30 depicted exemplars, same order", fontsize=5.8, color=MUTED, va="center", ha="right")
+    fig.text(fx(LAB + 3 * S + 2 * GAP), fy(Y0 + S + 0.30), f"all three: the {n} categories with at least\n30 depicted exemplars, same order", fontsize=5.8, color=MUTED, va="center", ha="right")
     # statistics (on the 592 categories, THINGS-27 domains; "other" not scored)
     g = np.array([dom[c] for c in oc]); grp = [d for d in mains if (g == d).sum() >= 3]
     rng = np.random.default_rng(0); rows = []
@@ -127,11 +134,21 @@ def main():
         p = np.array([(1 + (null[:, j] >= obs[j]).sum()) / 2001 for j in range(len(grp))]); q = DV.bh(p)
         rows += [dict(version=ver, domain=d, n=int((g == d).sum()), delta_sd=obs[j], null_975=np.percentile(null[:, j], 97.5),
                       p=p[j], q=q[j]) for j, d in enumerate(grp)]
+    # real only (added 2026-12-09, after the two above so their permutations are unchanged): on its categories
+    gr, Drs = g[hr], Dr[np.ix_(hr, hr)]; grp_r = [d for d in mains if (gr == d).sum() >= 3]
+    obs = DV.gdelta(Drs, gr, grp_r); null = np.array([DV.gdelta(Drs, rng.permutation(gr), grp_r) for _ in range(2000)])
+    p = np.array([(1 + (null[:, j] >= obs[j]).sum()) / 2001 for j in range(len(grp_r))]); q = DV.bh(p)
+    rows += [dict(version="real only", domain=d, n=int((gr == d).sum()), delta_sd=obs[j], null_975=np.percentile(null[:, j], 97.5),
+                  p=p[j], q=q[j]) for j, d in enumerate(grp_r)]
     iu = np.triu_indices(n, 1); rho = spearmanr(A[iu], Dd[iu]).statistic
+    def rho_(X, Y):
+        x, y = X[iu], Y[iu]; ok = np.isfinite(x) & np.isfinite(y); return spearmanr(x[ok], y[ok]).statistic
     st = pd.DataFrame(rows); st["rho_all_vs_depicted"] = rho
+    st["rho_all_vs_real"] = rho_(A, Dr); st["rho_real_vs_depicted"] = rho_(Dr, Dd); st["n_real_categories"] = len(hr)
     st.to_csv(OUT / "fig_breadth_clustering.csv", index=False); FS.dump("main_fig_breadth", st)
     F.save(fig, "main_fig_breadth")
-    print(n, "categories; rho", round(rho, 3)); print(st.pivot(index="domain", columns="version", values="delta_sd").round(2))
+    print(n, "categories; rho all-depicted", round(rho, 3), "all-real", round(rho_(A, Dr), 3), "real-depicted",
+          round(rho_(Dr, Dd), 3), "; real-only categories", len(hr)); print(st.pivot(index="domain", columns="version", values="delta_sd").round(2))
     print("max q", st.q.max())
 
 

@@ -7,7 +7,9 @@ B: RDM agreement (Spearman rho, lower triangle) on the 150 categories; depicted 
 C: overall domain clustering (Delta/SD, THINGS-27 domains, +-1 SE). Six datasets from structure_150 (strength.csv,
    differences.csv; * vs BabyView all formats, dagger vs real only, BH q < .05); depicted only computed here the same
    way (DD.dsd, 2,000 within-domain category bootstraps) on its categories.
-Output: main_fig4_structure (make_main_figures.save: figures/manuscript_things27 + manuscript_revision/figures_things27),
+Manuscript Fig. 5 (2026-12-09; Fig. 4 is the similarity-by-category plot): main_fig4_structure_exemplars (manuscript_revision/figures_things27 only, private:
+  BabyView frames) = A, exemplar grid B (fig4_exemplars.py), agreement C, clustering D.
+Output: main_fig4_structure (no exemplars; make_main_figures.save: figures/manuscript_things27 + manuscript_revision/figures_things27),
   results/structure_150/fig4_numbers.csv, fig4_agreement.csv, fig4_depicted_differences.csv;
   si_domain_bars(): manuscript_revision/figures_things27/figS_domain_clustering_values.{pdf,png}
   QOV_LABELS=renamed QOV_CATS=core QOV_DOMAINS=things27 python fig4_structure.py
@@ -107,7 +109,9 @@ def si_domain_bars():
     plt.close(fig); print("wrote figS_domain_clustering_values")
 
 
-def main():
+def main(exemplars=False):
+    """exemplars=True (the manuscript's Fig. 5 since 2026-12-09; private: BabyView frames): fig4_exemplars' grid as
+    panel B under A (one category per THINGS-27 domain); B, C become C, D. Without exemplars: the public version."""
     F.style()
     T = Q.tables()
     z = np.load(M.HERE / f"out/crossdataset_renamed{F._T}/tables_dinov3.npz", allow_pickle=True)
@@ -141,16 +145,21 @@ def main():
     dep = DD.dsd(Dsub, g); dep_se = np.std([DD.dsd(Dsub, g, ix) for ix in B], ddof=1)
     S.loc["bv_depicted", ["delta_sd", "se", "n"]] = [dep, dep_se, len(sub)]
     num = S.loc[[SK[k] for k in KS], ["n", "delta_sd", "se"]]
-    num.to_csv(OUT / "fig4_numbers.csv"); pd.DataFrame(A, index=KS, columns=KS).to_csv(OUT / "fig4_agreement.csv")
-    FS.dump("main_fig4_structure", num.reset_index())
-    import fig4c_options_mock as OPT                    # depicted only vs each dataset, on the depicted categories
-    OPT.depicted_diffs().to_csv(OUT / "fig4_depicted_differences.csv", index=False)
+    if not exemplars:                                   # tables once (identical in both versions)
+        num.to_csv(OUT / "fig4_numbers.csv"); pd.DataFrame(A, index=KS, columns=KS).to_csv(OUT / "fig4_agreement.csv")
+        FS.dump("main_fig4_structure", num.reset_index())
+        import fig4c_options_mock as OPT                # depicted only vs each dataset, on the depicted categories
+        OPT.depicted_diffs().to_csv(OUT / "fig4_depicted_differences.csv", index=False)
 
     # ---- layout (inches)
     W = 7.0; LAB, ST, g_ = 0.74, 0.07, 0.13
     sz = (W - LAB - 0.05 - 3 * g_) / 4
     y1 = 0.44; y2 = y1 + sz + 0.50; HA = y2 + sz + 0.12
-    HB = 3.10; H = HA + HB
+    HB = 3.10
+    if exemplars:
+        import fig4_exemplars as EX
+        yE = HA; HA += EX.rows_height(W, LAB)
+    H = HA + HB
     fig = plt.figure(figsize=(W, H)); fx = lambda x: x / W; fy = lambda y: 1 - y / H  # noqa: E731
     strip = ListedColormap([DC.get(d, "#BBBBBB") for d in uds]); sid = np.repeat(np.arange(len(uds)), np.diff(starts + [n]))
     vir = plt.get_cmap("viridis").copy(); vir.set_bad("#E6E6E6")
@@ -190,10 +199,12 @@ def main():
     fig.text(fx(xcb), fy(y1 + 0.72 * sz + 0.10), "gray: categories with fewer\nthan 30 depicted exemplars", fontsize=5.8,
              color=MUTED, va="top")
     fig.text(fx(0.02), fy(0.06), "A", fontsize=12, fontweight="bold", va="top")
+    if exemplars:
+        EX.draw_rows(fig, fx, fy, yE, LAB, W, letter="B")
 
     # ---- B: agreement triangle
     yb = HA + 0.10
-    fig.text(fx(0.02), fy(yb), "B", fontsize=12, fontweight="bold", va="top")
+    fig.text(fx(0.02), fy(yb), "C" if exemplars else "B", fontsize=12, fontweight="bold", va="top")
     # panel edges align with A: B's matrix starts at A's matrix edge (LAB); C's y-axis at A's third column, its right
     # edge at A's right edge; the letters sit outside these edges
     cell = 0.33; hx = LAB; hy = yb + 0.25
@@ -221,7 +232,7 @@ def main():
 
     # ---- C: overall clustering
     xC = LAB + 2 * (sz + g_); xR = LAB + 3 * (sz + g_) + sz
-    fig.text(fx(xC - 0.55), fy(yb), "C", fontsize=12, fontweight="bold", va="top")
+    fig.text(fx(xC - 0.55), fy(yb), "D" if exemplars else "C", fontsize=12, fontweight="bold", va="top")
     ax = fig.add_axes([fx(xC), fy(hy + 6 * cell), fx(xR - xC), 6 * cell / H])
     e = num.copy()
     ax.bar(range(7), e.delta_sd, yerr=e.se, color=[COL[k] for k in KS], width=0.5, error_kw=dict(lw=0.7, capsize=0, ecolor=INK))
@@ -242,9 +253,15 @@ def main():
     fig.text(fx(xC), fy(hy - 0.06), "Grouping by domain, all domains (±1 SE)", fontsize=7.3, color=MUTED, va="bottom")
     ax.text(0.99, 0.99, "* differs from BabyView all (q < .05)", transform=ax.transAxes, ha="right",
             va="top", fontsize=6, color=MUTED)
+    if exemplars:
+        F.save(fig, "main_fig4_structure_exemplars", private=True); return
     F.save(fig, "main_fig4_structure")
     print(num.round(3)); print(pd.DataFrame(A, index=KS, columns=KS).round(2))
 
 
 if __name__ == "__main__":
-    main(); si_domain_bars()
+    import sys
+    if "--exemplars" in sys.argv:
+        main(exemplars=True)
+    else:
+        main(); main(exemplars=True); si_domain_bars()

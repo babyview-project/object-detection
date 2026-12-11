@@ -1,0 +1,1 @@
+**/sums_dinov3.npz filter=lfs diff=lfs merge=lfs -text

@@ -145,6 +145,9 @@ def load_spec(paths=None) -> pd.DataFrame:
 def main():
     s = load_spec(sys.argv[1:] or None)
     e = evaluate(s)
+    if not TEX.exists():                                    # reproducibility capsule: no manuscript sources, values only
+        e["anchor_found"] = True
+        print("manuscript .tex not present: checking each number against its source table only")
     bad = e[~e.matches | ~e.anchor_found]
     print(f"{len(e)} numbers; {int(e.matches.sum())} match their source; {int((~e.anchor_found).sum())} anchors not found; "
           f"{int((e.error == 'no saved table').sum())} unsaved")

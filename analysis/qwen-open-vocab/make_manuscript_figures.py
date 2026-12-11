@@ -33,7 +33,8 @@ OUT = HERE / "figures" / ("manuscript" + _T); OUT.mkdir(parents=True, exist_ok=T
 DRAFT = V.manuscript_figures_dir(HERE.parent / "manuscript-2026" / "revision_private" / "manuscript_revision" / "figures")
 RESP = V.manuscript_figures_dir(HERE.parent / "manuscript-2026" / "revision_private" / "figures")
 for _d in (DRAFT, RESP):
-    _d.mkdir(exist_ok=True)
+    if _d.parent.exists():                                   # absent in the reproducibility capsule
+        _d.mkdir(exist_ok=True)
 RES_ = HERE / "results"
 PRIV = HERE / "out" / "private"
 

@@ -86,7 +86,17 @@ def main():
     S = pd.DataFrame(rows); S.to_csv(OUT / "similarity_by_domain.csv", index=False)
     w = cw.pivot(index="category", columns="other", values="cosine")
     summ = [dict(measure=f"spearman similarity to {a} vs to {b}", value=stats.spearmanr(w[a], w[b]).statistic, n=len(w))
-            for a, b in (("lvis", "things"), ("imagenet", "things"), ("vedb", "things"))]
+            for a, b in (("lvis", "things"), ("imagenet", "things"), ("vedb", "things"), ("vedb", "lvis"))]
+    top = w[list(OTHERS)].idxmax(axis=1)                    # which dataset is most similar to BabyView, per category
+    summ += [dict(measure=f"share of categories most similar in {o}", value=(top == o).mean(), n=len(w)) for o in OTHERS]
+    summ += [dict(measure="share of categories more similar in vedb than lvis", value=(w.vedb > w.lvis).mean(), n=len(w))]
+    low = w[list(OTHERS)].idxmin(axis=1)                    # least similar dataset, per category (Fig. 4 text)
+    summ += [dict(measure=f"share of categories least similar in {o}", value=(low == o).mean(), n=len(w)) for o in OTHERS]
+    summ += [dict(measure="median range across datasets", value=(w.max(axis=1) - w.min(axis=1)).median(), n=len(w))]
+    mean4 = w[list(OTHERS)].mean(axis=1)                    # mean over the four datasets, its range within each domain
+    for d, g in mean4.groupby(cw.drop_duplicates("category").set_index("category").domain.reindex(mean4.index)):
+        summ += [dict(measure=f"min mean similarity over datasets, {d}", value=g.min(), n=len(g)),
+                 dict(measure=f"max mean similarity over datasets, {d}", value=g.max(), n=len(g))]
     pd.DataFrame(summ).to_csv(OUT / "similarity_summary.csv", index=False)
     print(S.round(3).to_string(index=False)); print(pd.DataFrame(summ).round(3).to_string(index=False))
     for o in ("things", "lvis"):
