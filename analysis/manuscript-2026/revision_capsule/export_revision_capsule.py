@@ -48,6 +48,7 @@ CODE_DIRS = ["analysis/qwen-open-vocab", "annotation/gold_set", "annotation/crow
              "annotation/qwen_pilot", "analysis/vedb-1612"]
 CODE_EXT = {".py", ".R", ".sh", ".md"}
 CODE_EXCLUDE = ("analysis/qwen-open-vocab/explorer/",)   # lab-only crop explorer (BabyView crops); never in the capsule
+CODE_EXCLUDE += tuple(SCRUB.get("exclude", []))   # further private-only scripts (listed in the private scrub file)
 RESULT_EXT = {".csv", ".gz", ".json", ".md", ".npz"}
 DATA_FILES = ["data/category_domains_things27.csv", "data/included_categories_qwen_core.txt",
               "data/included_categories_qwen_core_real.txt", "data/cdi_words.csv"]

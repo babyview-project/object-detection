@@ -35,7 +35,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "out" / "private"
 DST = OUT / "crowd"
 THRESHOLD, STRICT, BORDER, NBOOT = 0.50, 0.70, 0.15, 10_000
-# 2026-11-18: bathtub withdrawn (a participant reported a crop of a naked child; crops quarantined, see screen_nudity.py)
+# 2026-11-18: one category withdrawn from the analysis (privacy)
 DROP_CATEGORIES = {"bathtub"}
 
 

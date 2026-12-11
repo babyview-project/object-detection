@@ -6,7 +6,7 @@ fish, potato, sock, chair, pillow (home decor), cup (container), spoon (tool), o
 (animal: fish, 96% depicted in BabyView vs 23% elsewhere; picks favor well-lit tiles, 2026-12-09)
 (BabyView choices limited to categories with screened crowd-confirmed crops).
 Sources (same as the talk montages, make_talk_montages.py):
-  BabyView  crowd-confirmed crops (>= 3 of 4 raters), square window screened (NudeNet "low", no YuNet face)
+  BabyView  crowd-confirmed crops (>= 3 of 4 raters), square window passed the automated privacy screens (no YuNet face)
   VEDB      Qwen boxes (adults store, frames with a person skipped, short side >= 48 px), spread over sessions
   LVIS      box crops of the mapped LVIS categories (map_lvis.csv); THINGS / ImageNet: images of the mapped concepts
 Steps:

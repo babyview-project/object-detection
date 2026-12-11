@@ -106,7 +106,7 @@ CAND = HERE / "out" / "private" / "sam3_example_candidates"      # screened befo
 
 def sam3_candidates(S, z, bad, rng, n=8):
     """n candidate objects per dataset and domain, each saved as its triplet strip; screen with
-    screen_sam3_candidates.py (NudeNet + YuNet) before sam3_examples uses them."""
+    screen_sam3_candidates.py (privacy screens; not in the capsule) before sam3_examples uses them."""
     CAND.mkdir(parents=True, exist_ok=True); rows = []
     for ds in ("bv", "vedb"):
         for dom in DOMS:

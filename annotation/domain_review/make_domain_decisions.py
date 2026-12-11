@@ -45,7 +45,7 @@ def main():
         for c in base.index:
             m, e, k = ch["Mira"][c], ch["Emma"][c], cur.get(c, "none of these")
             if c == "bathtub":
-                continue                                    # dropped from the analysis (incident)
+                continue                                    # withdrawn from the analysis
             if m != e:
                 kind, final = "RAs disagree", ""
             elif m != k:

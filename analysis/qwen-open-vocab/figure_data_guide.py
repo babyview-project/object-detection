@@ -107,7 +107,7 @@ SPEC = [
   "Illustration: what depicted exemplars look like.",
   "Tile = one hand-picked BabyView crop (or VEDB box).",
   "Not a measurement. Every BabyView tile is a crop the crowd judged valid; the error rate the picks hide is the category's crowd precision (share of a random sample of its detections judged valid, 95% CI), given in the SI crowd-precision figure.",
-  "None.", "Picks from the crowd-valid crops (make_montage_candidates.py); nudity-screen flags never shown.", "-",
+  "None.", "Picks from the crowd-valid crops (make_montage_candidates.py); crops flagged by the privacy screens never shown.", "-",
   "talk-figures/unr-2026/make_picked_montages.py"),
  ("Not in the manuscript (was Fig. S_similarity; numbers in the text)", ["fig4a_similarity_to_things"],
   "Do children's exemplars look like canonical images?",

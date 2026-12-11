@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Supplemental figure: crowd-rated precision of every rated core category (2026-11-22).
 
-One row per category (181 rated; bathtub withdrawn): precision = mean over the category's 30 crops of the share of raters
+One row per category (181 analyzed; one category withdrawn): precision = mean over the category's 30 crops of the share of raters
 who judged the crop valid (2-2 tie = .5), with a 95% bootstrap CI over crops (annotation/crowd_core182/analyze_crowd.py,
 keep_tiers.csv). Filled: kept in the main set (precision > .50, the preregistered rule); open circles: below .50; open squares:
 passed but excluded as outdoor categories (a CDI domain of two). Dashed line =

@@ -70,7 +70,7 @@ real objects: 136). CDI-domain versions shown; THINGS-27 tables have the same co
 - **Unit of analysis (one data point):** Tile = one hand-picked BabyView crop (or VEDB box).
 - **Value plotted:** Not a measurement. Every BabyView tile is a crop the crowd judged valid; the error rate the picks hide is the category's crowd precision (share of a random sample of its detections judged valid, 95% CI), given in the SI crowd-precision figure.
 - **Error bars / uncertainty:** None.
-- **Filters and constraints:** Picks from the crowd-valid crops (make_montage_candidates.py); nudity-screen flags never shown.
+- **Filters and constraints:** Picks from the crowd-valid crops (make_montage_candidates.py); crops flagged by the privacy screens never shown.
 - **Axes and baseline:** -
 - **Code:** `talk-figures/unr-2026/make_picked_montages.py`
 
