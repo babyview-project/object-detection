@@ -18,9 +18,10 @@ if [ "${1:-all}" != numbers ]; then
   $PY -c "import fig4_structure as f; f.main(); f.si_domain_bars()"   # Fig 5 A, C, D; Supplemental Fig A11A
   $PY make_manuscript_figures.py validation long_tail clustering     # Supplemental Figs A1, A11B
   $PY crowd_precision_figure.py               # Supplemental Fig A2
-  $PY make_revision_fig7_fig8.py              # Supplemental Figs A7, A12
+  $PY make_revision_fig7_fig8.py              # Supplemental Figs A7, A13
   $PY fig4_breadth.py                         # SI 1.6: clustering on the 592 categories (all, real only, depicted only)
   $PY si_rdm_all_categories.py                # Fig 4 (all 828 categories)
+  $PY si_rdm_all_categories.py --depicted     # Supplemental Fig A12 (depicted only, 592 categories)
 fi
 step "3. every number the manuscript prints, checked against its result table"
 $PY text_numbers.py
