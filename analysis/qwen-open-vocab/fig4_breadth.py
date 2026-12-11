@@ -24,6 +24,7 @@ F, Q, FS, M, DC, DL, MUTED = SI.F, SI.Q, SI.FS, SI.M, SI.DC, SI.DL, SI.MUTED
 OUT = M.HERE / "results" / "structure_150"
 OC, OT = SI.OTHER_COL, "#9C8B66"
 MIN_REAL = 30
+PANELS = ("all",)   # 2026-12-11: main Fig 4 shows BabyView all formats only; ("all", "real", "depicted") for all three
 
 
 def main():
@@ -63,13 +64,19 @@ def main():
     col = lambda d: OC if d.startswith("other:") else DC.get(d, OC)  # noqa: E731
     tcol = lambda d: OT if d.startswith("other:") else DC.get(d, OC)  # noqa: E731
 
-    W = 7.0; LAB, GAP, RL = 1.05, 0.12, 0.72; S = (W - LAB - RL - 2 * GAP) / 3; Y0 = 0.50; H = Y0 + S + 0.62
+    k_ = len(PANELS); LAB, GAP = 1.05, 0.12
+    if k_ == 1:
+        RL, S = 1.0, 4.1; W = LAB + S + RL
+    else:
+        W, RL = 7.0, 0.72; S = (W - LAB - RL - (k_ - 1) * GAP) / k_
+    Y0 = 0.50; H = Y0 + S + 0.62
     fig = plt.figure(figsize=(W, H)); fx = lambda x: x / W; fy = lambda y: 1 - y / H  # noqa: E731
     vir = plt.get_cmap("viridis").copy(); vir.set_bad("#E6E6E6")
     strip = ListedColormap([col(d) for d in uds]); sid = np.repeat(np.arange(len(uds)), np.diff(starts + [n]))
-    for j, (Dm, title, tc, sub) in enumerate([(A, "All formats", F.C["bv"], "toys, pictures, screens, real objects"),
-                                              (Dr, "Real only", "#8DB3E2", f"real objects ({len(hr)}; gray: < {MIN_REAL})"),
-                                              (Dd, "Depicted only", "#7B4FA0", "toys, pictures and screens")]):
+    pan = {"all": (A, "All formats", F.C["bv"], "toys, pictures, screens, real objects"),
+           "real": (Dr, "Real only", "#8DB3E2", f"real objects ({len(hr)}; gray: < {MIN_REAL})"),
+           "depicted": (Dd, "Depicted only", "#7B4FA0", "toys, pictures and screens")}
+    for j, (Dm, title, tc, sub) in enumerate([pan[k] for k in PANELS]):
         x0 = LAB + j * (S + GAP)
         ax = fig.add_axes([fx(x0), fy(Y0 + S), fx(S), S / H])
         ax.imshow(np.ma.masked_invalid(G.pctn(Dm)), cmap=vir, vmin=0, vmax=1, interpolation="nearest")
@@ -101,7 +108,7 @@ def main():
     fig.add_artist(plt.Line2D([fx(0.13), fx(0.09), fx(0.09), fx(0.13)], [fy(ya + .01), fy(ya + .01), fy(yb - .01), fy(yb - .01)], color=OT, lw=0.6))
     fig.text(fx(0.05), fy((ya + yb) / 2), f"other ({no})", rotation=90, ha="center", va="center", fontsize=6.2, color=OT, fontweight="bold")
     # example categories at the right of the depicted panel
-    xr = LAB + 3 * S + 2 * GAP; lab = []
+    xr = LAB + k_ * S + (k_ - 1) * GAP; lab = []
     for a, b, d in zip(starts, ends, uds):
         k = max(1, int(round((b - a) / 30)))
         for i in sorted([i for i in range(a, b) if have[i]], key=lambda i: -nd[order][i])[:k]:
@@ -119,13 +126,18 @@ def main():
         y_ = Y0 + S * (i + .5) / n
         fig.add_artist(plt.Line2D([fx(xr + .02), fx(xr + .08), fx(xr + .13)], [fy(y_), fy(y_), fy(yl)], color="0.6", lw=0.4))
         fig.text(fx(xr + .15), fy(yl), c, fontsize=5.3, color=cc, va="center")
-    cb_ax = fig.add_axes([fx(LAB + S + GAP / 2 - 0.8), fy(Y0 + S + 0.30), fx(1.6), 0.06 / H])
+    cb_ax = fig.add_axes([fx((LAB + S / 2 if k_ == 1 else LAB + S + GAP / 2) - 0.8), fy(Y0 + S + 0.30), fx(1.6), 0.06 / H])
     cb = fig.colorbar(ScalarMappable(Normalize(0, 100), "viridis"), cax=cb_ax, orientation="horizontal")
     cb.set_ticks([0, 50, 100]); cb.ax.tick_params(labelsize=6, length=2, pad=1); cb.outline.set_visible(False)
     cb.ax.text(-0.03, 0.5, "most similar", transform=cb.ax.transAxes, ha="right", va="center", fontsize=6)
     cb.ax.text(1.03, 0.5, "least similar", transform=cb.ax.transAxes, ha="left", va="center", fontsize=6)
     cb.set_label("distance (percentile)", fontsize=6, color=MUTED, labelpad=1)
-    fig.text(fx(LAB + 3 * S + 2 * GAP), fy(Y0 + S + 0.30), f"all three: the {n} categories with at least\n30 depicted exemplars, same order", fontsize=5.8, color=MUTED, va="center", ha="right")
+    if k_ == 1:
+        fig.text(fx(xr), fy(Y0 - 0.10), f"the {n} categories with at least 30 depicted exemplars", fontsize=6.3,
+                 color=MUTED, va="bottom", ha="right")
+    else:
+        fig.text(fx(xr), fy(Y0 + S + 0.30), f"all {k_}: the {n} categories with at least\n30 depicted exemplars, same order",
+                 fontsize=5.8, color=MUTED, va="center", ha="right")
     # statistics (on the 592 categories, THINGS-27 domains; "other" not scored)
     g = np.array([dom[c] for c in oc]); grp = [d for d in mains if (g == d).sum() >= 3]
     rng = np.random.default_rng(0); rows = []
