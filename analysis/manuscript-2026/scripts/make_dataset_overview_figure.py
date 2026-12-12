@@ -41,8 +41,8 @@ ROOTS = {
 ORDER = ["BabyView", "VEDB", "LVIS", "THINGS", "ImageNet"]   # naturalistic (top) to curated, as in the SI table
 ROW_SCALE = {"BabyView": 1.7}                            # BabyView frames larger (fewer of them fit)
 LABELS = {  # name, then the datasets table in short (the full table is in the SI); box styles are in the caption
-    "ImageNet": ("ImageNet", ["Web photos, crowd-verified"]),
-    "THINGS": ("THINGS", ["Web photos, one object each"]),
+    "ImageNet": ("ImageNet", ["Web photos, crowd-labeled"]),
+    "THINGS": ("THINGS", ["Web photos,", "one concept per image"]),
     "LVIS": ("LVIS", ["Photos of everyday scenes"]),
     "VEDB": ("VEDB", ["Adults' egocentric video"]),
     "BabyView": ("BabyView", ["Children's egocentric video", "35 children, 5\u201336 months"]),

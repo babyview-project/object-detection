@@ -234,9 +234,9 @@ def build(target=None):
             ("Category means", ["average embedding per", "category and dataset"], {}),
             ("RDMs", ["distances between all", "pairs of categories"], {})],
         4: [(t, ls, dict(color=OUTC)) for t, ls in
-            [("Part 1  Frequency", ["which objects children", "see, and how often"]),
-             ("Part 2  Content", ["what children's views", "of objects look like"]),
-             ("Part 3  Structure", ["how categories group", "into domains"])]],
+            [("Frequency", ["which objects children", "see, and how often"]),
+             ("Content", ["what children's views", "of objects look like"]),
+             ("Structure", ["how categories group", "into domains"])]],
     }
     # every column spans TOP..BOTTOM (the tallest column sets it; the others spread their boxes evenly)
     need = {k: sum(box_h(l, kw.get("img_h", 0), kw.get("img")) for _, l, kw in v) + GAP * (len(v) - 1)
