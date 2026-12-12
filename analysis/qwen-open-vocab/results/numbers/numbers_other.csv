@@ -1,14 +1,14 @@
 key,section,description,variant,value,se,ci_low,ci_high,p,q,n,unit,source,selector
-data.bv.units,data,BV: children,all,35.0,,,,,,,,/data2/dataset/babyview/2025.2/outputs/object_detections/qwen3.8-27b_setupB_t1/boxes_index.csv.gz,unique unit_of(video_id)
-data.bv.videos,data,BV: videos,all,7590.0,,,,,,,,/data2/dataset/babyview/2025.2/outputs/object_detections/qwen3.8-27b_setupB_t1/boxes_index.csv.gz,unique video_id
-data.bv.frames,data,BV: frames in the Qwen box index,all,1027925.0,,,,,,,,/data2/dataset/babyview/2025.2/outputs/object_detections/qwen3.8-27b_setupB_t1/boxes_index.csv.gz,"unique (video_id, frame_number)"
-data.bv.objects,data,BV: Qwen objects (boxes),all,14039910.0,,,,,,,,/data2/dataset/babyview/2025.2/outputs/object_detections/qwen3.8-27b_setupB_t1/boxes_index.csv.gz,rows
-data.bv.labels,data,BV: distinct (renamed) labels,all,19414.0,,,,,,,,/data2/dataset/babyview/2025.2/outputs/object_detections/qwen3.8-27b_setupB_t1/boxes_index.csv.gz,unique label
-data.vedb.units,data,VEDB: recording sessions,all,709.0,,,,,,,,/data2/dataset/babyview/related_data/vedb_1612/qwen3.8-27b_setupB_t1_pixbv_adults/boxes_index.csv.gz,unique unit_of(video_id)
-data.vedb.videos,data,VEDB: videos,all,709.0,,,,,,,,/data2/dataset/babyview/related_data/vedb_1612/qwen3.8-27b_setupB_t1_pixbv_adults/boxes_index.csv.gz,unique video_id
-data.vedb.frames,data,VEDB: frames in the Qwen box index,all,207969.0,,,,,,,,/data2/dataset/babyview/related_data/vedb_1612/qwen3.8-27b_setupB_t1_pixbv_adults/boxes_index.csv.gz,"unique (video_id, frame_number)"
-data.vedb.objects,data,VEDB: Qwen objects (boxes),all,3323814.0,,,,,,,,/data2/dataset/babyview/related_data/vedb_1612/qwen3.8-27b_setupB_t1_pixbv_adults/boxes_index.csv.gz,rows
-data.vedb.labels,data,VEDB: distinct (renamed) labels,all,5921.0,,,,,,,,/data2/dataset/babyview/related_data/vedb_1612/qwen3.8-27b_setupB_t1_pixbv_adults/boxes_index.csv.gz,unique label
+data.bv.units,data,BV: children,all,35.0,,,,,,,,/data2/dataset/babyview/2025.2/outputs/object_detections/qwen3.8-27b_setupB_t1/boxes_index_renamed.csv.gz,unique unit_of(video_id)
+data.bv.videos,data,BV: videos,all,7590.0,,,,,,,,/data2/dataset/babyview/2025.2/outputs/object_detections/qwen3.8-27b_setupB_t1/boxes_index_renamed.csv.gz,unique video_id
+data.bv.frames,data,BV: frames in the Qwen box index,all,1027925.0,,,,,,,,/data2/dataset/babyview/2025.2/outputs/object_detections/qwen3.8-27b_setupB_t1/boxes_index_renamed.csv.gz,"unique (video_id, frame_number)"
+data.bv.objects,data,BV: Qwen objects (boxes),all,14039910.0,,,,,,,,/data2/dataset/babyview/2025.2/outputs/object_detections/qwen3.8-27b_setupB_t1/boxes_index_renamed.csv.gz,rows
+data.bv.labels,data,BV: distinct (renamed) labels,all,19760.0,,,,,,,,/data2/dataset/babyview/2025.2/outputs/object_detections/qwen3.8-27b_setupB_t1/boxes_index_renamed.csv.gz,unique label
+data.vedb.units,data,VEDB: recording sessions,all,709.0,,,,,,,,/data2/dataset/babyview/related_data/vedb_1612/qwen3.8-27b_setupB_t1_pixbv_adults/boxes_index_renamed.csv.gz,unique unit_of(video_id)
+data.vedb.videos,data,VEDB: videos,all,709.0,,,,,,,,/data2/dataset/babyview/related_data/vedb_1612/qwen3.8-27b_setupB_t1_pixbv_adults/boxes_index_renamed.csv.gz,unique video_id
+data.vedb.frames,data,VEDB: frames in the Qwen box index,all,207969.0,,,,,,,,/data2/dataset/babyview/related_data/vedb_1612/qwen3.8-27b_setupB_t1_pixbv_adults/boxes_index_renamed.csv.gz,"unique (video_id, frame_number)"
+data.vedb.objects,data,VEDB: Qwen objects (boxes),all,3323814.0,,,,,,,,/data2/dataset/babyview/related_data/vedb_1612/qwen3.8-27b_setupB_t1_pixbv_adults/boxes_index_renamed.csv.gz,rows
+data.vedb.labels,data,VEDB: distinct (renamed) labels,all,6075.0,,,,,,,,/data2/dataset/babyview/related_data/vedb_1612/qwen3.8-27b_setupB_t1_pixbv_adults/boxes_index_renamed.csv.gz,unique label
 data.categories.tier1,data,categories: tier1,all,828.0,,,,,,,,data/included_categories_qwen_open_tier1.txt,lines
 data.categories.core,data,categories: core,all,150.0,,,,,,,,data/included_categories_qwen_core.txt,lines
 data.categories.core_real,data,categories: core_real,all,136.0,,,,,,,,data/included_categories_qwen_core_real.txt,lines
