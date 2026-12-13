@@ -12,6 +12,7 @@ if [ "${1:-all}" != numbers ]; then
   step "1. statistics from the category means (similarity, prevalence, long tail; RDMs and domain clustering)"
   $PY main_set.py
   $PY structure_150.py
+  $PY depiction_vs_vedb_similarity.py         # SI 1.5: depicted share vs similarity to adults (147 categories)
   step "2. data figures (all in analysis/manuscript-2026/revision_private/manuscript_revision/figures_things27/)"
   $PY make_main_figures.py                    # Fig 2 (exemplar tiles gray), Supplemental Figs A3, A4
   $PY make_similarity_by_category.py          # Supplemental Fig A8
