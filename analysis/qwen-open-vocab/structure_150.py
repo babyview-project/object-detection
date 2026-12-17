@@ -11,8 +11,8 @@ Groupings
 BabyView versions: all formats; real objects only (every category has >= 6 real detections; tractor 6, fire truck 13,
 lion 14, the rest >= 21).
 Measures (as Figs. 5B / 6B): overall Delta/SD; each group's Delta_g/SD = (mean distance from the group's categories
-to all others - mean within) / SD. 2,000 bootstrap resamples of categories within groups (shared by all datasets);
-BH across groups x datasets per grouping and BabyView version.
+to all others - mean within) / SD. 10,000 bootstrap resamples of categories within groups (shared by all datasets);
+BH per grouping and BabyView version, overall (4 comparisons) and across groups x datasets separately.
 Outputs: results/structure_150/{groups.csv, strength.csv, differences.csv, rdms_<grouping>.{pdf,png},
 differences_<grouping>.{pdf,png}}
   QOV_LABELS=renamed QOV_DOMAINS=things27 python structure_150.py
@@ -33,7 +33,7 @@ import fig_style as FS  # noqa: E402
 from plot_bv_cluster_rdms import pct  # noqa: E402
 
 OUT = DD.HERE / "results" / "structure_150"
-K, N_BOOT, MIN_G = 9, 2000, 3
+K, N_BOOT, MIN_G = 9, 10000, 3   # 10,000 draws, as the text and SI tables (2026-12-17)
 BV = ["bv_all", "bv_real"]
 OTH = ["vedb", "things", "lvis", "imagenet"]
 NAME = {"bv_all": "BabyView, all formats", "bv_real": "BabyView, real only", "vedb": "VEDB", "things": "THINGS",
@@ -87,9 +87,10 @@ def stats(D, g):
                 part.append(dict(version=v, vs=o, group=gr, n=len(g) if gr == "ALL" else int(vc[gr]), diff=d,
                                  lo=np.percentile(x, 2.5), hi=np.percentile(x, 97.5),
                                  p=max(2 * min((x <= 0).mean(), (x >= 0).mean()), 2 / len(x))))
-        q = DV.bh([r["p"] for r in part])
-        for r, q_ in zip(part, q):
-            r["q"] = q_
+        # BH families as in the text: overall clustering (BabyView vs the four datasets) on its own; the domains together
+        for fam in ([r for r in part if r["group"] == "ALL"], [r for r in part if r["group"] != "ALL"]):
+            for r, q_ in zip(fam, DV.bh([r["p"] for r in fam])):
+                r["q"] = q_
         Dif += part
     return pd.DataFrame(S), pd.DataFrame(Dif), groups
 

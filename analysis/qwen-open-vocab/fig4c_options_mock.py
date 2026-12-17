@@ -33,7 +33,7 @@ def depicted_diffs():
     th = pd.read_csv(M.HERE.parents[1] / "data" / "category_domains_things27.csv", index_col=0).domain_analysis
     g = th.reindex(sub).fillna("none").values
     rng = np.random.default_rng(0)
-    B = [np.concatenate([rng.choice(np.flatnonzero(g == s), (g == s).sum()) for s in np.unique(g)]) for _ in range(2000)]
+    B = [np.concatenate([rng.choice(np.flatnonzero(g == s), (g == s).sum()) for s in np.unique(g)]) for _ in range(10000)]
     pt = {k: DD.dsd(R[k], g) for k in R}; bs = {k: np.array([DD.dsd(R[k], g, ix) for ix in B]) for k in R}
     rows = []
     for o in BOT:

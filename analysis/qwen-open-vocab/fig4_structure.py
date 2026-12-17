@@ -6,7 +6,7 @@ A: seven RDMs on the 150 categories in Fig. 4's order. Top row, children's views
 B: RDM agreement (Spearman rho, lower triangle) on the 150 categories; depicted only on the pairs of its 132 categories.
 C: overall domain clustering (Delta/SD, THINGS-27 domains, +-1 SE). Six datasets from structure_150 (strength.csv,
    differences.csv; * vs BabyView all formats, dagger vs real only, BH q < .05); depicted only computed here the same
-   way (DD.dsd, 2,000 within-domain category bootstraps) on its categories.
+   way (DD.dsd, 10,000 within-domain category bootstraps) on its categories.
 Manuscript Fig. 5 (2026-12-09; Fig. 4 is the similarity-by-category plot): main_fig4_structure_exemplars (manuscript_revision/figures_things27 only, private:
   BabyView frames) = A, exemplar grid B (fig4_exemplars.py), agreement C, clustering D.
 Output: main_fig4_structure (no exemplars; make_main_figures.save: figures/manuscript_things27 + manuscript_revision/figures_things27),
@@ -27,7 +27,7 @@ import domainwise_versions as DV
 
 Q, FS, M, C, DC, DL, INK, MUTED = F.Q, F.FS, F.M, F.C, F.DC, F.DL, F.INK, F.MUTED
 OUT = M.HERE / "results" / "structure_150"
-MIN_DEP, N_BOOT = 30, 2000
+MIN_DEP, N_BOOT = 30, 10000
 TOP = ["bv", "bv_real", "bv_depicted"]; BOT = ["vedb", "lvis", "things", "imagenet"]; KS = TOP + BOT
 COL = {**C, "bv_real": "#8DB3E2", "bv_depicted": "#7B4FA0"}
 NM = {**F.DSN, "bv": "BabyView, all formats", "bv_real": "BabyView, real only", "bv_depicted": "BabyView, depicted only"}
@@ -44,17 +44,18 @@ def pctn(D):
 
 
 def colorbar(fig, cax, fs=6.3, short=False):
-    """Vertical percentile color bar, dissimilar (yellow, 100) at the top. short: numbers only on the ticks, with
-    'least similar' above and 'most similar' below the bar."""
+    """Vertical percentile color bar, read as dissimilarity: 100 = most dissimilar (yellow) at the top, 0 = least
+    dissimilar at the bottom (2026-12-17, co-author comment). short: numbers only on the ticks, with
+    'most dissimilar' above and 'least dissimilar' below the bar."""
     cb = fig.colorbar(ScalarMappable(Normalize(0, 100), "viridis"), cax=cax, orientation="vertical")
     if short:
         cb.set_ticks([0, 50, 100])
-        cax.text(0.5, 1.03, "least similar", transform=cax.transAxes, ha="center", va="bottom", fontsize=fs, color=INK)
-        cax.text(0.5, -0.03, "most similar", transform=cax.transAxes, ha="center", va="top", fontsize=fs, color=INK)
+        cax.text(0.5, 1.03, "most dissimilar", transform=cax.transAxes, ha="center", va="bottom", fontsize=fs, color=INK)
+        cax.text(0.5, -0.03, "least dissimilar", transform=cax.transAxes, ha="center", va="top", fontsize=fs, color=INK)
     else:
-        cb.set_ticks([0, 50, 100], labels=["0 most similar", "50", "100 least similar"])
+        cb.set_ticks([0, 50, 100], labels=["0 least dissimilar", "50", "100 most dissimilar"])
     cb.ax.tick_params(labelsize=fs, length=2, pad=2); cb.outline.set_visible(False)
-    cb.set_label("distance (percentile)", fontsize=fs, color=MUTED, labelpad=2)
+    cb.set_label("dissimilarity (percentile)", fontsize=fs, color=MUTED, labelpad=2)
     cb.ax.yaxis.set_label_position("left")
     return cb
 
