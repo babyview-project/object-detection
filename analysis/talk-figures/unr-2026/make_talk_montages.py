@@ -600,8 +600,8 @@ def crowd_candidates(min_score=BV_MIN_SCORE):
     return _CROWD["c"]
 
 
-DEPICTED_SI = ["lion", "fire truck", "cow", "pig", "monkey", "owl", "tiger", "penguin", "frog", "bear", "truck", "fish",
-               "rabbit", "hammer", "drum"]       # SI depictions page: most depicted after Fig. 2B's four, plus spares
+DEPICTED_SI = ["lion", "fire truck", "cow", "pig", "monkey", "owl", "tiger", "penguin", "frog", "bear", "truck", "fish", "starfish",
+               "rabbit", "hammer", "drum"]       # SI depictions page: most depicted main-set categories after Fig. 2B's four, in order (2026-12-17: starfish added; it ranks above hammer), plus spares
 
 
 def export_crowd_tiles(size=420):

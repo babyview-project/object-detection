@@ -36,11 +36,14 @@ DATA = M.HERE.parents[1] / "data"
 N_MAIN = sum(1 for l in open(DATA / "included_categories_qwen_core.txt") if l.strip())
 N_CORE = sum(1 for l in open(DATA / "included_categories_qwen_core182.txt") if l.strip())   # rated in the crowd study
 N_CORE = sum(1 for l in open(DATA / "included_categories_qwen_core182.txt") if l.strip())
+B_X0, B_X1 = 0.006, 0.994        # outer box edges (axes fraction; make_fig1 aligns Fig. 1A to them)
 INK, MUTED, LINE = "#222222", "#666666", "#B8BEC6"
 OUTC = LINE                     # analysis boxes like every other step: color is kept for the datasets only
 
 
 LH, PAD = 0.052, 0.045          # line height, top padding (axes fraction; print size 7 x 3.3 in)
+TPAD = 0.012                    # text inset from the box edge (x units), the same on the left and the right
+FIT = []                        # (text, box right edge): check_fit() keeps every line inside its box
 
 
 def bh(lines, title_size=8, img_h=0.0):
@@ -69,13 +72,14 @@ def box(ax, x, ytop, w, title, lines=(), color=LINE, fill="white", tsize=8, lsiz
     img: PIL image filled to the box's inner width; draw(ax, extent) adds vector marks on it."""
     h = h_force or bh(lines, img_h=img_h if img is not None else 0); y = ytop - h
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.010", lw=0.9, ec=color, fc=fill))  # noqa
-    tx = x + 0.012
+    tx = x + TPAD
     if chip:
         ax.add_patch(FancyBboxPatch((x + 0.010, ytop - PAD - 0.018), 0.010, 0.036, boxstyle="round,pad=0,rounding_size=0.002",
                                     lw=0, fc=chip)); tx = x + 0.026
-    ax.text(tx, ytop - PAD, title, fontsize=tsize, fontweight="bold", color=INK, va="center", ha="left")
+    FIT.append((ax.text(tx, ytop - PAD, title, fontsize=tsize, fontweight="bold", color=INK, va="center", ha="left"), x + w))
     for k, l in enumerate(lines):
-        ax.text(x + 0.012, ytop - PAD - 0.058 - k * LH, l, fontsize=lsize, color=MUTED, va="center", ha="left")
+        FIT.append((ax.text(x + TPAD, ytop - PAD - 0.058 - k * LH, l, fontsize=lsize, color=MUTED, va="center", ha="left"),
+                    x + w))
     if img is not None:
         iw = (img_w / FIG_W) if img_w else w - 0.024                  # image width (x units), centered in the box
         ext = (x + (w - iw) / 2, x + (w + iw) / 2, y + 0.016, y + 0.016 + img_h / UNIT_H)
@@ -147,6 +151,17 @@ def lvis_crops(n=4):
     return out
 
 
+def check_fit(fig):
+    """Every box's text must end at least TPAD inside the box's right edge (as it starts TPAD inside its left edge)."""
+    fig.canvas.draw(); r = fig.canvas.get_renderer(); bad = []
+    for t, xr in FIT:
+        ax = t.axes; x1 = ax.transData.inverted().transform(t.get_window_extent(r))[1, 0]
+        if x1 > xr - TPAD:
+            bad.append(f"{t.get_text()!r} ends {x1 - (xr - TPAD):+.4f} past the inset")
+    assert not bad, "text too wide for its box:\n  " + "\n  ".join(bad)
+    print(f"check_fit: {len(FIT)} lines inside their boxes")
+
+
 def inner_w(w):
     return (w - 0.024) * FIG_W
 
@@ -182,15 +197,16 @@ def place(ax, x, w, specs, top, bottom, tops=None, heights=None):
 def build(target=None):
     """Draw the pipeline into `target` (a figure or subfigure of build()'s returned height) or a new figure.
     Returns (figure, height in inches)."""
-    C = FS.DS_COLOR
+    C = FS.DS_COLOR; FIT.clear()
     fig = target if target is not None else plt.figure(figsize=(FIG_W, UNIT_H))
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 1); ax.axis("off")
-    X = [0.006, 0.212, 0.418, 0.622, 0.818]; W = [0.176, 0.176, 0.176, 0.168, 0.176]; GAP = 0.030; TOP = 0.93
+    CW, CG = (B_X1 - B_X0 - 4 * 0.030) / 5, 0.030                 # five equal columns, equal gaps (the buses sit mid-gap)
+    X = [B_X0 + k * (CW + CG) for k in range(5)]; W = [CW] * 5; GAP = 0.030; TOP = 0.93
     for x, h in zip(X, ("1  Datasets", "2  Objects", "3  Unified category set", "4  Representations", "5  Analyses")):
         ax.text(x, 0.975, h, fontsize=8.5, fontweight="bold", color=INK, va="center")
     # images (examples of each dataset are in Fig. 1A; here only what each step produces)
     a = bv_zoom(PICKS["annotated"]["BabyView"]); fr = _img(a["path"], MASK)   # Fig. 1A's BabyView frame, zoomed
-    QH = 0.70; QW = min(QH * fr.width / fr.height, inner_w(W[1]))
+    QH = 0.58; QW = min(QH * fr.width / fr.height, inner_w(W[1]))
 
     def qboxes(ax, ext):                                        # Qwen's boxes (dashed) and two labels, vector
         sx = (ext[1] - ext[0]) / fr.width; sy = (ext[3] - ext[2]) / fr.height
@@ -217,20 +233,19 @@ def build(target=None):
              ("LVIS", "lvis", ["120K images"]),
              ("THINGS", "things", ["26K images"]),
              ("ImageNet", "imagenet", ["1.33M images"])]],
-        1: [("Qwen annotations", ["Qwen3.8-27B: box, name,", "format of each object", "(real, toy, picture, screen)"],
+        1: [("Qwen annotations", ["Qwen3.8-27B: each", "object's box, name and", "format (real, toy,", "picture or screen)"],
              dict(img=fr, img_h=QH, img_w=QW, draw=qboxes)),
-            ("Human annotations", ["object boxes drawn", "in scene photos"], dict(color=C["lvis"], chip=C["lvis"],
+            ("Human boxes", ["objects outlined by", "people in scene photos"], dict(color=C["lvis"], chip=C["lvis"],
                                                        img=grid(lvis_crops(), 4, ST), img_h=ST)),
             ("Image labels", ["whole image, one", "object per image"], dict(color=C["things"], chip=C["things"],
                                                             img=grid(PICKS["THINGS"][:2] + PICKS["ImageNet"][:2], 4, ST),
                                                             img_h=ST))],
         2: [("WordNet mapping", ["names to shared", "categories, e.g.", "plush toy \u2192 teddy bear"], {}),
             ("Shared categories", [f"{N_CORE} categories found", "in all five datasets"], {}),
-            ("Validation", ["checked by trained coders", "and crowd raters; the",
-                            f"{N_MAIN} that passed are used", "in every analysis"], {})],
+            ("Validation", ["checked by trained", "coders and crowd", f"raters; {N_MAIN} passed", "and enter all analyses"], {})],
         3: [("Object crops", ["each detected object,", "cut from its image"],
              dict(img=grid(crops[:3], 3, CT, gray=MASK), img_h=CT)),
-            ("DINOv3 embeddings", ["self-supervised features", "of each crop"], {}),
+            ("DINOv3 features", ["self-supervised", "embedding of each crop"], {}),
             ("Category means", ["average embedding per", "category and dataset"], {}),
             ("RDMs", ["distances between all", "pairs of categories"], {})],
         4: [(t, ls, dict(color=OUTC)) for t, ls in
@@ -291,7 +306,7 @@ def build(target=None):
 
 def main():
     FS.apply(); plt.rcParams["font.size"] = 7
-    fig, _ = build()
+    fig, _ = build(); check_fit(fig)
     if MASK:
         fig.savefig(OV.OUT / "masked" / "fig1b_pipeline_masked.png", dpi=150); print("wrote masked check"); return
     out = M.DRAFT / "fig1b_pipeline"          # private only: it shows BabyView / VEDB images (never under figures/)

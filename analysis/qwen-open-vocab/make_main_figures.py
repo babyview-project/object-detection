@@ -43,6 +43,7 @@ def save(fig, name, private=False):
         if MASK_DIR:
             fig.savefig(f"{MASK_DIR}/{name}_masked.png", dpi=150); print("wrote masked check", name)
         plt.close(fig); return
+    FS.text_overlaps(fig, name)                               # prints any overlapping labels
     for ext in ("pdf", "png"):
         if not private:
             fig.savefig(M.OUT / f"{name}.{ext}", dpi=300)
@@ -67,7 +68,7 @@ def fig2_frequency(top=50, ds="bv"):
     FS.dump("main_fig2a_long_tail", pd.DataFrame({"category": p.index, "domain": d, "pct_frames": p.values, "rank": range(1, len(p) + 1)}))
     doms = [x for x in FS.DOMAIN_ORDER if x in set(d)] + (["other"] if "other" in set(d) and "other" not in FS.DOMAIN_ORDER else [])
     ncol = 4 if len(doms) <= 8 else 5; nrow = -(-len(doms) // ncol)
-    H = 2.25 + 1.62 * nrow + 1.95
+    H = 2.25 + 1.62 * nrow + (1.95 if FIG2_PANEL_B else 0)
     fig = plt.figure(figsize=(7.0, H)); y = lambda inch: 1 - inch / H          # noqa: E731  (inches from the top)
     XL, XR = 0.075, 0.99                # every panel's plot edges (figure fraction): 0.525 and 6.93 in
     # A, top: the most frequent categories, named
@@ -79,26 +80,17 @@ def fig2_frequency(top=50, ds="bv"):
     ax.yaxis.set_major_locator(plt.MaxNLocator(4)); ax.spines[["top", "right"]].set_visible(False)   # no box
     fig.text(0.008, y((2.25 + 1.62 * nrow) / 2), "% of frames with a detection", rotation=90, ha="left", va="center", fontsize=8.5)
     ax.set_title(f"Children see a few categories very often (top {top} of {len(p)} categories; below: by domain)", loc="left")
-    fig.text(0.004, y(0.24 - 6 / 72), "A", fontsize=9, fontweight="bold", va="baseline")   # letters left of the plot edges
+    if FIG2_PANEL_B:
+        fig.text(0.004, y(0.24 - 6 / 72), "A", fontsize=9, fontweight="bold", va="baseline")   # letters left of the plot edges
     _domain_legend(ax, doms)
     # A, below: one panel per domain (outer panels flush with A's left and right edges)
     L = pd.read_csv(RES / f"main_set{_T}" / "long_tail_powerlaw.csv")
     L = L[(L.dataset == ds) & (L.formats == "all")].set_index("domain")
-    rows = []; gap = 0.035; pw = (XR - XL - (ncol - 1) * gap) / ncol
-    for k, x in enumerate(doms):
-        r_, c_ = divmod(k, ncol)
-        a = fig.add_axes([XL + c_ * (pw + gap), y(2.25 + 1.62 * r_ + 1.05), pw, 0.78 / H])
-        qd = p[[dd == x for dd in d]]; n = len(qd); qd = qd.head(10)
-        rows += [dict(domain=x, category=c, pct_frames=v, rank_in_domain=j + 1, n_domain=n) for j, (c, v) in enumerate(qd.items())]
-        a.bar(np.arange(len(qd)), qd.values, width=0.8, color=DC[x], lw=0)
-        a.set_xticks(np.arange(len(qd)), qd.index, rotation=60, ha="right", rotation_mode="anchor", fontsize=6.5)
-        a.tick_params(axis="x", length=0, pad=1.5); a.set_xlim(-0.6, 9.6)
-        al = f"\nα = {L.alpha[x]:.2f}" if x in L.index else ""
-        a.set_title(DL.get(x, x), loc="left", fontsize=7.5, fontweight="bold", color=DC.get(x, INK), pad=2)
-        a.text(0.98, 0.97, f"n = {n}{al}", transform=a.transAxes, ha="right", va="top", fontsize=6.5, color=MUTED)
-        a.yaxis.set_major_locator(plt.MaxNLocator(3)); a.tick_params(axis="y", labelsize=6.5)
-        a.spines[["top", "right"]].set_visible(False)
+    rows = _domain_panels(fig, p, d, doms, L, ncol, y, XL, XR)
     FS.dump("main_fig2a_domain_long_tails", pd.DataFrame(rows))
+    if not FIG2_PANEL_B:                      # 2026-12-17: panel B cut (its exemplars repeat Fig. 3 and SI A6)
+        save(fig, "main_fig2_frequency", private=True)
+        return
     # B, below A: categories children see mostly as depictions (2 vehicles, 2 animals): BabyView vs VEDB exemplars
     yb = 2.25 + 1.62 * nrow + 0.05
     fig.text(0.004, y(yb), "B", fontsize=9, fontweight="bold", va="top")
@@ -139,6 +131,7 @@ def fig2_frequency(top=50, ds="bv"):
     save(fig, "main_fig2_frequency", private=True)     # BabyView crops: private outputs only
 
 
+FIG2_PANEL_B = False                                        # Fig. 2B (depicted exemplars, BabyView vs VEDB) cut 2026-12-17
 FIG2B_CATS = ["tractor", "bus", "sheep", "turtle"]          # 2 vehicles, 2 animals: >= 98% depicted for children
 PICKS_DIR = M.HERE.parent / "talk-figures" / "unr-2026" / "figures" / "private" / "montages" / "picks"
 
@@ -249,6 +242,29 @@ def _domain_legend(ax, doms):
               handlelength=1.0, handletextpad=0.35, columnspacing=0.9, borderaxespad=0.2)
 
 
+DOMAIN_GAP = 0.055     # gap between domain panels (figure fraction, ~0.39 in): room for the next panel's y tick labels
+
+
+def _domain_panels(fig, p, d, doms, L, ncol, y, XL, XR):
+    """One panel per domain (its 10 most frequent categories; n, alpha), outer panels flush with XL and XR, the gaps wide
+    enough that a panel's y tick labels clear the panel to its left (FS.text_overlaps checks it on save)."""
+    rows = []; gap = DOMAIN_GAP; pw = (XR - XL - (ncol - 1) * gap) / ncol
+    for k, x in enumerate(doms):
+        r_, c_ = divmod(k, ncol)
+        a = fig.add_axes([XL + c_ * (pw + gap), y(2.25 + 1.62 * r_ + 1.05), pw, 0.78 / fig.get_size_inches()[1]])
+        qd = p[[dd == x for dd in d]]; n = len(qd); qd = qd.head(10)
+        rows += [dict(domain=x, category=c, pct_frames=v, rank_in_domain=j + 1, n_domain=n) for j, (c, v) in enumerate(qd.items())]
+        a.bar(np.arange(len(qd)), qd.values, width=0.8, color=DC[x], lw=0)
+        a.set_xticks(np.arange(len(qd)), qd.index, rotation=60, ha="right", rotation_mode="anchor", fontsize=6.5)
+        a.tick_params(axis="x", length=0, pad=1.5); a.set_xlim(-0.6, 9.6)
+        al = f"\nα = {L.alpha[x]:.2f}" if x in L.index else ""
+        a.set_title(DL.get(x, x), loc="left", fontsize=7.5, fontweight="bold", color=DC.get(x, INK), pad=2)
+        a.text(0.98, 0.97, f"n = {n}{al}", transform=a.transAxes, ha="right", va="top", fontsize=6.5, color=MUTED)
+        a.yaxis.set_major_locator(plt.MaxNLocator(3)); a.tick_params(axis="y", labelsize=6.5)
+        a.spines[["top", "right"]].set_visible(False)
+    return rows
+
+
 def fig2_long_tail_only(P, p, d, top, ds):
     """Fig. 2A layout for another dataset (SI): top `top` categories named, then one panel per domain."""
     L = pd.read_csv(RES / f"main_set{_T}" / "long_tail_powerlaw.csv")
@@ -262,23 +278,11 @@ def fig2_long_tail_only(P, p, d, top, ds):
     ax.bar(np.arange(len(q)), q.values, width=0.78, color=[DC[x] for x in d[:top]], lw=0)
     ax.set_xticks(np.arange(len(q)), q.index, rotation=60, ha="right", rotation_mode="anchor", fontsize=6.5)
     ax.tick_params(axis="x", length=0, pad=1.5); ax.set_xlim(-0.7, len(q) - 0.3)
-    ax.yaxis.set_major_locator(plt.MaxNLocator(4))
+    ax.yaxis.set_major_locator(plt.MaxNLocator(4)); ax.spines[["top", "right"]].set_visible(False)
     fig.text(0.008, y((2.25 + 1.62 * nrow) / 2), "% of frames with a detection", rotation=90, ha="left", va="center", fontsize=8.5)
     ax.set_title(f"{DSN[ds]} (adults): top {top} of {len(p)} categories; below: by domain", loc="left")
     _domain_legend(ax, doms)
-    pw, gap, rows = 0.915 / ncol, 0.035, []
-    for k, x in enumerate(doms):
-        r_, c_ = divmod(k, ncol)
-        a = fig.add_axes([0.075 + c_ * pw, y(2.25 + 1.62 * r_ + 1.05), pw - gap, 0.78 / H])
-        qd = p[[dd == x for dd in d]]; n = len(qd); qd = qd.head(10)
-        rows += [dict(domain=x, category=c, pct_frames=v, rank_in_domain=j + 1, n_domain=n) for j, (c, v) in enumerate(qd.items())]
-        a.bar(np.arange(len(qd)), qd.values, width=0.8, color=DC[x], lw=0)
-        a.set_xticks(np.arange(len(qd)), qd.index, rotation=60, ha="right", rotation_mode="anchor", fontsize=6.5)
-        a.tick_params(axis="x", length=0, pad=1.5); a.set_xlim(-0.6, 9.6)
-        al = f"\nα = {L.alpha[x]:.2f}" if x in L.index else ""
-        a.set_title(DL.get(x, x), loc="left", fontsize=7.5, fontweight="bold", color=DC.get(x, INK), pad=2)
-        a.text(0.98, 0.97, f"n = {n}{al}", transform=a.transAxes, ha="right", va="top", fontsize=6.5, color=MUTED)
-        a.yaxis.set_major_locator(plt.MaxNLocator(3)); a.tick_params(axis="y", labelsize=6.5)
+    rows = _domain_panels(fig, p, d, doms, L, ncol, y, 0.075, 0.99)
     FS.dump(f"figS_long_tail_{ds}", pd.DataFrame(rows))
     save(fig, f"figS_long_tail_{ds}")
 

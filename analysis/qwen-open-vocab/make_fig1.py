@@ -23,7 +23,7 @@ ROW_IN, ROW_SCALE = 0.62, {"BabyView": 1.6}     # (A) rows, inches; BabyView tal
 LETTER_IN, GAP_IN = 0.20, 0.12                  # space for the panel letters; gap between the panels
 EDGE_L = 0.20                                   # both panels' left edge (in): (A) row labels, (B) first column boxes;
                                                 # the letters sit left of it. Right edge: (B)'s last box, = (A)'s images
-B_X0, B_X1 = 0.006, 0.994                       # the pipeline's outer box edges (axes fraction; make_pipeline_figure)
+B_X0, B_X1 = PF.B_X0, PF.B_X1                   # the pipeline's outer box edges (axes fraction; make_pipeline_figure)
 
 
 def main():
@@ -46,7 +46,7 @@ def main():
     sa = sa_row.subfigures(1, 3, width_ratios=[EDGE_L, wa, W - edge_r], wspace=0, hspace=0)[1]
     sb = sb_row.subfigures(1, 2, width_ratios=[ob, wb], wspace=0, hspace=0)[1]
     OV.draw(sa, picks, wa, ROW_IN, PF.DPI, mask=mask, row_scale=ROW_SCALE)
-    PF.build(sb)
+    PF.build(sb); PF.check_fit(fig)
     print(f"plot edges (in): left {EDGE_L:.3f}, right {edge_r:.3f}; (A) images from {EDGE_L + OV.LABEL_IN:.3f}")
     if mask:
         fig.savefig(OV.OUT / "masked" / "fig1_overview_masked.png", dpi=150); print("wrote masked check"); return
