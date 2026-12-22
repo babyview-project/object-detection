@@ -113,7 +113,7 @@ for m in ("clip", "dinov3"):
         Da, Db = rdm(T[m, a], cs), rdm(T[m, b], cs)
         rho = stats.spearmanr(upper(Da), upper(Db)).statistic
         bs = []
-        for ix in draws(cs, 300, seed=1):
+        for ix in draws(cs, 10000, seed=1):                # 2026-12-18: 10,000 as everywhere else (was 300)
             i, j = np.triu_indices(len(ix), 1); ok = ix[i] != ix[j]
             bs.append(stats.spearmanr(Da[ix[i][ok], ix[j][ok]], Db[ix[i][ok], ix[j][ok]]).statistic)
         rows.append({"model": m, "a": a, "b": b, "n_categories": len(cs), "spearman": rho,

@@ -53,10 +53,13 @@ def fig7_top_children():
     rng = np.random.default_rng(0); rows = []
     for s in kids:
         cs = have[s]; Rc, Rb, Rt = R[s], Q.rdm(T["bv"], cs), Q.rdm(TH, cs)
+        i_ = subj.index(s); ix_ = [cats.index(c) for c in cs]                # pooled RDM of the other children (2026-12-18)
+        Ro = Q.rdm(pd.DataFrame((S[:, ix_].sum(0) - S[i_, ix_]) / (N[:, ix_].sum(0) - N[i_, ix_])[:, None], index=cs), cs)
         dr = M.strat_draws(cs, N_BOOT, rng)
         bs = np.array([M.domain_stats(Rc, cs, idx=ix) - M.domain_stats(Rt, cs, idx=ix) for ix in dr])
         rows.append(dict(subject=s, frames=int(ft[s]), categories=len(cs),
                          rho_pooled_bv=spearmanr(Rc[iu(len(cs))], Rb[iu(len(cs))]).statistic,
+                         rho_others_bv=spearmanr(Rc[iu(len(cs))], Ro[iu(len(cs))]).statistic,
                          rho_things=spearmanr(Rc[iu(len(cs))], Rt[iu(len(cs))]).statistic,
                          child_dsd=M.domain_stats(Rc, cs), things_dsd=M.domain_stats(Rt, cs),
                          diff=M.domain_stats(Rc, cs) - M.domain_stats(Rt, cs), se=bs.std(ddof=1),
@@ -68,7 +71,7 @@ def fig7_top_children():
         res / "top_children_categories.csv", index=False)
     print(r.round(3).to_string())
     print(f"pairs {len(pairs)}: mean rho {pairs.spearman.mean():.3f} (range {pairs.spearman.min():.3f}-{pairs.spearman.max():.3f}); "
-          f"child vs pooled BV mean {r.rho_pooled_bv.mean():.3f}; child vs THINGS mean {r.rho_things.mean():.3f}; "
+          f"child vs pooled BV mean {r.rho_pooled_bv.mean():.3f}; vs the other children's pooled {r.rho_others_bv.mean():.3f}; child vs THINGS mean {r.rho_things.mean():.3f}; "
           f"child > THINGS {(r['diff'] > 0).sum()}/{len(r)}, q<.05 {((r.q_bh < .05) & (r['diff'] > 0)).sum()}; "
           f"child mean {r.child_dsd.mean():.3f} +- {r.child_dsd.std(ddof=1) / np.sqrt(len(r)):.3f}, "
           f"THINGS on the same categories mean {r.things_dsd.mean():.3f}; categories per child {r.categories.min()}-{r.categories.max()}")

@@ -35,6 +35,9 @@ FS, ts = M.FS, M.ts
 DATA = M.HERE.parents[1] / "data"
 N_MAIN = sum(1 for l in open(DATA / "included_categories_qwen_core.txt") if l.strip())
 N_CORE = sum(1 for l in open(DATA / "included_categories_qwen_core182.txt") if l.strip())   # rated in the crowd study
+_CROWD = pd.read_csv(M.HERE.parents[1] / "annotation" / "crowd_core182" / "out" / "private" / "crowd" / "categories.csv")
+N_RATED = len(_CROWD)   # 181 analyzed core categories (the manuscript's core count since 2026-12-21; one withdrawn, not named)
+N_PASS = int(_CROWD.keep.sum())   # met the crowd rule (152; 150 after the 2 outdoor)
 N_CORE = sum(1 for l in open(DATA / "included_categories_qwen_core182.txt") if l.strip())
 B_X0, B_X1 = 0.006, 0.994        # outer box edges (axes fraction; make_fig1 aligns Fig. 1A to them)
 INK, MUTED, LINE = "#222222", "#666666", "#B8BEC6"
@@ -241,8 +244,8 @@ def build(target=None):
                                                             img=grid(PICKS["THINGS"][:2] + PICKS["ImageNet"][:2], 4, ST),
                                                             img_h=ST))],
         2: [("WordNet mapping", ["names to shared", "categories, e.g.", "plush toy \u2192 teddy bear"], {}),
-            ("Shared categories", [f"{N_CORE} categories found", "in all five datasets"], {}),
-            ("Validation", ["checked by trained", "coders and crowd", f"raters; {N_MAIN} passed", "and enter all analyses"], {})],
+            ("Shared categories", [f"{N_RATED} categories found", "in all five datasets"], {}),
+            ("Validation", ["checked by trained", "coders and crowd", f"raters; {N_PASS} passed,", f"{N_MAIN} used in all analyses"], {})],
         3: [("Object crops", ["each detected object,", "cut from its image"],
              dict(img=grid(crops[:3], 3, CT, gray=MASK), img_h=CT)),
             ("DINOv3 features", ["self-supervised", "embedding of each crop"], {}),

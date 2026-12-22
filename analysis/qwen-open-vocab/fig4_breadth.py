@@ -18,6 +18,7 @@ from scipy.spatial.distance import squareform
 import si_rdm_all_categories as SI
 import fig4_structure as G
 import domainwise_versions as DV
+import body_parts as BP
 from scipy.stats import spearmanr
 
 F, Q, FS, M, DC, DL, MUTED = SI.F, SI.Q, SI.FS, SI.M, SI.DC, SI.DL, SI.MUTED
@@ -33,7 +34,7 @@ def main():
     cats = list(s["categories"])
     Sa, Sr = s["sum_all"].astype(float).sum(0), s["sum_real"].astype(float).sum(0)
     na, nr = s["n_all"].sum(0), s["n_real"].sum(0); nd = na - nr
-    keep = nd >= 30                                   # both panels on the same categories: >= 30 depicted exemplars
+    keep = (nd >= 30) & np.array(BP.drop_body_parts(cats))   # both panels on the same categories: >= 30 depicted exemplars; no body parts (2026-12-18)
     cats = [c for c, k in zip(cats, keep) if k]; Sa, Sr, na, nr, nd = Sa[keep], Sr[keep], na[keep], nr[keep], nd[keep]
     Da = Q.rdm(pd.DataFrame(Sa / np.maximum(na, 1)[:, None], index=cats), cats)
     keep = np.ones(len(cats), bool); dc = cats
@@ -100,7 +101,7 @@ def main():
         if not mv:
             break
     for (a, b, d), yy in zip(zip(starts, ends, uds), yl_):
-        nm = d.split(":", 1)[1] if d.startswith("other:") else DL.get(d, d).replace("electronic device", "electronics")
+        nm = d.split(":", 1)[1] if d.startswith("other:") else DL.get(d, d)
         fig.text(fx(LAB - 0.12), fy(yy), f"{nm} ({b - a})", ha="right", va="center",
                  fontsize=5.6 if d.startswith("other:") else 6.2, color=tcol(d), fontweight="bold",
                  style="italic" if d.startswith("other:") else "normal")

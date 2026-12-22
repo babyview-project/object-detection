@@ -16,8 +16,8 @@ outdoor_removed,2.0,152.0,annotation/crowd_core182/out/private/crowd/categories.
 things_toy_concepts,34.0,1854.0,related_data/things/category27_manual.tsv,THINGS concepts labeled toy
 things_toys_mapped,6.0,34.0,analysis/qwen-open-vocab/results/data/things_toy_concepts_main.csv,toy concepts mapped (mapping/map_things.csv) to main-set categories
 things_toys_cats,4.0,34.0,analysis/qwen-open-vocab/results/data/things_toy_concepts_main.csv,"ball, balloon, pole, teddy bear"
-ra_agree_cdi,170.0,182.0,"annotation/domain_review/domain_review_{Mira,Emma}.xlsx",categories where the two RAs chose the same cdi domain
-ra_agree_things27,170.0,182.0,"annotation/domain_review/domain_review_{Mira,Emma}.xlsx",categories where the two RAs chose the same things27 domain
+ra_agree_cdi,169.0,181.0,"annotation/domain_review/domain_review_{Mira,Emma}.xlsx",categories where the two RAs chose the same cdi domain
+ra_agree_things27,169.0,181.0,"annotation/domain_review/domain_review_{Mira,Emma}.xlsx",categories where the two RAs chose the same things27 domain
 domain_changed_things27_main,10.0,150.0,analysis/qwen-open-vocab/results/data/domain_changes_things27_main.csv,main-set categories whose domain_things27 changed (git eb7242a vs current)
 crowd_groups,8.0,,annotation/crowd_core182/out/private/crowd/ratings.csv,groups = crop set (bucket) x category part
 crowd_raters_complete,32.0,,annotation/crowd_core182/out/private/crowd/ratings.csv,raters with a completed session
@@ -29,3 +29,4 @@ bodypart_share_bv,0.042707396272483225,14039910.0,analysis/qwen-open-vocab/resul
 bodypart_share_vedb,0.04350393854770453,3323814.0,analysis/qwen-open-vocab/results/data/bodypart_boxes.csv,"144,599 body-part boxes"
 toy_share_main_of_all,0.2006413606347095,1473430.0,analysis/qwen-open-vocab/results/data/toy_format_boxes.csv,main-set toy-format BV boxes / all toy-format BV boxes
 toy_share_main_of_tier1,0.30009643495208704,985120.0,analysis/qwen-open-vocab/results/data/toy_format_boxes.csv,main-set toy-format BV boxes / Tier 1 toy-format BV boxes
+toy_share_main_of_tier1_nobody,0.30087801164507855,982561.0,analysis/qwen-open-vocab/results/data/toy_format_boxes.csv,"main-set toy-format BV boxes / Tier 1 toy-format BV boxes, body parts and people excluded (2026-12-21)"

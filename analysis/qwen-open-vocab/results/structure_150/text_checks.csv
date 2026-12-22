@@ -1,5 +1,5 @@
 name,value,n,note
-breadth.n_cats_depicted30,592.0,828,open-list categories with >= 30 depicted exemplars (fig4_breadth.py)
+breadth.n_cats_depicted30,564.0,795,"open-list categories with >= 30 depicted exemplars, no body parts (fig4_breadth.py)"
 breadth.n_main_depicted30,132.0,150,main-set categories with >= 30 depicted exemplars
 breadth.n_main_lt30_depicted,18.0,150,main-set categories with < 30 depicted exemplars (Fig. 5A gray)
 fig5b.max_abs_change_132,0.01714353927122647,132,largest |rho(132) - rho(150)| over 21 dataset pairs: lvis-imagenet 0.331 -> 0.313; rho(150) reproduces fig4_agreement.csv to 5.6e-17

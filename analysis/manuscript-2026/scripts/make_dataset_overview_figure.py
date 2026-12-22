@@ -45,7 +45,7 @@ LABELS = {  # name, then the datasets table in short (the full table is in the S
     "THINGS": ("THINGS", ["Web photos,", "one concept per image"]),
     "LVIS": ("LVIS", ["Photos of everyday scenes"]),
     "VEDB": ("VEDB", ["Adults' egocentric video"]),
-    "BabyView": ("BabyView", ["Children's egocentric video", "35 children, 5\u201336 months"]),
+    "BabyView": ("BabyView", ["Children's egocentric video", "35 young children,", "6\u201337 months"]),
 }
 LABEL_IN = 1.50                                         # left label column (in)
 ANNOTATE = {"LVIS": "human", "BabyView": "qwen", "VEDB": "qwen"}   # first image of these rows carries boxes
@@ -276,6 +276,12 @@ def fill_row(paths: list[str], H: int, W: int, gap: int) -> list[Image.Image]:
         total += im.width
         if total + gap * (len(ims) - 1) >= W:
             break
+    short = W - gap * (len(ims) - 1) - total
+    if short > 0 and not isinstance(paths[0], Image.Image):  # ran out of images: zoom all a little, crop top/bottom
+        s = (W - gap * (len(ims) - 1)) / total * 1.002   # a hair over, so the crop below trims to W exactly
+        zoomed = [im.resize((round(im.width * s), round(H * s)), Image.LANCZOS) for im in ims]
+        ims = [z.crop((0, (z.height - H) // 2, z.width, (z.height - H) // 2 + H)) for z in zoomed]
+        total = sum(im.width for im in ims)
     keep0 = isinstance(paths[0], Image.Image)           # annotated image: never cropped (its labels stay whole)
     rest = total - (ims[0].width if keep0 else 0)
     f = min(1.0, (W - gap * (len(ims) - 1) - (ims[0].width if keep0 else 0)) / rest) if rest else 1.0
@@ -286,9 +292,7 @@ def fill_row(paths: list[str], H: int, W: int, gap: int) -> list[Image.Image]:
         out.append(im.crop((x, 0, x + w, H)))
     slack = W - gap * (len(out) - 1) - sum(i.width for i in out)   # rounding; absorb in the last image
     if slack and f < 1 and len(out) > 1:
-        last = paths[len(out) - 1]
-        last = last.copy() if isinstance(last, Image.Image) else Image.open(last).convert("RGB")
-        last = last.resize((round(last.width * H / last.height), H), Image.LANCZOS)
+        last = ims[len(out) - 1]                        # already scaled (and zoomed) to height H
         w = out[-1].width + slack
         x = (last.width - w) // 2
         out[-1] = last.crop((x, 0, x + w, H))

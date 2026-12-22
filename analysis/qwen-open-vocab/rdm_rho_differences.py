@@ -57,5 +57,11 @@ for (k, x), (l, y) in combinations(enumerate(DS), 2):
                  "rho_bv_x": obs[x], "rho_bv_y": obs[y], "diff": obs[x] - obs[y],
                  "ci_low": np.percentile(d, 2.5), "ci_high": np.percentile(d, 97.5), "p": max(p, 2 / args.n)})
 out = pd.DataFrame(rows)
+# 2026-12-18: each BabyView correlation's SE and 95% CI from the same draws (Methods: 10,000 resamples; the
+# pairwise_rdm_correlations.csv CIs in build_crossdataset_nb.py used 300)
+se = pd.DataFrame({"model": args.model, "n_categories": len(cs), "n_boot": args.n, "a": "bv", "b": DS,
+                   "spearman": [obs[d] for d in DS], "se": B.std(0, ddof=1),
+                   "ci_low": np.percentile(B, 2.5, axis=0), "ci_high": np.percentile(B, 97.5, axis=0)})
+se.to_csv(RES / "rdm_rho_bv_se.csv", index=False); print(se.round(4).to_string())
 out.to_csv(RES / "rdm_rho_differences.csv", index=False)
 print(RES / "rdm_rho_differences.csv"); print(out.round(4).to_string())

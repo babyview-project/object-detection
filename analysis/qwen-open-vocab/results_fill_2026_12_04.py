@@ -82,6 +82,8 @@ print(B.groupby("set")[["n", "n_domains"]].first())
 c8 = pd.read_csv("/data2/j7yang/object-detection-offload/share/dinov3_category_means_2026-12-04/babyview_all_828/categories_828.csv")
 cov = pd.read_csv(HERE / f"out/crossdataset_renamed{M._T}/coverage.csv", index_col=0)
 c8 = c8.set_index("category").join(cov[["vedb", "things", "imagenet", "lvis"]])
+import body_parts as BP
+c8 = c8[BP.drop_body_parts(c8.index)]                        # 2026-12-18: no body parts (808 of the 828)
 c8["dep"] = c8.n_depicted / c8.n_all
 c8["vedb_lt30"] = c8.vedb.fillna(0) < 30
 c8["curated_none"] = (c8[["things", "imagenet", "lvis"]].fillna(0) == 0).all(axis=1)
@@ -92,7 +94,7 @@ C = dict(n=len(c8), mostly_depicted=int((c8.dep > .5).sum()), dep_gt_90=int((c8.
          share_dep_among_vedb_lt30=float((c8.dep[c8.vedb_lt30] > .5).mean()),
          share_dep_among_vedb_ge30=float((c8.dep[~c8.vedb_lt30] > .5).mean()),
          pooled_dep_share=float(c8.n_depicted.sum() / c8.n_all.sum()))
-pd.Series(C).to_csv(OUT / "results_fill_2026_12_04_bv828.csv", header=["value"])
+pd.Series(C).to_csv(OUT / "results_fill_2026_12_04_bv828.csv", header=["value"], index_label="key")
 print("C. 828\n", pd.Series(C).round(3).to_string())
 ex = c8[(c8.dep > .5) & c8.vedb_lt30].sort_values("n_all", ascending=False)
 print("examples mostly depicted, rare/absent in VEDB:\n", ex[["n_all", "dep", "vedb", "things", "domain_things27"]].head(25).round(2).to_string())

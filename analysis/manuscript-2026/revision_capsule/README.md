@@ -34,14 +34,23 @@ them. VEDB session IDs are public and can stay.
 
 ## Build
 
+Three steps (2026-12-21): export (de-identify), curate (only what the text and the letter use; clear names), check.
+
 ```bash
-python analysis/manuscript-2026/revision_capsule/export_revision_capsule.py --force
+S=/data2/j7yang/object-detection-offload/capsule_stage
+python analysis/manuscript-2026/revision_capsule/export_revision_capsule.py --out $S          # de-identified, repo layout
+python analysis/manuscript-2026/revision_capsule/curate_capsule.py $S ~/babyview-projects/vss2026/babyview-objects-manuscript \
+    --keep-data analysis/manuscript-2026/revision_capsule/data_keep.txt
+python analysis/manuscript-2026/revision_capsule/export_revision_capsule.py --check ~/babyview-projects/vss2026/babyview-objects-manuscript
 ```
 
-Writes `~/babyview-projects/vss2026/babyview-objects-revision-capsule/` (about 350 MB), then scans it (`--check DIR` scans
-only) and fails on any BabyView child or video ID, coder name, absolute path or image file. The child-ID map is written
-only to `revision_private/capsule_id_map.csv`. The capsule's own `README.md`, `run.sh` and `requirements.txt` are in
-`capsule_files/`.
+`export_revision_capsule.py` scans its output and fails on any BabyView child or video ID, coder name, absolute path,
+image file or notebook with outputs; the child-ID map is written only to `revision_private/capsule_id_map.csv`.
+`curate_capsule.py` keeps the scripts it lists (Part A: rerun by the notebooks; Part B: need restricted data), renames
+folders (same depth) and scripts, rewrites imports and paths, drops the `private` folder level, extracts the detection
+prompts, writes the six notebooks, and keeps only the data files in `data_keep.txt` plus every table the number check
+cites. `data_keep.txt` comes from a traced run (`trace_inputs.py`: files read before the run writes them). Capsule
+README, entry point (`code/run`), environment and metadata: `capsule_files/`.
 
 Choices (2026-12-10): per-child embedding sums for all 35 children are shared (relabeled `participant_01`..`35`, most
 recorded hours first); VEDB sums are shared pooled over sessions (the scripts only use the pool); the per-frame scene
@@ -60,9 +69,12 @@ same way: they rerun from the category means, per-child sums and frame counts al
 1. Analyses whose inputs are per box or per frame (format shares, scene statistics, background
    removal, crowd and gold-set scoring) ship as result tables only. The cross-dataset notebook
    (`build_crossdataset_nb.py`) reads only category tables and could be added to `run.sh`.
-2. Pushed 2026-12-11 to https://github.com/babyview-project/babyview-objects-revision (public; sums_dinov3.npz via Git LFS). The
-   export folder is the checkout: re-export with --force (keeps .git), then commit and push. Still open: Code Ocean, if
-   wanted, and the link in the availability statement (the user writes that text).
+2. 2026-12-21: consolidated into https://github.com/babyview-project/babyview-objects-manuscript (the first submission's
+   Code Ocean repo; that version is tagged `submission-2025`), in Code Ocean layout; the separate babyview-objects-revision
+   repo is retired. Re-export with --force (keeps .git), commit and push; sums_dinov3.npz via Git LFS. Tested: `code/run` in a
+   fresh Python 3.12 venv from `environment/requirements.txt`, with `data/` read-only, then a clean clone from GitHub:
+   395 of 395 numbers match. Still open: publish a new Code Ocean version (import from GitHub; expected DOI
+   10.24433/CO.0860553.v2).
 3. Test (2026-12-10): `run.sh` in a clean copy takes about 5 minutes; all recomputed result tables are identical to the
    shipped ones, and 498 of 499 numbers match. The exception is real: `results/open_renamed_things27/top_children_rdm_stats.csv`
    (frames per child; Results "18,900--95,400 annotated frames each") was written at 16:12 on 2026-11-23, one minute

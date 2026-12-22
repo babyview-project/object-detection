@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""SI figure (2026-11-30): BabyView RDM over every open-vocabulary category (Tier 1 list, 828 categories; all formats,
-pooled over children), not only the 150-category main set. Same measure as Fig. 4: cosine distance between z-scored
+"""SI figure (2026-11-30): BabyView RDM over every open-vocabulary category (Tier 1 list without body parts, 808 of
+its 828 categories (body_parts.py, 2026-12-18); all formats, pooled over children), not only the 150-category main set. Same measure as Fig. 4: cosine distance between z-scored
 DINOv3 category means (z-scored across the 828), shown as percentiles of the matrix's own distances. Categories
 ordered by THINGS-27 domain (data/category_domains_things27.csv via fig_qwen_talk.DDOM; people and other last), and
 by average linkage within each domain. "other" is split for display only by Qwen's hierarchy domain (toys, household
@@ -24,6 +24,7 @@ from scipy.spatial.distance import squareform
 import make_main_figures as F
 import data_driven_clusters as DD
 import domainwise_versions as DV
+import body_parts as BP
 
 Q, FS, M, DC, DL, MUTED = F.Q, F.FS, F.M, F.DC, F.DL, F.MUTED
 SI_OUT = M.DRAFT
@@ -38,11 +39,13 @@ def main(depicted=False):
     F.style()
     s = np.load(M.HERE / "out/private/open_renamed/sums_dinov3.npz", allow_pickle=True)
     cats = list(s["categories"])
+    nobody = np.array(BP.drop_body_parts(cats))                    # 2026-12-18: no body parts (808 of the 828)
     if depicted:
         Sx = (s["sum_all"].astype(float) - s["sum_real"].astype(float)).sum(0); nbox = (s["n_all"] - s["n_real"]).sum(0)
-        keep = nbox >= 30; cats = [c for c, k in zip(cats, keep) if k]; Sx, nbox = Sx[keep], nbox[keep]
+        keep = (nbox >= 30) & nobody
     else:
-        Sx = s["sum_all"].astype(float).sum(0); nbox = s["n_all"].sum(0)
+        Sx = s["sum_all"].astype(float).sum(0); nbox = s["n_all"].sum(0); keep = nobody
+    cats = [c for c, k in zip(cats, keep) if k]; Sx, nbox = Sx[keep], nbox[keep]
     X = Sx / np.maximum(nbox, 1)[:, None]
     tag = "depicted" if depicted else "all"
     T = pd.DataFrame(X, index=cats)

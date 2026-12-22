@@ -225,7 +225,7 @@ def layout_columns():
             s_.imshow(img, cmap=strip, aspect="auto", vmin=-.5, vmax=len(uds) - .5, interpolation="nearest"); s_.axis("off")
         if i == 0:
             for a, b, d in zip(starts, ends, uds):
-                fig.text(fx(x0 - ST - 0.06), fy(y1 + sz * ((a + b) / 2) / n), F.DL.get(d, d).replace("electronic device", "electronics"),
+                fig.text(fx(x0 - ST - 0.06), fy(y1 + sz * ((a + b) / 2) / n), F.DL.get(d, d),
                          ha="right", va="center", fontsize=5.0, color=F.DC.get(d, F.MUTED), fontweight="bold")
         fig.text(fx(x0), fy(y1 - 0.23), DS_NAME[k], fontsize=8.5, fontweight="bold", color=F.C[k], va="bottom")
         fig.text(fx(x0), fy(y1 - 0.11), sub[k], fontsize=6.3, color=F.MUTED, va="bottom")

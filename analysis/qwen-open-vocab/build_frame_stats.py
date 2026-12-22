@@ -19,9 +19,7 @@ import pandas as pd
 import build_bv_vedb_data as B
 from build_open_means import basic_of
 
-BODY = {"arm", "beard", "ear", "eye", "eyes", "face", "feet", "finger", "fingers", "foot", "hair", "hair bun", "hand", "hands",
-        "head", "knee", "leg", "legs", "lip", "lips", "mouth", "nose", "skeleton", "skull", "tattoo", "teeth", "toe", "toes",
-        "thumb", "tongue", "wrist", "elbow", "shoulder", "neck", "chin", "cheek", "eyebrow", "forehead", "belly", "body"}
+from body_parts import BODY  # noqa: E402  (the rule lives in body_parts.py since 2026-12-18)
 
 
 def main():

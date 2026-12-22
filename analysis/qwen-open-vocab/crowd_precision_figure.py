@@ -43,8 +43,7 @@ def main():
         ax.axvline(.5, color="0.35", lw=0.8, ls="--"); ax.axvline(.7, color="0.6", lw=0.8, ls=":")
         ax.set_yticks(y, p.category, fontsize=6.5); ax.set_ylim(len(p), -1); ax.set_xlim(0, 1); ax.set_xticks([0, .5, 1], ["0", ".5", "1"])
         ax.tick_params(axis="y", length=0); ax.set_xlabel("crowd precision\n(95% CI over crops)", fontsize=7.5)
-    fig.suptitle(f"{len(t)} rated categories:  filled = kept ({t.kept.sum()});  open circle = below .50 "
-                 f"({(t.status == 'below .50').sum()});  open square = passed but outdoor ({(t.status != 'kept').sum() - (t.status == 'below .50').sum()})",
+    fig.suptitle("filled: kept;  open circle: below .50;  open square: passed, outdoor (excluded)",   # key only (2026-12-18; counts are in the caption)
                  x=0.01, ha="left", fontsize=7.5, fontweight="normal")
     fig.tight_layout()
     out = HERE / "figures" / f"manuscript{_T}"; out.mkdir(parents=True, exist_ok=True)

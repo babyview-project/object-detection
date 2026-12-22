@@ -179,7 +179,7 @@ def main(exemplars=False):
             s_.imshow(img, cmap=strip, aspect="auto", vmin=-.5, vmax=len(uds) - .5, interpolation="nearest"); s_.axis("off")
         if left:
             for a, b, d in zip(starts, ends, uds):
-                fig.text(fx(x0 - ST - 0.06), fy(y0 + sz * ((a + b) / 2) / n), DL.get(d, d).replace("electronic device", "electronics"),
+                fig.text(fx(x0 - ST - 0.06), fy(y0 + sz * ((a + b) / 2) / n), DL.get(d, d),
                          ha="right", va="center", fontsize=5.8, color=DC.get(d, MUTED), fontweight="bold")
         j = KS.index(k)
         sub_ = {"bv": "children's egocentric views", "bv_real": "real objects", "bv_depicted": f"toys, pictures, screens ({have.sum()} categories)",

@@ -592,7 +592,7 @@ if __name__ == "__main__":
     ts.setup()
     only = sys.argv[1:]
     steps = {
-        "validation": lambda: (A.a01_scorecard(), A.a02_category_pr(by_domain=False), A.a03_format_confusion()),
+        "validation": lambda: (A.a01_scorecard(), A.a02_category_pr(manuscript=True), A.a03_format_confusion()),
         "long_tail": lambda: (long_tail("bv"), _vedb_long_tail(), Q.q03_rank_frequency(), Q.q16_frequency_imagenet(), Q.q04_scatter(), fig2e_frequency_ratio()),
         "formats": lambda: (fig3a_formats_by_domain(), Q.q14_depicted_categories(), Q.q05_formats()),
         "similarity": Q.q13_similarity,

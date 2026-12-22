@@ -39,6 +39,7 @@ from scipy import stats  # noqa: E402
 import data_driven_clusters as DD  # noqa: E402
 import domainwise_versions as DV  # noqa: E402
 import structure_150 as S150  # noqa: E402
+import body_parts as BP  # noqa: E402
 
 HERE = DD.HERE
 OUT = HERE / "results" / "structure_150"
@@ -52,8 +53,8 @@ def put(name, value, n=None, note=""):
 
 def breadth():
     s = np.load(HERE / "out/private/open_renamed/sums_dinov3.npz", allow_pickle=True)
-    nd = s["n_all"].sum(0) - s["n_real"].sum(0)
-    put("breadth.n_cats_depicted30", (nd >= 30).sum(), len(nd), "open-list categories with >= 30 depicted exemplars (fig4_breadth.py)")
+    nd = s["n_all"].sum(0) - s["n_real"].sum(0); nb = np.array(BP.drop_body_parts(list(s["categories"])))   # no body parts (2026-12-18)
+    put("breadth.n_cats_depicted30", ((nd >= 30) & nb).sum(), int(nb.sum()), "open-list categories with >= 30 depicted exemplars, no body parts (fig4_breadth.py)")
     _, _, na, nr, _ = DV.pooled("open_renamed", DD.CATS)
     nd = na - nr
     put("breadth.n_main_depicted30", (nd >= 30).sum(), len(DD.CATS), "main-set categories with >= 30 depicted exemplars")

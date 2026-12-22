@@ -3,8 +3,9 @@
   python analysis/manuscript-2026/revision_capsule/export_revision_capsule.py [--out DIR] [--force]
   ... export_revision_capsule.py --check DIR        # only scan an existing capsule
 
-Writes a slim tree with the repo's layout (analysis/, annotation/, data/), so every script runs unchanged from the capsule
-root. Children are relabeled participant_01.. (most recorded hours first); the map is written only to
+Writes a Code Ocean capsule (code/, data/, environment/, metadata/, results/). Inside code/ and data/ the files keep the
+repository's layout (analysis/, annotation/, data/); code/run overlays the two into one working tree, so every script runs
+unchanged, and copies figures, tables and the number check to results/. Children are relabeled participant_01.. (most recorded hours first); the map is written only to
 analysis/manuscript-2026/revision_private/capsule_id_map.csv (git-ignored), never into the capsule. Coder names become
 CoderA / CoderB. BabyView video IDs (which carry recording dates) become per-child video codes. Absolute paths become
 <repo>, <babyview-data>, <home>. No images, frames, boxes or per-box embeddings are copied. The export ends with --check,
@@ -28,7 +29,7 @@ REPO = Path(__file__).resolve().parents[3]
 QOV = REPO / "analysis" / "qwen-open-vocab"
 HERE = Path(__file__).resolve().parent
 PRIVATE_MAP = REPO / "analysis" / "manuscript-2026" / "revision_private" / "capsule_id_map.csv"
-DEFAULT_OUT = Path.home() / "babyview-projects" / "vss2026" / "babyview-objects-revision-capsule"
+DEFAULT_OUT = Path.home() / "babyview-projects" / "vss2026" / "babyview-objects-manuscript"
 
 BV_ID = re.compile(r"S\d{8}")
 BV_VIDEO = re.compile(r"S\d{8}_\d{4}-\d{2}-\d{2}_[A-Za-z0-9_]+")
@@ -45,7 +46,8 @@ TEXT_EXT = {".py", ".R", ".sh", ".md", ".csv", ".txt", ".json", ".tex", ".yml", 
 
 # ---- what goes in -------------------------------------------------------------------------------------------------
 CODE_DIRS = ["analysis/qwen-open-vocab", "annotation/gold_set", "annotation/crowd_core182", "annotation/domain_review",
-             "annotation/qwen_pilot", "analysis/vedb-1612"]
+             "annotation/qwen_pilot", "annotation/category_audit", "analysis/vedb-1612", "analysis/comparison-datasets",
+             "analysis/manuscript-2026/scripts", "analysis/manuscript-2026/revision_capsule"]
 CODE_EXT = {".py", ".R", ".sh", ".md"}
 CODE_EXCLUDE = ("analysis/qwen-open-vocab/explorer/",)   # lab-only crop explorer (BabyView crops); never in the capsule
 CODE_EXCLUDE += tuple(SCRUB.get("exclude", []))   # further private-only scripts (listed in the private scrub file)
@@ -81,8 +83,11 @@ def id_map():
 
 # The figure style and panel code live in the repository's talk folder (analysis/talk-figures/unr-2026); in the capsule they
 # sit next to the analysis code under neutral names, and every reference is rewritten to match.
-STYLE_MODULES = {"talk_style": "plot_style", "fig_qwen_talk": "qwen_panels", "fig_annotation_talk": "annotation_panels"}
-RELOCATE = [(re.compile(r"drawn like the UNR talk \(talk-figures/unr-2026\)"), "in the shared figure style (plot_style.py)"),
+STYLE_MODULES = {"talk_style": "plot_style", "fig_qwen_talk": "qwen_panels", "fig_annotation_talk": "annotation_panels",
+                 "make_picked_montages": "make_picked_montages", "make_montage_candidates": "make_montage_candidates",
+                 "make_talk_montages": "make_montages"}
+RELOCATE = [(re.compile(r'sys\.path\.insert\(0, str\(HERE\.parent / "\.\." / "talk-figures" / "unr-2026"\)\); '), ""),
+            (re.compile(r"drawn like the UNR talk \(talk-figures/unr-2026\)"), "in the shared figure style (plot_style.py)"),
             (re.compile(r"UNR talk \(final deck\): figures"), "Figure panels"),
             (re.compile(r"Shared look for the UNR talk figures: Lato \(as in the deck\)"), "Shared figure style: Lato"),
             (re.compile(r"one color per dataset used on every slide"), "one color per dataset used in every figure"),
@@ -94,6 +99,9 @@ RELOCATE = [(re.compile(r"drawn like the UNR talk \(talk-figures/unr-2026\)"), "
 
 
 GZ = {"method": "gzip", "mtime": 0}
+CODE_REL = set()          # files that go to code/ (everything else exported goes to data/)
+FIG_DIRS = ("analysis/manuscript-2026/revision_private/manuscript_revision/figures_things27",
+            "analysis/manuscript-2026/revision_private/figures_things27")
 
 
 class Scrubber:
@@ -119,15 +127,27 @@ class Scrubber:
         return s
 
 
+REDACT = [(suf, re.compile(r), t) for suf, r, t in SCRUB.get("redact", [])]
+
+
+def redact(dst, s):
+    for suf, r, t in REDACT:
+        if dst.as_posix().endswith(suf):
+            s, k = r.subn(t, s)
+            if not k:
+                sys.exit(f"redaction rule did not match in {dst}")
+    return s
+
+
 def copy_text(src, dst, S):
     dst.parent.mkdir(parents=True, exist_ok=True)
     if src.suffix == ".gz":
         with gzip.open(src, "rt") as f:
             s = f.read()
         with gzip.GzipFile(dst, "wb", mtime=0) as g, io.TextIOWrapper(g) as f:   # fixed mtime: rebuilds diff cleanly
-            f.write(S.text(s))
+            f.write(redact(dst, S.text(s)))
     else:
-        dst.write_text(S.text(src.read_text(errors="replace")))
+        dst.write_text(redact(dst, S.text(src.read_text(errors="replace"))))
 
 
 def copy_npz(src, dst, S, pool_subjects=False):
@@ -147,14 +167,16 @@ def copy_npz(src, dst, S, pool_subjects=False):
     np.savez_compressed(dst, **d)
 
 
-def export(out, force):
-    if out.exists():
+def export(final, force):
+    if final.exists():
         if not force:
-            sys.exit(f"{out} exists (use --force to rebuild)")
-        for c in out.iterdir():                     # keep the capsule's git history (.git) across rebuilds
+            sys.exit(f"{final} exists (use --force to rebuild)")
+        for c in final.iterdir():                   # keep the capsule's git history (.git) across rebuilds
             if c.name != ".git":
                 shutil.rmtree(c) if c.is_dir() and not c.is_symlink() else c.unlink()
-    out.mkdir(parents=True, exist_ok=True)
+    final.mkdir(parents=True, exist_ok=True)
+    out = final / ".stage"                          # repository layout first; split into code/ and data/ at the end
+    out.mkdir()
     S = Scrubber(id_map())
     n = 0
     # code (git-tracked files only)
@@ -167,7 +189,7 @@ def export(out, force):
         if p.suffix in CODE_EXT and p.is_file() and not f.startswith(CODE_EXCLUDE):
             if f not in tracked:
                 print(f"  untracked, included: {f}")
-            copy_text(p, out / f, S); n += 1
+            copy_text(p, out / f, S); n += 1; CODE_REL.add(f)
     # aggregate result tables (no figures, no pickles)
     for p in sorted((QOV / "results").rglob("*")):
         if p.is_file() and p.suffix in RESULT_EXT:
@@ -190,6 +212,14 @@ def export(out, force):
         copy_npz(QOV / f"out/private/open_vedb_renamed{t}/sums_dinov3.npz",
                  out / f"analysis/qwen-open-vocab/out/private/open_vedb_renamed{t}/sums_dinov3.npz", S, pool_subjects=True)
         n += 2
+    # per child x age-month embedding sums and frame ages for SI 1.6 Age (dev_age_rdm_main.py): children relabeled
+    # (keys "child|month"), frames reduced to the columns the script reads
+    dv = "out/private/dev_within_child_renamed_things27"
+    copy_npz(QOV / dv / "sums_dinov3.npz", out / "analysis/qwen-open-vocab" / dv / "sums_dinov3.npz", S)
+    fa = pd.read_parquet(QOV / dv / "frames.parquet", columns=["unit", "month", "age_months"])
+    fa["unit"] = fa.unit.map(S.child)
+    (out / "analysis/qwen-open-vocab" / dv).mkdir(parents=True, exist_ok=True)
+    fa.to_parquet(out / "analysis/qwen-open-vocab" / dv / "frames.parquet", index=False); n += 2
     # per-frame scene table for Supplemental Fig. A7: child relabeled, video IDs coded, frame numbers dropped
     fr = pd.read_csv(QOV / "out/private/bv_vedb_renamed/frames.csv.gz", dtype={"unit": str})
     bv = fr.dataset == "bv"
@@ -208,7 +238,8 @@ def export(out, force):
     g["rater"] = g.rater.map(S.text)
     g.to_csv(out / "annotation/gold_set/out/private/frames_qwen_t1.csv", index=False); n += 1
     c = pd.read_csv(REPO / "annotation/crowd_core182/out/private/manifest.csv")
-    c[["item_id", "category", "qwen_format"]].to_csv(out / "annotation/crowd_core182/out/private/manifest.csv", index=False); n += 1
+    mf = out / "annotation/crowd_core182/out/private/manifest.csv"
+    mf.write_text(redact(mf, c[["item_id", "category", "qwen_format"]].to_csv(index=False))); n += 1
     # Fig. 2B tiles: the format of each exemplar (the crops themselves are BabyView frames and stay out)
     sys.path.insert(0, str(QOV)); os.environ.update(QOV_LABELS="renamed", QOV_CATS="core", QOV_DOMAINS="things27")
     import make_main_figures as F
@@ -220,22 +251,32 @@ def export(out, force):
     # moved next to the analysis code: analysis/qwen-open-vocab/{plot_style,qwen_panels,annotation_panels}.py, fonts/
     tk, dq = REPO / "analysis/talk-figures/unr-2026", out / "analysis/qwen-open-vocab"
     for a, b in STYLE_MODULES.items():
-        copy_text(tk / f"{a}.py", dq / f"{b}.py", S); n += 1
+        copy_text(tk / f"{a}.py", dq / f"{b}.py", S); n += 1; CODE_REL.add(f"analysis/qwen-open-vocab/{b}.py")
     st = dq / "plot_style.py"                                      # one folder up from the repo's location
     st.write_text(st.read_text().replace("ANALYSIS = HERE.parents[1]", "ANALYSIS = HERE.parent"))
     (dq / "fonts").mkdir(parents=True, exist_ok=True)
     for p in sorted((tk / "fonts").glob("*.ttf")):
-        shutil.copy(p, dq / "fonts" / p.name); n += 1
-    # output folders the figure scripts also save into (names kept from the repository; empty until run.sh)
-    for d in ("analysis/manuscript-2026/revision_private/manuscript_revision/figures_things27",
-              "analysis/manuscript-2026/revision_private/figures_things27"):
-        (out / d).mkdir(parents=True, exist_ok=True)
-    for f in ("README.md", "run.sh", "requirements.txt", ".gitattributes"):
-        shutil.copy(HERE / "capsule_files" / f, out / f)
-    os.chmod(out / "run.sh", 0o755)
+        shutil.copy(p, dq / "fonts" / p.name); n += 1; CODE_REL.add(f"analysis/qwen-open-vocab/fonts/{p.name}")
     if S.unknown:
         sys.exit(f"unmapped BabyView IDs: {sorted(S.unknown)}")
-    print(f"exported {n} files to {out}; id map (private): {PRIVATE_MAP}")
+    # Code Ocean layout: code/<repo layout> (scripts, fonts), data/<repo layout> (tables), plus the capsule files
+    nc = nd = 0
+    for p in sorted(out.rglob("*")):
+        if p.is_file():
+            rel = p.relative_to(out).as_posix()
+            dst = final / ("code" if rel in CODE_REL else "data") / rel
+            dst.parent.mkdir(parents=True, exist_ok=True); p.rename(dst)
+            nc, nd = (nc + 1, nd) if rel in CODE_REL else (nc, nd + 1)
+    shutil.rmtree(out)
+    for d in FIG_DIRS:                              # output folders the figure scripts save into (empty until a run)
+        (final / "code" / d).mkdir(parents=True, exist_ok=True); (final / "code" / d / ".gitkeep").touch()
+    cf = HERE / "capsule_files"
+    for p in sorted(cf.rglob("*")):                 # README, run entry point, environment, metadata, licenses
+        if p.is_file():
+            dst = final / p.relative_to(cf); dst.parent.mkdir(parents=True, exist_ok=True); shutil.copy(p, dst)
+    os.chmod(final / "code/run", 0o755)
+    (final / "results").mkdir(exist_ok=True); (final / "results" / ".gitkeep").touch()
+    print(f"exported {n} files to {final}: {nc} in code/, {nd} in data/; id map (private): {PRIVATE_MAP}")
 
 
 def check(out):
@@ -248,8 +289,12 @@ def check(out):
         rel = p.relative_to(out)
         if not p.is_file() or rel.parts[0] == ".git":
             continue
-        if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".gif", ".mp4", ".pdf", ".pkl", ".pickle", ".xlsx", ".ipynb"}:
+        if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".gif", ".mp4", ".pdf", ".pkl", ".pickle", ".xlsx"}:
             bad.append(f"{rel}: file type not allowed"); continue
+        if p.suffix == ".ipynb":                    # notebooks ship as code only: no outputs (they could hold images)
+            nb = __import__("json").loads(p.read_text())
+            if any(c.get("outputs") for c in nb.get("cells", [])):
+                bad.append(f"{rel}: notebook has outputs"); continue
         if p.suffix == ".npz":
             z = np.load(p, allow_pickle=True)
             s = " ".join(str(x) for k in z.files if z[k].dtype.kind in "OU" for x in z[k].ravel()[:200000])
@@ -258,8 +303,11 @@ def check(out):
                 s = f.read()
         else:
             s = p.read_text(errors="replace")
-        for r in pats:
-            m = r.search(s)
+        allow = [t for suf, ts in SCRUB.get("check_allow", {}).items() if rel.as_posix().endswith(suf) for t in ts]
+        for i, r in enumerate(pats):
+            if i == 3 and rel.name == "export_revision_capsule.py":
+                continue                            # the exporter names the folders it relocates
+            m = next((m for m in r.finditer(s) if m.group(0).lower() not in allow), None)
             if m:
                 bad.append(f"{rel}: {m.group(0)!r}")
     files = [p for p in out.rglob("*") if p.is_file() and p.relative_to(out).parts[0] != ".git"]
